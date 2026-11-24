@@ -69,10 +69,15 @@
   .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffd76e,#ff9d5c);display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.08);flex-shrink:0;}
   /* ============ 下一次课（绿色顶栏卡片） ============ */
   .next-card{padding:0;margin-top:2px;cursor:pointer;position:relative;overflow:hidden;background:#fff;border-color:#e6f5ec;box-shadow:var(--sh-float);}
-  .nc2-top{display:flex;align-items:center;gap:7px;background:linear-gradient(92deg,#17c26e,#0eb25f);color:#fff;padding:11px 14px;font-size:12.5px;font-weight:800;}
-  .nc2-top .cal{font-size:13px;line-height:1;}
-  .nc2-top .sep{opacity:.5;font-weight:400;}
-  .nc2-badge{margin-left:auto;font-size:10.5px;font-weight:800;color:#8a5a00;background:#ffd84d;padding:3.5px 10px;border-radius:999px;white-space:nowrap;}
+  .nc2-top{background:linear-gradient(92deg,#17c26e,#0eb25f);color:#fff;padding:10px 14px 11px;}
+  .nc2-hd{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;}
+  .nc2-hd .ava{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.72);flex-shrink:0;}
+  .nc2-status{margin-left:auto;font-size:10.5px;font-weight:800;color:#8a5a00;background:#ffd84d;padding:3.5px 10px;border-radius:999px;white-space:nowrap;}
+  .nc2-status.ing{color:#0e9e54;background:#fff;}
+  .nc2-time{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12.5px;font-weight:800;}
+  .nc2-time .cal{font-size:13px;line-height:1;}
+  .nc2-time .sep{opacity:.5;font-weight:400;}
+  .tag-trial{background:#eef0ff;color:#5b6bff;}
   .nc2-body{display:flex;gap:12px;padding:13px 14px 4px;}
   .nc2-thumb{width:86px;height:74px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:34px;}
   .nc2-info{flex:1;min-width:0;}
@@ -128,10 +133,9 @@
   /* ============ 课程中心 ============ */
   .cc-seg{display:flex;background:#fff;border-radius:var(--r-md);padding:4px;box-shadow:var(--sh-card);margin-bottom:14px;}
   /* 课程中心孩子筛选（仅多孩）：标题行右侧，仅可切换到单个孩子 */
-  .cc-kidf{display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:#fff;border:1.5px solid #e0ebe4;border-radius:999px;padding:2px 9px 2px 3px;font-size:12px;font-weight:800;color:#3d5c4d;box-shadow:0 2px 8px rgba(20,60,40,.06);}
+  .cc-kidf{display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:#fff;border:1.5px solid #e0ebe4;border-radius:999px;padding:3px 11px 3px 5px;font-size:12px;font-weight:800;color:#3d5c4d;box-shadow:0 2px 8px rgba(20,60,40,.06);}
   .cc-kidf:active{transform:scale(.96);}
-  .cc-kidf .avatar{width:22px;height:22px;font-size:11px;border-width:1px;}
-  .cc-kidf .ck-caret{font-size:9px;color:var(--sub);font-weight:800;}
+  .cc-kidf .ck-caret{font-size:10px;color:#9aa6a0;font-weight:800;}
   .cc-tab{flex:1;text-align:center;padding:8px 0;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s;white-space:nowrap;}
   .cc-tab.on{background:var(--green);color:#fff;box-shadow:0 3px 8px rgba(14,196,99,.3);}
   .course-card{padding:14px 14px 12px;margin-bottom:12px;cursor:pointer;}
@@ -241,6 +245,86 @@
   .cb-inner .when{font-size:11px;color:#a9c7b6;}
   .cb-inner .when b{display:block;font-size:15px;color:#fff;font-weight:900;margin-top:1px;}
   .cb-inner .btn{margin-left:auto;background:var(--green);color:#fff;padding:9px 18px;font-size:13px;}
+  /* ---- 约课：按老师（figma 老师卡） ---- */
+  .t-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;}
+  .t-btn{border:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:12px;background:var(--green-light);color:var(--green-dark);cursor:pointer;font-family:inherit;}
+  .t-btn.full{background:#f0f2f0;color:#aeb9b0;cursor:not-allowed;}
+  .t-fullnote{font-size:11px;color:#a4afa7;margin-top:7px;}
+  .t-tags{display:flex;align-items:center;gap:5px;margin-top:7px;flex-wrap:wrap;}
+  .t-tags .lb{font-size:10px;color:#a8b2ac;}
+  .t-tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid #d5eade;color:var(--green-dark);background:#f7fdf9;cursor:pointer;font-variant-numeric:tabular-nums;}
+  /* ---- 约课：按时间（booking_by_time 思路） ---- */
+  .bk-timecard{background:#fff;border-radius:var(--r-lg);padding:16px;box-shadow:0 4px 16px rgba(30,60,45,.05);}
+  .bk-tc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+  .bk-tc-head b{font-size:14px;font-weight:900;}
+  .bk-tc-head span{font-size:11px;color:var(--sub);font-weight:700;}
+  .bk-selectrow{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:none;background:#f4faf6;border-radius:13px;padding:13px 14px;cursor:pointer;font-family:inherit;}
+  .bk-when{font-size:14px;font-weight:900;color:#1b3827;font-variant-numeric:tabular-nums;}
+  .bk-selectrow .chev{margin-left:auto;color:#a8b5ac;font-size:18px;flex-shrink:0;}
+  .bk-warn{background:#fff5e8;color:#b67740;font-size:11.5px;border-radius:12px;padding:11px 12px;margin-top:11px;line-height:1.6;}
+  .bk-section{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px;font-size:14px;font-weight:900;}
+  .bk-section .st{font-size:11px;color:var(--green-dark);font-weight:800;margin-left:4px;}
+  .bk-section .rt{font-size:11px;color:var(--sub);font-weight:700;font-variant-numeric:tabular-nums;}
+  .bk-empty{background:#fff;border-radius:16px;padding:24px 15px;text-align:center;color:#9aa99f;font-size:12.5px;line-height:1.8;}
+  .bk-empty b{display:block;color:#475c4e;font-size:13.5px;}
+  .bk-link{border:none;background:none;color:var(--green-dark);font-size:12px;font-weight:800;padding:0 4px;cursor:pointer;text-decoration:underline;font-family:inherit;}
+  /* ---- 约课：按老师底部时段弹层（不跳新页面，老师列表保持可见） ---- */
+  .bk-sheet .sheet-panel{max-height:82%;padding:16px 0 0;display:flex;flex-direction:column;overflow:hidden;}
+  .bk-sheet .sheet-head{padding:0 18px 10px;flex:none;}
+  .bk-sheet .bk-sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+  .bk-sheet .bk-footer{position:static;flex:none;border-top:1px solid var(--line);box-shadow:none;padding:10px 18px 18px;}
+  .bk-slotshead{padding:14px 18px 0;}
+  .bk-sec{margin:16px 0 8px;font-size:14px;font-weight:900;display:flex;align-items:baseline;gap:6px;}
+  .bk-datebar{display:flex;gap:7px;overflow-x:auto;padding:2px 0;scrollbar-width:none;}
+  .bk-datebar::-webkit-scrollbar{display:none;}
+  .slc .end{display:block;font-size:9.5px;color:#8b9c90;font-weight:600;margin-top:1px;text-decoration:none;}
+  .slc.booked{background:#e8f5ee;border-color:#cfeadd;}
+  .slc.booked b{color:#2c8a5f;}
+  .slc.on{box-shadow:0 0 0 2px rgba(14,196,99,.18);}
+  .bk-footer{position:sticky;bottom:0;background:#fff;padding:10px 18px 14px;box-shadow:0 -6px 16px rgba(30,60,45,.08);z-index:3;}
+  .bk-subbar{font-size:11px;color:var(--sub);text-align:center;margin-bottom:8px;}
+  .bk-subbar b{color:var(--green-dark);font-variant-numeric:tabular-nums;}
+  .bk-footer .btn2{flex:1;border:none;border-radius:13px;padding:13px 0;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;}
+  .bk-footer .btn2.ghost{background:#e5f7ed;color:var(--green-dark);}
+  .bk-footer .btn2.main{background:var(--green);color:#fff;}
+  .bk-footer .btn2.main:disabled{background:#d7e3dc;color:#f7faf8;cursor:not-allowed;}
+  .bk-subbar{font-size:11px;color:var(--sub);text-align:center;margin-bottom:8px;}
+  .bk-subbar b{color:var(--green-dark);font-variant-numeric:tabular-nums;}
+  /* ---- 约课：开始时间滚轮 ---- */
+  .pickcols{display:grid;grid-template-columns:1.9fr 1fr 1fr;position:relative;margin:14px 0 12px;}
+  .pickhi{position:absolute;top:48px;left:0;right:0;height:48px;border-radius:12px;background:#f1f7f2;pointer-events:none;}
+  .pickcol{position:relative;z-index:1;height:144px;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;overscroll-behavior:contain;outline:none;}
+  .pickcol::-webkit-scrollbar{display:none;}
+  .pickpad{height:48px;}
+  .pickitem{display:block;border:none;width:100%;height:48px;scroll-snap-align:center;background:transparent;font-size:13px;color:#a2b0a6;white-space:nowrap;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums;}
+  .pickitem.sel{color:var(--text);font-weight:900;}
+  .pickprev{background:#edf9f1;border-radius:12px;padding:11px 13px;color:#64836f;font-size:11.5px;line-height:1.7;}
+  .pickprev strong{font-size:14px;color:var(--green-dark);}
+  /* ---- 约课确认弹窗（figma） ---- */
+  .bk-cfm-mask{position:absolute;inset:0;z-index:50;background:rgba(12,30,22,.45);display:none;align-items:center;justify-content:center;}
+  .bk-cfm-mask.show{display:flex;}
+  .bk-cfm{background:#fff;border-radius:22px;width:88%;max-width:330px;padding:18px;animation:cfmpop .2s ease;}
+  @keyframes cfmpop{from{transform:scale(.92);opacity:0;}to{transform:none;opacity:1;}}
+  .bk-cfm .chead{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:900;margin-bottom:12px;}
+  .bk-cfm .chead .x{font-size:15px;color:#b6bfb9;cursor:pointer;padding:2px 4px;}
+  .bk-cfm .ctime{background:linear-gradient(135deg,#e3f7ec,#f0faf4);border-radius:15px;padding:14px;text-align:center;}
+  .bk-cfm .ctime .d{font-size:11px;color:#5c7c68;}
+  .bk-cfm .ctime .t{font-size:28px;font-weight:900;color:var(--green-dark);letter-spacing:1px;margin:4px 0;font-variant-numeric:tabular-nums;}
+  .bk-cfm .ctime .t small{font-size:13px;color:#5c7c68;letter-spacing:0;}
+  .bk-cfm .ctime .am{font-size:11px;color:#5c7c68;font-weight:700;}
+  .bk-cfm .ctime .tz{font-size:10px;color:#8aa394;margin-top:3px;}
+  .bk-cfm .ccourse{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 0;font-size:12.5px;}
+  .bk-cfm .ccourse b{font-size:13px;}
+  .bk-cfm .ccourse span{color:var(--sub);font-size:11px;}
+  .bk-cfm .cinfo{background:#f7faf8;border-radius:13px;padding:4px 13px;margin-top:12px;}
+  .bk-cfm .crow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:12.5px;border-bottom:1px solid #eef2ef;}
+  .bk-cfm .crow:last-child{border-bottom:none;}
+  .bk-cfm .crow span{color:var(--sub);}
+  .bk-cfm .crow b{display:flex;align-items:center;gap:7px;}
+  .bk-cfm .crow i{display:inline-grid;place-items:center;font-style:normal;width:24px;height:24px;border-radius:50%;background:#dcf2e5;font-size:11px;color:#238358;}
+  .bk-cfm .crow .cost{color:var(--green-dark);font-weight:900;font-size:14px;}
+  .bk-cfm .cbtns{display:flex;gap:10px;margin-top:14px;}
+  .bk-cfm .cbtns .btn{flex:1;}
   /* plan mode */
   .plan-card{border-radius:var(--r-lg);padding:16px;margin-bottom:12px;border:1.5px solid #bfe9d2;background:linear-gradient(150deg,#f2fcf6,#eaf8f0);}
   .plan-head{display:flex;align-items:center;gap:7px;}
@@ -416,6 +500,31 @@
   .mrow + .mrow{border-top:1px solid var(--line);}
   .mrow .mi{margin-right:10px;font-size:17px;}
   .mrow .arr{margin-left:auto;color:#c8d0cb;font-size:14px;}
+  /* 我的页 · 两态骨架 */
+  .me-login{display:inline-block;margin-top:10px;background:var(--green);color:#fff;border-radius:999px;padding:9px 26px;font-size:13px;font-weight:800;cursor:pointer;}
+  .me-trial{background:linear-gradient(135deg,#3ecf8e,#0aa65a);border-radius:var(--r-lg);padding:20px 18px;color:#fff;box-shadow:0 14px 26px -14px rgba(14,150,90,.55);}
+  .me-trial h4{font-size:17px;font-weight:900;color:#fff;}
+  .me-trial p{font-size:11.5px;opacity:.92;margin-top:6px;line-height:1.65;}
+  .me-trial .go{display:inline-block;margin-top:14px;background:#fff;color:var(--green-dark);font-size:12.5px;font-weight:900;border-radius:999px;padding:8px 20px;cursor:pointer;}
+  .me-cta{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#e9fbf1,#f3fcf7);border:1px solid #d9f2e5;border-radius:var(--r-lg);padding:16px 18px;cursor:pointer;margin-top:14px;}
+  .me-cta .e{font-size:24px;}
+  .me-cta b{font-size:14px;font-weight:800;display:block;}
+  .me-cta small{font-size:11px;color:var(--sub);display:block;margin-top:3px;}
+  .me-cta .arr{margin-left:auto;color:#c8d0cb;font-size:14px;}
+  .me-hours-swipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .me-hours-swipe::-webkit-scrollbar{display:none;}
+  .me-hcard{flex:0 0 calc(100% - 44px);scroll-snap-align:start;background:var(--card);border-radius:var(--r-lg);border:1px solid #f0f4f1;border-top:3px solid var(--green);box-shadow:var(--sh-card);padding:18px;}
+  .me-hcard.fam{border-top-color:#f0a83e;}
+  .me-hcard .hh{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;}
+  .me-hcard .hh .e{font-size:18px;}
+  .me-hcard .num{font-size:38px;font-weight:900;line-height:1.1;margin-top:12px;color:var(--green-dark);font-variant-numeric:tabular-nums;}
+  .me-hcard.fam .num{color:#d98a1c;}
+  .me-hcard .lab{font-size:12px;color:var(--sub);margin-top:2px;}
+  .me-hcard .hint{font-size:10.5px;color:var(--sub);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;}
+  .me-swipe-tip{text-align:center;font-size:10.5px;color:var(--sub);margin-top:4px;}
+  .me-seclabel{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:1px;margin:14px 0 -4px 4px;}
+  .me-foot{text-align:center;font-size:11px;color:var(--sub);padding:18px 0 26px;cursor:pointer;}
+  .me-foot b{color:var(--green-dark);font-weight:800;}
   /* 首页学习数据：绿色渐变大卡（家长维度；多孩时可左右滑动查看） */
   .study-cards{display:flex;flex-direction:column;gap:12px;}
   .study-cards.swipe{flex-direction:row;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -473,21 +582,27 @@
   .ms-poster{background:#e4f0ff;color:#123f66;}
   .ms-poster small{color:#2f6ea5;}
   .ms-badge{background:#e24b4a;color:#fff;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;font-style:normal;}
-  /* 课表当前孩子入口（仅多孩，点击弹窗选择） */
+  /* 课表当前孩子入口（仅多孩，点击展开下拉选择） */
   .stu-switch{display:flex;margin:0 2px 10px;}
-  .stu-cur{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:12.5px;font-weight:800;color:#3d4d44;cursor:pointer;}
-  .stu-cur .avatar{width:24px;height:24px;font-size:12px;border-width:1px;}
+  .stu-cur{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:12.5px;font-weight:800;color:#3d4d44;cursor:pointer;}
   .stu-cur .caret{font-size:10px;color:#9aa6a0;font-style:normal;}
-  .stu-cur .hint{font-size:10.5px;font-weight:600;color:var(--sub);}
-  /* 孩子选择弹窗 */
-  .kid-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
-  .kid-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#f8fbf9;border:1.5px solid transparent;cursor:pointer;}
-  .kid-row:active{background:#eff6f1;}
-  .kid-row .avatar{width:36px;height:36px;font-size:17px;border-width:1.5px;}
-  .kid-row .kn{font-size:14px;font-weight:800;}
-  .kid-row .kc{margin-left:auto;font-size:11px;font-weight:700;color:var(--sub);}
+  /* 叠加头像（多孩入口胶囊） */
+  .kd-avas{display:inline-flex;align-items:center;padding-left:5px;}
+  .kd-avas .avatar{width:26px;height:26px;font-size:12px;border-width:1.5px;margin-left:-6px;}
+  .kd-avas .avatar:first-child{margin-left:0;}
+  /* 孩子选择下拉卡 */
+  .kid-drop{position:absolute;z-index:60;width:252px;background:#fff;border:1px solid #eef3f0;border-radius:18px;box-shadow:0 16px 42px rgba(20,60,40,.2);padding:16px;display:none;}
+  .kid-drop.show{display:block;animation:kdfade .16s ease;}
+  @keyframes kdfade{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+  .kid-drop .kd-title{font-size:15px;font-weight:900;color:#2c3a33;margin-bottom:11px;}
+  .kid-list{display:flex;flex-direction:column;gap:10px;}
+  .kid-row{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:14px;background:#fff;border:1.5px solid #e6ece8;cursor:pointer;}
+  .kid-row:active{background:#f6faf7;}
+  .kid-row .avatar{width:38px;height:38px;font-size:18px;border-width:1.5px;}
+  .kid-row .kn{font-size:14px;font-weight:800;color:#5d6a63;}
   .kid-row.on{border-color:var(--green);background:var(--green-light);}
-  .kid-row.on .kc{color:var(--green-dark);}
+  .kid-row.on .kn{color:var(--text);}
+  .kd-ck{margin-left:auto;color:var(--green);font-size:18px;font-weight:900;line-height:1;}
   /* 课程中心多孩分组头 */
   .cc-stu-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#3d4d44;margin:4px 2px 10px;}
   .cc-stu-head .avatar{width:26px;height:26px;font-size:13px;border-width:1.5px;}
@@ -546,6 +661,7 @@
       <span class="lbl">下一次课</span>
       <div class="dchips">
         <span class="dchip on" id="n-has" onclick="demoNext('has')">有课</span>
+        <span class="dchip" id="n-trial" onclick="demoNext('trial')">试听课</span>
         <span class="dchip" id="n-none" onclick="demoNext('none')">无课</span>
       </div>
     </div>
@@ -653,7 +769,7 @@
         <!-- ⑤ 课程中心（4 个子 Tab，数据驱动渲染；游客 / 未付费未约体验课不展示） -->
         <div id="ccSec">
           <div class="sec-title" style="margin-top:26px">课程中心
-            <span class="cc-kidf" id="ccKid" style="display:none" onclick="openKidSheet('cc')" title="筛选孩子"></span>
+            <span class="cc-kidf" id="ccKid" style="display:none" onclick="openKidSheet('cc',event)" title="切换孩子"></span>
           </div>
           <div class="cc-seg" id="ccSeg"></div>
           <div id="ccList"></div>
@@ -663,9 +779,8 @@
       <!-- ============ 约课 ============ -->
       <div class="page" id="page-book">
         <div class="bk-head">约课中心
-          <div class="bk-stu" onclick="openKidSheet('book')" title="切换宝贝">
-            <span class="name" id="bkStu">Gghj</span>
-            <span class="avatar" id="bkStuAva">👦</span>
+          <div class="bk-stu" id="bkStuPill" onclick="openKidSheet('book',event)" title="切换宝贝">
+            <span id="bkStu"></span>
             <i class="caret" style="font-size:10px;color:#9aa6a0;font-style:normal">▾</i>
           </div>
         </div>
@@ -680,27 +795,32 @@
           <div class="mode-item" onclick="pickMode(this,'plan')">约课计划</div>
         </div>
 
-        <!-- 模式一：按老师 -->
+        <!-- 模式一：按老师（figma：搜索 + 筛选 + 老师卡，点「约课」进老师时段页） -->
         <div id="mode-teacher">
           <div class="search"><span>🔍</span><input id="tSearch" placeholder="搜索老师姓名 / 国籍" oninput="renderTeachers()"></div>
           <div class="filter-row">
-            <div class="fchip on" onclick="toggleF(this)">可约今天</div>
+            <div class="fchip" onclick="toast('筛选：上课时间（原型演示）')">上课时间 ▾</div>
+            <div class="fchip" onclick="toast('筛选：老师条件（原型演示）')">老师条件 ▾</div>
+            <div class="fchip" onclick="toggleF(this)">可约今天</div>
             <div class="fchip" onclick="toggleF(this)">只看收藏</div>
-            <div class="fchip" onclick="toast('筛选：教龄 / 评分 / 国籍')">筛选 ▾</div>
           </div>
           <div class="card" style="padding:0 13px" id="tList"></div>
         </div>
 
-        <!-- 模式二：按时间 -->
+        <!-- 模式二：按时间（选一个开始时间 → 直达该起点可约老师列表） -->
         <div id="mode-time" style="display:none">
-          <div class="daytabs" id="dayTabs"></div>
-          <div id="slotWrap"></div>
-          <div class="confirm-bar" id="confirmBar" style="display:none">
-            <div class="cb-inner">
-              <div class="when"><span id="cbDate">11/13 周五</span><b id="cbTime">15:00</b></div>
-              <button class="btn" onclick="confirmTimeBook()">确认预约</button>
-            </div>
+          <div class="bk-timecard">
+            <div class="bk-tc-head"><b>选择上课时间</b><span id="bkDurTag">25 分钟/课</span></div>
+            <button class="bk-selectrow" onclick="openPicker()">
+              <div style="flex:1;min-width:0">
+                <div class="bk-when" id="bkWhen"></div>
+              </div>
+              <span class="chev">›</span>
+            </button>
+            <div class="bk-warn" id="bkConflict" style="display:none">该时段与孩子已有课程冲突，请换一个开始时间。</div>
           </div>
+          <div class="bk-section" id="bkTListHead"></div>
+          <div id="bkTList"></div>
         </div>
 
         <!-- 模式三：约课计划 -->
@@ -729,7 +849,7 @@
         <div id="schedHead">
         <!-- 当前孩子入口（仅多孩家庭展示）：点击弹窗选择 -->
         <div class="stu-switch" id="stuSwitch" style="display:none">
-          <div class="stu-cur" id="stuCur" onclick="openKidSheet('sched')"></div>
+          <div class="stu-cur" id="stuCur" onclick="openKidSheet('sched',event)"></div>
         </div>
         <div class="card cal-card">
           <div class="cal-head">
@@ -754,58 +874,42 @@
         <div id="seg-done" style="display:none"></div>
       </div>
 
-      <!-- ============ 我的 ============ -->
+      <!-- ============ 我的（按用户状态 / 孩子数量动态渲染） ============ -->
       <div class="page" id="page-me">
-        <div class="me-head">
-          <div class="avatar">👨‍👩‍👦</div>
-          <div class="uname">144****4444</div>
-        </div>
-
-        <div class="card me-hours">
-          <h4>Gghj 的专属课时</h4>
-          <div class="row">
-            <div class="col"><b>52</b><span>正式课时</span></div>
-            <div class="col"><b>8</b><span>试听课时</span></div>
-          </div>
-        </div>
-
-        <div class="quick2">
-          <div class="q2 pink" onclick="toast('进入任务中心')">任务中心 ›<small>完成任务赢好礼</small><span class="em">🎁</span></div>
-          <div class="q2 blue" onclick="toast('进入海报中心')">海报中心 ›<small>分享孩子精彩瞬间</small><span class="em">🖼️</span></div>
-        </div>
-
-        <div class="menu">
-          <div class="card">
-            <div class="mrow" onclick="toast('邀请明细')"><span class="mi">📮</span>邀请明细<span class="arr">›</span></div>
-            <div class="mrow" onclick="toast('优惠券')"><span class="mi">🎟️</span>优惠券<span class="arr">›</span></div>
-            <div class="mrow" onclick="toast('学员信息')"><span class="mi">👦</span>学员信息<span class="arr">›</span></div>
-          </div>
-          <div class="card">
-            <div class="mrow" onclick="toast('账户信息（联系班主任）')"><span class="mi">👤</span>账户信息（联系班主任）<span class="arr">›</span></div>
-            <div class="mrow" onclick="toast('设置')"><span class="mi">⚙️</span>设置<span class="arr">›</span></div>
-          </div>
-          <div class="card">
-            <div class="mrow" onclick="toast('关于 SayABC')"><span class="mi">💡</span>关于<span class="arr">›</span></div>
-          </div>
-        </div>
+        <div id="meRoot"></div>
       </div>
 
       <div class="toast" id="toast"></div>
     </div>
 
-    <!-- 老师时段选择弹层 -->
-    <div class="sheet" id="tSheet">
-      <div class="sheet-mask" onclick="sheetClose()"></div>
+    <!-- 按老师：底部时段选择弹层（不跳新页面，老师列表保留在页内） -->
+    <div class="sheet bk-sheet" id="bkSlots">
+      <div class="sheet-mask" onclick="slotsBack()"></div>
       <div class="sheet-panel">
-        <div class="sheet-head">
-          <div><b id="shName">Franco Tiger</b><small id="shMeta"></small></div>
-          <span class="x" onclick="sheetClose()">✕</span>
-        </div>
-        <div class="sheet-days" id="shDays"></div>
-        <div class="slot-grid" id="shSlots"></div>
-        <button class="btn btn-green" id="shConfirm" disabled onclick="sheetConfirm()">请选择时段</button>
+        <div class="sheet-head"><div><b>选择上课时间</b></div><span class="x" onclick="slotsBack()">✕</span></div>
+        <div class="bk-sheet-body" id="slotsBody"></div>
+        <div class="bk-footer" id="slotsFoot"></div>
       </div>
     </div>
+
+    <!-- 按时间：开始时间滚轮选择器 -->
+    <div class="sheet" id="bkPicker">
+      <div class="sheet-mask" onclick="pickerClose()"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head"><div><b>选择开始时间</b></div><span class="x" onclick="pickerClose()">✕</span></div>
+        <div class="pickcols">
+          <div class="pickhi"></div>
+          <div class="pickcol" id="pickDate" onscroll="pickScroll()"></div>
+          <div class="pickcol" id="pickHour" onscroll="pickScroll()"></div>
+          <div class="pickcol" id="pickMin" onscroll="pickScroll()"></div>
+        </div>
+        <div class="pickprev" id="pickPrev"></div>
+        <button class="btn btn-green" style="width:100%;margin-top:14px" onclick="pickerOk()">确认时间</button>
+      </div>
+    </div>
+
+    <!-- 约课确认弹窗（figma：时间卡 + 课程 + 学员/老师/消耗） -->
+    <div class="bk-cfm-mask" id="bkConfirm"></div>
 
     <!-- 课程顾问弹层（付费=班主任企微 / 未付费=销售企微，家庭维度） -->
     <div class="sheet" id="consSheet">
@@ -839,16 +943,10 @@
       </div>
     </div>
 
-    <!-- 孩子选择弹层（约课/课表切换孩子，仅多孩家庭） -->
-    <div class="sheet" id="kidSheet">
-      <div class="sheet-mask" onclick="kidClose()"></div>
-      <div class="sheet-panel">
-        <div class="sheet-head">
-          <div><b>选择宝贝</b></div>
-          <span class="x" onclick="kidClose()">✕</span>
-        </div>
-        <div class="kid-list" id="kidList"></div>
-      </div>
+    <!-- 孩子选择下拉（约课/课表/课程中心切换孩子，仅多孩家庭；锚定在触发胶囊下方） -->
+    <div class="kid-drop" id="kidDrop">
+      <div class="kd-title">选择孩子</div>
+      <div class="kid-list" id="kidList"></div>
     </div>
 
     <!-- Tabbar -->
@@ -906,6 +1004,9 @@
     { id:'u1', stu:'gghj', date:'2026-11-09', time:'20:30', type:'main', state:'up',
       course:'原版英语课（L0–L4，25分钟/课）', short:'原版英语课（L0–L4）', line:'Level 0 · Unit 2 · Lesson 1',
       teacher:'Franco Tiger', tava:'👩‍🏫', abg:'#e8f3ff', rank:'即将上课', tasks:2 },
+    { id:'t1', stu:'gghj', date:'2026-11-09', time:'19:00', type:'trial', state:'up',
+      course:'原版英语课（25分钟/课）', short:'原版英语课', line:'Level 4 Trial Class',
+      teacher:'Anna Blake', tava:'👩‍🏫', abg:'#eef0ff', emoji:'🎧', rank:'即将上课', tasks:2 },
     { id:'u2', stu:'gghj', date:'2026-11-13', time:'15:00', type:'spec', state:'up',
       course:'自然拼读强化班（L1–L3）', short:'自然拼读强化班', line:'Level 1 · Unit 1 · Lesson 3',
       teacher:'Dialogue DEMO', tava:'🧑‍🏫', abg:'#fff6de', rank:'已约待上', tasks:0 },
@@ -961,28 +1062,32 @@
     const box = document.getElementById('nextBox');
     if(!showCenter()){ box.innerHTML = ''; return; }              // 游客 / 未付费未约：不展示下一次课
     if(NEXT.mode === 'none'){ box.innerHTML = nextEmptyHTML(); return; }
-    // 家长维度：固定取所有孩子中最近的一节已约课，不随课程中心的孩子筛选变化
-    const c = upcomingAll()[0];
+    // 家长维度：固定取所有孩子中最近的一节已约课，不随课程中心的孩子筛选变化；试听课演示态取试听那一节
+    const pool = upcomingAll();
+    const c = NEXT.mode === 'trial'
+      ? (pool.find(l => l.type === 'trial') || pool[0])
+      : (pool.find(l => l.type !== 'trial') || pool[0]);
     if(!c){ box.innerHTML = nextEmptyHTML(); return; }
-    const mins = (toMin(c.time) - NOW_MIN);
     const cd = diffDays(c.date, TODAY);
-    const cdText = cd > 0 ? `还有 ${cd} 天` : (mins > 0 ? `距上课 ${Math.floor(mins/60)} 小时 ${pad(mins%60)} 分` : '已到上课时间');
-    const canEnter = cd === 0 && mins <= 10;
-
-    const dur = (c.course.match(/(\d+)分钟/) || [])[1];
+    const delta = toMin(c.time) - NOW_MIN;
+    const dur = +((c.course.match(/(\d+)分钟/) || [])[1] || 25);
+    // 状态标签：即将开始＝距开课 3 小时内且未到开课；上课中＝开课至下课；3 小时外不展示、不占位
+    const status = cd !== 0 ? '' : (delta > 0 && delta <= 180 ? '即将开始' : (delta <= 0 && delta > -dur ? '上课中' : ''));
+    const statusHTML = status ? `<span class="nc2-status${status==='上课中'?' ing':''}">${status}</span>` : '';
+    const kid = STUDENTS[c.stu] || STUDENTS.gghj;
+    const typeTag = c.type === 'trial' ? ['试听课','tag-trial'] : c.type === 'main' ? ['主修课','tag-main'] : ['专项课','tag-spec'];
     box.innerHTML = `
       <div class="card next-card" onclick="switchTab('sched')">
         <div class="nc2-top">
-          <span class="cal">📅</span><span>${dayLabel(c.date)} ${md(c.date)}</span>
-          <span class="sep">|</span><span>${c.time}</span>
-          <span class="nc2-badge">${cdText}</span>
+          <div class="nc2-hd"><span class="ava">${kid.ava}</span><b>${kid.name}</b>${statusHTML}</div>
+          <div class="nc2-time"><span class="cal">📅</span><span>${dayLabel(c.date)} ${md(c.date)}</span><span class="sep">|</span><span>${c.time}</span></div>
         </div>
         <div class="nc2-body">
-          <div class="nc2-thumb" style="background:${c.abg}">📚</div>
+          <div class="nc2-thumb" style="background:${c.abg}">${c.emoji || '📚'}</div>
           <div class="nc2-info">
             <div class="nc2-tags">
-              <span class="tag ${c.type==='main'?'tag-main':'tag-spec'}">${c.type==='main'?'主讲课':'专项课'}</span>
-              ${dur ? `<span class="tag tag-dur">${dur}分钟/节</span>` : ''}
+              <span class="tag ${typeTag[1]}">${typeTag[0]}</span>
+              <span class="tag tag-dur">${dur}分钟/节</span>
             </div>
             <div class="nc2-name">${c.short || c.course}</div>
             <div class="nc2-line">${c.line}</div>
@@ -1005,6 +1110,7 @@
   function demoNext(mode){
     NEXT.mode = mode;
     document.getElementById('n-has').classList.toggle('on', mode==='has');
+    document.getElementById('n-trial').classList.toggle('on', mode==='trial');
     document.getElementById('n-none').classList.toggle('on', mode==='none');
     renderNext();
   }
@@ -1068,7 +1174,17 @@
   const showTrialCta = () => USER.mode === 'guest' || USER.mode === 'nobook';  // 试听课领取入口
 
   const CC = { student:'gghj', tab:null, mode:'normal', kidView:'gghj' };   // kidView：课程中心的孩子筛选（仅多孩，只允许单个孩子）
-  const ccKidId = () => (FAMILY.kids === 'multi' && kidIds().includes(CC.kidView)) ? CC.kidView : kidIds()[0];
+  // 默认选中「上次学习」离现在最近的孩子（正常样本为 2026/11/08 的 Gghj）；都无学习记录时回退第一个孩子
+  function defaultCCKid(){
+    const ids = kidIds();
+    if(ids.length === 1 || !isPaid() || CC.mode === 'norecord') return ids[0];   // 无学习记录时回退第一个孩子
+    let best = ids[0], bestTS = '';
+    ids.forEach(id => coursesFor(CC.mode, id).forEach(c => {
+      if(c.lastStudyTS && c.status !== 'not_start' && c.lastStudyTS > bestTS){ bestTS = c.lastStudyTS; best = id; }
+    }));
+    return best;
+  }
+  const ccKidId = () => (FAMILY.kids === 'multi' && kidIds().includes(CC.kidView)) ? CC.kidView : defaultCCKid();
   const homeMulti = () => FAMILY.kids === 'multi';
   const courseById = id => STUDENTS[CC.student].courses.find(c => c.id === id);
 
@@ -1162,7 +1278,7 @@
                 </div>
                 <div class="cp-div"></div>
                 <div class="cp-col cp-right">
-                  <div class="cp-lb">${p.done ? '已学完全部' : `距 ${p.next} 还剩`}</div>
+                  <div class="cp-lb">${p.done ? '已学完' : `距 ${p.next} 还剩`}</div>
                   <div class="cp-val">${p.done ? `<b>${p.total}</b> 课时` : `<b>${p.remain}</b> 课时`}</div>
                 </div>
               </div>` : '';
@@ -1204,7 +1320,7 @@
     if(kidf){
       if(FAMILY.kids === 'multi'){
         kidf.style.display = 'inline-flex';
-        kidf.innerHTML = `<span class="avatar">${STUDENTS[kid].ava}</span>${STUDENTS[kid].name}<span class="ck-caret">▾</span>`;
+        kidf.innerHTML = stackedAvas() + STUDENTS[kid].name + `<span class="ck-caret">▾</span>`;
       }else{
         kidf.style.display = 'none';
       }
@@ -1248,24 +1364,17 @@
     ev.stopPropagation();
     // 多孩家庭：自动切换到课程卡所属孩子的约课上下文
     if(stu && FAMILY.kids === 'multi' && stu !== CC.student){
-      CC.student = stu; syncBkStu(); renderBookChips();
+      CC.student = stu; syncBkStu(); renderBookChips(); renderTeachers();
     }
     const c = courseById(id);
     if(c && c.status === 'not_start'){ toast('该课程未开始，请联系班主任开通课程'); return; }   // 边界：未开始课程不进入约课
     switchTab('book');
     if(c){
-      const chips = document.querySelectorAll('#bkChips .chip-sm');
-      let hit = null;
-      chips.forEach(ch=>{
-        const key = ch.textContent.replace(/）$/,'');
-        if(c.name.indexOf(key) === 0) hit = ch;
-      });
-      if(hit){
-        chips.forEach(ch=>ch.classList.remove('on'));
-        hit.classList.add('on');
-        toast('已进入约课中心，默认选中「' + c.name + '」');
-        return;
-      }
+      BK.course = c.id;
+      renderBookChips();
+      if(BK.mode === 'time') renderTimeMode();
+      toast('已进入约课中心，默认选中「' + c.name + '」');
+      return;
     }
     toast('已进入约课中心');
   }
@@ -1309,15 +1418,103 @@
     document.getElementById('slideCons').style.display = isPaid() ? 'none' : 'block';
     document.getElementById('dot4').style.display      = isPaid() ? 'none' : 'block';
     initCarousel();
-    renderStudy(); renderNext(); renderCC(); renderBookChips(); syncDemo();
+    renderStudy(); renderNext(); renderCC(); renderBookChips(); renderMine(); syncDemo();
   }
   function demoKids(mode){
     FAMILY.kids = mode;
     document.getElementById('k-one').classList.toggle('on', mode==='one');
     document.getElementById('k-multi').classList.toggle('on', mode==='multi');
-    SCHED.stu = 'gghj'; CC.student = 'gghj'; CC.tab = null; CC.kidView = kidIds()[0];
-    renderStudy(); renderNext(); renderCC(); renderBookChips();
+    SCHED.stu = 'gghj'; CC.student = 'gghj'; CC.tab = null; CC.kidView = defaultCCKid();
+    renderStudy(); renderNext(); renderCC(); renderBookChips(); renderMine();
     renderStuSwitch(); syncBkStu(); renderCal(); renderSched();
+  }
+
+  /* ================= 我的页：按用户状态 + 孩子数量渲染 ================= */
+  // 课时为孩子级 + 家庭级两层；trial 为账户里残留的试听课时，
+  // 付费态按 PRD 3.4「字段藏掉、不可约」，仅保留在数据里，不渲染、不提供约课入口。
+  const HOURS = {
+    gghj:  { formal:52, trial:8 },
+    mia:   { formal:38, trial:2 },
+    family:{ shared:120 }
+  };
+  const meRow = (icon, label, act) =>
+    `<div class="mrow" onclick="${act}"><span class="mi">${icon}</span>${label}<span class="arr">›</span></div>`;
+
+  function renderMine(){
+    const root = document.getElementById('meRoot');
+    if(!root) return;
+    const guest = USER.mode === 'guest';
+    const head = `<div class="me-head">
+        <div class="avatar">👨‍👩‍👦</div>
+        ${guest ? `<div class="me-login" onclick="toast('登录 / 注册（原型演示）')">登录 / 注册 ›</div>`
+                : `<div class="uname">144****4444</div>`}
+      </div>`;
+
+    let body = '';
+    if(!isPaid()){
+      /* 未付费（游客 / userType=0 / 1）：主卡区只有转化卡，且已约体验课后隐藏不占位 */
+      if(showTrialCta()){
+        body += `<div class="me-trial">
+            <h4>免费领取体验课</h4>
+            <p>1 对 1 外教课 · 领取后即可预约<br>与首页体验课入口同进同退，已领取后不再展示</p>
+            <span class="go" onclick="toast('免费领取体验课（原型演示）')">立即领取</span>
+          </div>`;
+      }
+      body += `<div class="me-cta" onclick="openCons()">
+            <span class="e">☎️</span>
+            <div><b>联系客服</b><small>课程咨询 · 领取体验课 · 售前服务</small></div>
+            <span class="arr">›</span>
+          </div>`;
+      body += `<div class="menu"><div class="card">
+          ${meRow('⚙️', '设置', "toast('设置')")}
+          ${meRow('💡', '关于我们', "toast('关于我们')")}
+        </div></div>`;
+    } else {
+      /* 已付费（userType=2 / 3）：课时卡横滑区 = 孩子专属课时卡 × N + 家庭课时卡 */
+      const cards = kidIds().map(id => {
+        const s = STUDENTS[id];
+        const n = HOURS[id] ? HOURS[id].formal : 0;
+        return `<div class="me-hcard">
+            <div class="hh"><span class="e">${s.ava}</span>${s.name} 的专属课时</div>
+            <div class="num">${n}</div>
+            <div class="lab">剩余课时</div>
+            <div class="hint">正式课时余额 · 该孩子专属</div>
+          </div>`;
+      });
+      cards.push(`<div class="me-hcard fam">
+            <div class="hh"><span class="e">🏠</span>家庭课时</div>
+            <div class="num">${HOURS.family.shared}</div>
+            <div class="lab">剩余课时</div>
+            <div class="hint">家庭共享课时余额</div>
+          </div>`);
+      body += `<div class="me-hours-swipe">${cards.join('')}</div>`;
+      body += `<div class="me-swipe-tip">← 左右滑动查看每个孩子与家庭课时 →</div>`;
+
+      body += `<div class="quick2">
+          <div class="q2 pink" onclick="toast('进入任务中心')">任务中心 ›<small>完成任务赢好礼</small><span class="em">🎁</span></div>
+          <div class="q2 blue" onclick="toast('进入海报中心')">海报中心 ›<small>分享孩子精彩瞬间</small><span class="em">🖼️</span></div>
+        </div>`;
+
+      body += `<div class="menu">
+          <div class="me-seclabel">资产</div>
+          <div class="card">
+            ${meRow('📮', '邀请明细', "toast('邀请明细')")}
+            ${meRow('🎟️', '优惠券', "toast('优惠券')")}
+          </div>
+          <div class="me-seclabel">服务</div>
+          <div class="card">
+            ${meRow('👤', '账户信息', "toast('账户信息：孩子信息查看 / 编辑与切换')")}
+            ${meRow('👩‍🏫', '联系班主任', "openCons()")}
+          </div>
+          <div class="me-seclabel">设置</div>
+          <div class="card">
+            ${meRow('⚙️', '设置', "toast('设置')")}
+            ${meRow('💡', '关于我们', "toast('关于我们')")}
+          </div>
+        </div>`;
+    }
+    body += `<div class="me-foot" onclick="toast('拨打客服电话（原型演示）')">客服电话 <b>400-828-6688</b> · 人工服务兜底</div>`;
+    root.innerHTML = head + body;
   }
 
   // 首页学习数据（已付费 + 未付费已约体验课展示；游客 / 未付费未约隐藏）
@@ -1361,7 +1558,7 @@
     if(!multi) return;
     const s = STUDENTS[SCHED.stu];
     document.getElementById('stuCur').innerHTML =
-      `<span class="avatar">${s.ava}</span>${s.name}<i class="caret">▾</i><span class="hint">切换宝贝</span>`;
+      stackedAvas() + s.name + `<i class="caret">▾</i>`;
   }
   function applySchedStu(id){
     SCHED.stu = id;
@@ -1373,27 +1570,42 @@
 
   // 约课页孩子（仅多孩可切换，入口在头部头像）
   function syncBkStu(){
-    document.getElementById('bkStu').textContent = STUDENTS[CC.student].name;
-    document.getElementById('bkStuAva').textContent = STUDENTS[CC.student].ava;
+    document.getElementById('bkStu').innerHTML = stackedAvas() + STUDENTS[CC.student].name;
   }
 
-  /* ================= 孩子选择弹窗（课表/约课/课程中心共用，仅多孩） ================= */
+  /* ================= 孩子选择下拉（课表/约课/课程中心共用，仅多孩） ================= */
   let KIDCTX = 'sched';
-  function openKidSheet(ctx){
+  const stackedAvas = () => `<span class="kd-avas">${kidIds().map(id=>`<span class="avatar">${STUDENTS[id].ava}</span>`).join('')}</span>`;
+  // 锚定到触发胶囊正下方，右边缘不超出手机屏
+  function openKidSheet(ctx, ev){
     if(FAMILY.kids !== 'multi'){ toast('当前仅 1 个宝贝'); return; }
     KIDCTX = ctx || 'sched';
     renderKidList();
-    document.getElementById('kidSheet').classList.add('show');
+    const drop = document.getElementById('kidDrop');
+    drop.classList.add('show');
+    const phone = document.querySelector('.phone').getBoundingClientRect();
+    const trig = (ev && ev.currentTarget) ? ev.currentTarget.getBoundingClientRect() : null;
+    const w = drop.offsetWidth;
+    let left = trig ? (trig.left - phone.left + trig.width/2 - w/2) : phone.width - w - 18;
+    left = Math.max(10, Math.min(left, phone.width - w - 10));
+    drop.style.left = left + 'px';
+    drop.style.top = (trig ? trig.bottom - phone.top + 8 : 120) + 'px';
   }
-  function kidClose(){ document.getElementById('kidSheet').classList.remove('show'); }
+  function kidClose(){ document.getElementById('kidDrop').classList.remove('show'); }
+  document.addEventListener('click', e=>{
+    const drop = document.getElementById('kidDrop');
+    if(!drop || !drop.classList.contains('show')) return;
+    if(drop.contains(e.target) || e.target.closest('.cc-kidf,.bk-stu,.stu-cur')) return;
+    kidClose();
+  });
   function renderKidList(){
     const cur = KIDCTX === 'sched' ? SCHED.stu : (KIDCTX === 'cc' ? ccKidId() : CC.student);
-    // 课程中心：只列出各孩子，不提供「全部宝贝」选项
+    // 只列出各孩子，不提供「全部宝贝」选项；选中项绿框 + 对勾
     document.getElementById('kidList').innerHTML = kidIds().map(id => {
       const s = STUDENTS[id];
       return `<div class="kid-row${id===cur?' on':''}" onclick="pickKid('${id}')">
           <span class="avatar">${s.ava}</span><span class="kn">${s.name}</span>
-          <span class="kc">${id===cur ? '当前' : '点击选择'}</span>
+          ${id===cur ? '<span class="kd-ck">✓</span>' : ''}
         </div>`;
     }).join('');
   }
@@ -1407,7 +1619,7 @@
     }
     const changed = (KIDCTX === 'sched' ? SCHED.stu : CC.student) !== id;
     if(KIDCTX === 'sched') applySchedStu(id);
-    else { CC.student = id; syncBkStu(); renderBookChips(); }
+    else { CC.student = id; syncBkStu(); renderBookChips(); renderTeachers(); if(BK.mode === 'time') renderTimeMode(); }
     kidClose();
     if(changed) toast('已切换到 ' + STUDENTS[id].name);
   }
@@ -1627,7 +1839,7 @@
     // 信息层级：标签行 → 时间/课程/课次 + 老师（右侧）→ 操作与任务
     return `<div class="card les-card ${up?'is-up':'is-done'} t-${l.type}" id="les-${seg}-${l.id}">
       <div class="les-top">
-        <span class="tag ${l.type==='main'?'tag-main':'tag-spec'}">${l.type==='main'?'主修课':'专项课'}</span>
+        <span class="tag ${l.type==='main'?'tag-main':l.type==='trial'?'tag-trial':'tag-spec'}">${l.type==='main'?'主修课':l.type==='trial'?'试听课':'专项课'}</span>
         <span class="tag ${up?'tag-spec':'tag-off'}">${l.rank}</span>
         ${up ? `<span class="count">${countdown}</span>` : ''}
       </div>
@@ -1691,143 +1903,270 @@
   }
 
   /* ================= 约课 ================= */
+  /* 老师档期按「分钟窗口」建模：windows(tid, 日期) → [[起,止]…]（含头含尾）。
+     网格选的是「课程开始时间」，结束 = 开始 + 单节时长（L0–L4 / 自拼 25 分钟，L5–L7 50 分钟）。
+     50 分钟课可约 = 起点起连续档位都有档期；一节已约课占用整段时间后，重叠起点对学员变「已预约」、对该老师不可约。 */
   const TEACHERS = [
-    { id:'t1', name:'Franco Tiger', flag:'🇺🇸', years:8, rate:'4.9', fav:true, ava:'👩‍🏫', bg:'#ffe3e3',
-      slots:{ '2026-11-09':['19:00','20:30'], '2026-11-10':['11:00','15:30','19:00'], '2026-11-11':['17:00','20:00'] } },
-    { id:'t2', name:'Emma Collins', flag:'🇬🇧', years:5, rate:'4.8', fav:false, ava:'🧑‍🏫', bg:'#e8f3ff',
-      slots:{ '2026-11-09':['19:00','19:30'], '2026-11-10':['10:00','16:00'], '2026-11-11':['18:00','19:30'] } },
-    { id:'t3', name:'Dialogue DEMO', flag:'🇨🇦', years:6, rate:'4.9', fav:false, ava:'👨‍🏫', bg:'#fff6de',
-      slots:{ '2026-11-09':['19:00'], '2026-11-10':['14:00','20:00'], '2026-11-11':['15:00','20:30'] } },
-    { id:'t4', name:'Sophie Lee', flag:'🇨🇦', years:6, rate:'4.7', fav:false, ava:'👩‍🏫', bg:'#f0eaff',
-      slots:{ '2026-11-09':['20:00'], '2026-11-10':['11:30','19:00'], '2026-11-11':['17:30'] } },
-    { id:'t5', name:'Olivia Brown', flag:'🇨🇦', years:4, rate:'4.6', fav:false, ava:'🧑‍🏫', bg:'#e6f9ef',
-      slots:{ '2026-11-09':[], '2026-11-10':['09:00','15:30'], '2026-11-11':['19:00','20:00'] } }
+    { id:'t1', name:'Franco Tiger', flag:'🇺🇸', years:8, rate:'4.9', fav:true,  ava:'👩‍🏫', bg:'#ffe3e3', full:false },
+    { id:'t2', name:'Emma Collins', flag:'🇬🇧', years:5, rate:'4.8', fav:false, ava:'🧑‍🏫', bg:'#e8f3ff', full:false },
+    { id:'t3', name:'Dialogue DEMO', flag:'🇨🇦', years:6, rate:'4.9', fav:false, ava:'👨‍🏫', bg:'#fff6de', full:false },
+    { id:'t4', name:'Sophie Lee',   flag:'🇨🇦', years:6, rate:'4.7', fav:false, ava:'👩‍🏫', bg:'#f0eaff', full:false },
+    { id:'t5', name:'John Smith',   flag:'🇺🇸', years:5, rate:'5.0', fav:false, ava:'🧑‍🏫', bg:'#e6f9ef', full:true  }
   ];
+  function windows(tid, dstr){
+    const t = TEACHERS.find(x => x.id === tid);
+    if(!t || t.full) return [];
+    const i = +tid.slice(1) % 4, p = s2d(dstr).getDate() % 2;   // 奇偶日错开档期，制造差异
+    return [
+      p ? [[540,840],[1080,1290]]         : [[600,900],[1140,1320]],
+      p ? [[540,630],[840,1110],[1140,1320]] : [[600,780],[1020,1260]],
+      p ? [[780,960],[1080,1320]]         : [[540,750],[900,1080],[1200,1290]],
+      [[780,1050],[1110,1320]]
+    ][i];
+  }
 
+  /* ---- 约课状态与工具 ---- */
+  const BK = { mode:'teacher', course:null, date:addDays(TODAY, 1), start:13*60, todayOnly:false, favOnly:false };
+  const tmn   = n => String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0');
+  const bkDur = () => { const c = bkCourse(); return +(((c && c.name) || '').match(/(\d+)分钟/) || [])[1] || 25; };
+  const bkEnd = s => { const e = s + bkDur(); return e >= 1440 ? '次日 ' + tmn(e % 1440) : tmn(e); };
+  const ampmM = n => n < 720 ? '上午' : n < 1140 ? '下午' : '晚上';
+  const dsCn  = s => { const d = s2d(s); return (d.getMonth()+1) + '月' + d.getDate() + '日 ' + wd(s); };
+  const isPast = (dstr, s) => dstr === TODAY && s <= NOW_MIN;
+  const bkCourseList = () => coursesFor(CC.mode, CC.student)
+    .filter(c => c.type !== 'ai' && c.status === 'start' && (c.bookable === undefined || c.bookable > 0))
+    .sort((a,b) => (b.lastStudyTS || '').localeCompare(a.lastStudyTS || ''));
+  function bkCourse(){
+    const list = bkCourseList();
+    return list.find(c => c.id === BK.course) || list[0] || null;
+  }
+  const lessonEnd = l => toMin(l.time) + +((l.course.match(/(\d+)分钟/) || [])[1] || 25);
+  function childConflict(dstr, start){
+    return LESSONS.some(l => l.state === 'up' && (l.stu || 'gghj') === CC.student && l.date === dstr
+      && start < lessonEnd(l) && toMin(l.time) < start + bkDur());
+  }
+  function teacherFree(tid, dstr, start){
+    if(!windows(tid, dstr).some(([a,b]) => start >= a && start + bkDur() <= b)) return false;
+    const t = TEACHERS.find(x => x.id === tid);
+    return !LESSONS.some(l => l.state === 'up' && l.teacher === t.name && l.date === dstr
+      && start < lessonEnd(l) && toMin(l.time) < start + bkDur());
+  }
+  const bkAvailable = (tid, dstr, start) => !childConflict(dstr, start) && teacherFree(tid, dstr, start);
+  function nearStarts(tid){                                   // 老师卡「最近可约」：今天起 7 天内最早的 2 个起点
+    const out = [];
+    for(let i = 0; i < 7 && out.length < 2; i++){
+      const d = addDays(TODAY, i);
+      for(let s = 540; s <= 1290; s += 30){
+        if(!isPast(d, s) && teacherFree(tid, d, s)) { out.push({ d, s }); break; }
+      }
+    }
+    return out;
+  }
+
+  /* ---- 按老师：老师列表（figma 布局） ---- */
+  function teacherCard(t, btnLabel, action, showTags){
+    const near = showTags && !t.full ? nearStarts(t.id) : [];
+    return `<div class="trow">
+      <div class="t-ava" style="background:${t.bg}">${t.ava}</div>
+      <div class="t-main">
+        <div class="t-name">${t.name} <span class="t-flag">${t.flag}</span><span class="t-fav" onclick="toggleFav('${t.id}')">${t.fav?'💛':'🤍'}</span></div>
+        <div class="t-line2"><span class="t-rate">★ ${t.rate}</span><span>·</span><span>${t.years} 年教龄</span></div>
+        ${t.full
+          ? `<div class="t-fullnote">暂时没有空余课时，看看其他老师吧～</div>`
+          : near.length ? `<div class="t-tags"><span class="lb">最近可约</span>${near.map(n =>
+              `<span class="t-tag" onclick="slotsOpen('${t.id}','${n.d}',${n.s})">${dayLabel(n.d)} ${tmn(n.s)} 起</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="t-side">
+        <button class="t-btn${t.full ? ' full' : ''}" ${t.full ? 'disabled' : ''} onclick="${action}">${t.full ? '已约满' : btnLabel}</button>
+      </div>
+    </div>`;
+  }
   function renderTeachers(){
     const kw = (document.getElementById('tSearch').value || '').trim().toLowerCase();
-    const list = TEACHERS.filter(t => !kw || t.name.toLowerCase().includes(kw));
-    document.getElementById('tList').innerHTML = list.length ? list.map(t=>{
-      const nextDay = Object.keys(t.slots).find(d => t.slots[d].length);
-      const quick = nextDay ? t.slots[nextDay].slice(0,3) : [];
-      return `<div class="trow">
-        <div class="t-ava" style="background:${t.bg}">${t.ava}</div>
-        <div class="t-main">
-          <div class="t-name">${t.name} <span class="t-flag">${t.flag}</span><span class="t-fav" onclick="toggleFav('${t.id}')">${t.fav?'💛':'🤍'}</span></div>
-          <div class="t-line2"><span class="t-rate">★ ${t.rate}</span><span>·</span><span>${t.years} 年教龄</span></div>
-          <div class="t-quick">
-            ${quick.length ? `<span class="qlabel">最近可约</span>` + quick.map(s=>`<span class="ts" onclick="sheetOpen('${t.id}','${nextDay}','${s}')">${dayLabel(nextDay)} ${s}</span>`).join('')
-                           + `<span class="ts more" onclick="sheetOpen('${t.id}')">更多 ›</span>`
-                           : `<span class="qlabel">近三日无可约时段</span>`}
-          </div>
-        </div>
-      </div>`;
-    }).join('') : `<div class="cc-empty" style="padding:36px 0"><span class="em">🔍</span>没有匹配的老师</div>`;
+    let list = TEACHERS.filter(t => !kw || t.name.toLowerCase().includes(kw));
+    if(BK.todayOnly) list = list.filter(t => { for(let s = 540; s <= 1290; s += 30){ if(!isPast(TODAY, s) && teacherFree(t.id, TODAY, s)) return true; } return false; });
+    if(BK.favOnly)   list = list.filter(t => t.fav);
+    document.getElementById('tList').innerHTML = list.length
+      ? list.map(t => teacherCard(t, '约课', `slotsOpen('${t.id}')`, true)).join('')
+      : `<div class="cc-empty" style="padding:36px 0"><span class="em">🔍</span>没有匹配的老师</div>`;
   }
   function toggleFav(id){
-    const t = TEACHERS.find(x=>x.id===id); if(!t) return;
-    t.fav = !t.fav; renderTeachers(); toast(t.fav?'已收藏老师':'已取消收藏');
+    const t = TEACHERS.find(x => x.id === id); if(!t) return;
+    t.fav = !t.fav; renderTeachers(); toast(t.fav ? '已收藏老师' : '已取消收藏');
   }
 
-  /* ---- 老师时段弹层 ---- */
-  const SH = { tid:null, date:'2026-11-09', time:null };
-  function sheetOpen(tid, date, time){
-    const t = TEACHERS.find(x=>x.id===tid); if(!t) return;
-    SH.tid = tid;
-    SH.date = date || Object.keys(t.slots)[0];
-    SH.time = null;
-    document.getElementById('shName').textContent = t.name;
-    document.getElementById('shMeta').textContent = `${t.flag} ${t.years} 年教龄 · ★ ${t.rate}`;
-    renderSheet();
-    document.getElementById('tSheet').classList.add('show');
-    if(time) pickSheetSlot(time, true);
+  /* ---- 按老师：底部时段弹层（不跳新页面，老师列表保留在页内） ---- */
+  const SL = { tid:null, date:null, start:null };
+  function slotsOpen(tid, date, start){
+    SL.tid = tid; SL.date = date || addDays(TODAY, 1);
+    SL.start = (typeof start === 'number') ? start : null;
+    renderSlotsPage();
+    const pg = document.getElementById('bkSlots');
+    pg.classList.add('show');
+    document.getElementById('slotsBody').scrollTop = 0;
+    if(SL.start !== null) toast('已选 ' + md(SL.date) + ' ' + tmn(SL.start));
   }
-  function sheetClose(){ document.getElementById('tSheet').classList.remove('show'); }
-  function renderSheet(){
-    const t = TEACHERS.find(x=>x.id===SH.tid);
-    const days = Object.keys(t.slots);
-    document.getElementById('shDays').innerHTML = days.map(d=>
-      `<div class="sd${d===SH.date?' on':''}" onclick="shDay('${d}')">${dayLabel(d)}<b>${md(d)}</b></div>`).join('');
-
-    const slots = t.slots[SH.date] || [];
-    document.getElementById('shSlots').innerHTML = slots.length ? slots.map(s=>{
-      const past = SH.date === TODAY && toMin(s) <= NOW_MIN;
-      return `<div class="slc${past?' off':''}${s===SH.time?' on':''}" onclick="pickSheetSlot('${s}')">
-                ${s}${past?'<small>已过期</small>':''}</div>`;
-    }).join('') : `<div class="empty-day" style="grid-column:1/-1;padding:20px 0">该日无可约时段</div>`;
-
-    const btn = document.getElementById('shConfirm');
-    btn.disabled = !SH.time;
-    btn.textContent = SH.time ? `确认预约 ${md(SH.date)} ${SH.time}` : '请选择时段';
+  function slotsBack(){ document.getElementById('bkSlots').classList.remove('show'); }
+  function slotsDay(d){ SL.date = d; SL.start = null; renderSlotsPage(); }
+  function slotsPick(s){ SL.start = s; renderSlotsPage(); }
+  function renderSlotsPage(){
+    const t = TEACHERS.find(x => x.id === SL.tid); if(!t) return;
+    const body = document.getElementById('slotsBody');
+    const keepScroll = body.scrollTop;              // 弹层内重渲染保留滚动位置，避免跳回顶部
+    const dur = bkDur();
+    const marks = [];
+    windows(SL.tid, SL.date).forEach(([a,b]) => { for(let s = Math.ceil(a/30)*30; s < b; s += 30) marks.push(s); });
+    const groups = {};
+    marks.forEach(s => { const g = ampmM(s); (groups[g] = groups[g] || []).push(s); });
+    const order = ['上午','下午','晚上'];
+    body.innerHTML = `
+      <div class="bk-slotshead">
+        <div style="display:flex;gap:11px;align-items:center;padding:2px 0 6px">
+          <div class="t-ava" style="background:${t.bg}">${t.ava}</div>
+          <div class="t-main">
+            <div class="t-name">${t.name} <span class="t-flag">${t.flag}</span></div>
+            <div class="t-line2"><span class="t-rate">★ ${t.rate}</span><span>·</span><span>${t.years} 年教龄</span></div>
+          </div>
+        </div>
+        <div class="bk-sec">选择日期</div>
+        <div class="bk-datebar">${Array.from({length:14},(_,i) => {
+          const d = addDays(TODAY, i);
+          return `<div class="dtab${d === SL.date ? ' on' : ''}${windows(SL.tid, d).length ? ' has' : ''}" onclick="slotsDay('${d}')">
+                    <div class="w">${dayLabel(d)}</div><div class="n">${s2d(d).getDate()}</div><div class="dot"></div></div>`;
+        }).join('')}</div>
+        <div class="bk-sec" style="margin-top:14px">选择开始时间</div>
+      </div>
+      ${order.filter(g => groups[g]).map(g => `
+        <div style="padding:0 18px">
+          <div class="slot-group"><div class="sg-title">${g}<span>${groups[g].filter(s => !isPast(SL.date, s) && bkAvailable(SL.tid, SL.date, s)).length} 个可约</span></div>
+          <div class="slot-grid">${groups[g].map(s => {
+            const past = isPast(SL.date, s), cc = childConflict(SL.date, s), free = teacherFree(SL.tid, SL.date, s), on = SL.start === s;
+            const cls = on ? 'on' : cc ? 'booked' : (past || !free) ? 'off' : '';
+            const clickable = !past && free && !cc;
+            return `<div class="slc ${cls}" ${clickable ? `onclick="slotsPick(${s})"` : 'style="pointer-events:none"'}>
+                      <b>${tmn(s)}</b><span class="end">– ${bkEnd(s)}</span></div>`;
+          }).join('')}</div></div>
+        </div>`).join('') || `<div class="bk-empty" style="margin:0 18px"><b>当天暂无档期</b>换一天试试</div>`}`;
+    body.scrollTop = keepScroll;
+    const subbar = SL.start === null ? '' :
+      `<div class="bk-subbar">已选 <b>${md(SL.date)} ${tmn(SL.start)} – ${bkEnd(SL.start)}</b> · ${dur} 分钟</div>`;
+    document.getElementById('slotsFoot').innerHTML = subbar + `
+      <div style="display:flex;gap:10px">
+        <button class="btn2 ghost" onclick="slotsBack()">取消</button>
+        <button class="btn2 main" ${SL.start === null ? 'disabled' : ''} onclick="slotsConfirm()">确认约课</button>
+      </div>`;
   }
-  function shDay(d){ SH.date = d; SH.time = null; renderSheet(); }
-  function pickSheetSlot(s, silent){
-    if(SH.date === TODAY && toMin(s) <= NOW_MIN) return;
-    SH.time = s; renderSheet();
-    if(silent) toast('已选中 ' + md(SH.date) + ' ' + s);
-  }
-  function sheetConfirm(){
-    const t = TEACHERS.find(x=>x.id===SH.tid);
-    const picked = SH.time, date = SH.date;
-    addLesson(date, picked, 'main', '原版英语课（L0–L4，25分钟/课）', 'Level 0 · Unit 2 · Lesson 1', t.name, t.ava, t.bg);
-    sheetClose();
-    toast(`预约成功：${md(date)} ${picked} · ${t.name}`);
-  }
+  function slotsConfirm(){ if(SL.start !== null) cfmOpen('teacher'); }
+  function cfmOpenFromTime(tid){ cfmOpen('time', tid); }
 
-  /* ---- 按时间 ---- */
-  const TB = { date:TODAY, time:null };
-  const GROUPS = { '下午':['15:00','15:30','16:00','16:30','17:00','17:30'],
-                   '晚间':['18:00','18:30','19:00','19:30','20:00','20:30','21:00','21:30'] };
-
-  function renderDayTabs(){
-    let html = '';
-    for(let i=0;i<14;i++){
-      const d = addDays(TODAY, i);
-      html += `<div class="dtab${d===TB.date?' on':''} has" onclick="pickTimeDay('${d}')">
-                 <div class="w">${i===0?'今天':i===1?'明天':wd(d)}</div>
-                 <div class="n">${s2d(d).getDate()}</div><div class="dot"></div>
-               </div>`;
+  /* ---- 按时间：时间卡 + 滚轮选择器 + 该起点可约老师列表 ---- */
+  function renderTimeMode(){
+    const c = bkCourse(), dur = bkDur();
+    document.getElementById('bkDurTag').textContent = (c ? c.short + ' · ' : '') + dur + ' 分钟/课';
+    document.getElementById('bkWhen').textContent = `${dsCn(BK.date)} ${tmn(BK.start)} – ${bkEnd(BK.start)}`;
+    const conflict = childConflict(BK.date, BK.start);
+    document.getElementById('bkConflict').style.display = conflict ? 'block' : 'none';
+    const head = document.getElementById('bkTListHead'), box = document.getElementById('bkTList');
+    if(conflict){ head.innerHTML = ''; box.innerHTML = ''; return; }
+    const list = TEACHERS.filter(t => !t.full && bkAvailable(t.id, BK.date, BK.start));
+    head.innerHTML = `<span>可约老师 <span class="st">${list.length} 位</span></span><span class="rt">${tmn(BK.start)} – ${bkEnd(BK.start)}</span>`;
+    box.innerHTML = list.length
+      ? `<div class="card" style="padding:0 13px">${list.map(t => teacherCard(t, '选择', `cfmOpenFromTime('${t.id}')`, false)).join('')}</div>`
+      : `<div class="bk-empty"><b>这个时间暂无可约老师</b>试试附近的开始时间${bkSuggest()}</div>`;
+  }
+  function bkSuggest(){
+    const a = [];
+    for(let s = 0; s < 1440; s += 30){
+      if(s === BK.start || isPast(BK.date, s)) continue;
+      if(TEACHERS.some(t => !t.full && bkAvailable(t.id, BK.date, s))) a.push(s);
     }
-    document.getElementById('dayTabs').innerHTML = html;
+    a.sort((x,y) => Math.abs(x - BK.start) - Math.abs(y - BK.start));
+    const top = a.slice(0, 3).sort((x,y) => x - y);
+    return top.length ? `<div style="margin-top:8px">附近可约：${top.map(s => `<button class="bk-link" onclick="bkGoStart(${s})">${tmn(s)}</button>`).join(' ')}</div>` : '';
   }
-  function renderSlots(){
-    let html = '';
-    Object.keys(GROUPS).forEach(g=>{
-      const slots = GROUPS[g];
-      html += `<div class="slot-group"><div class="sg-title">${g}<span>${slots.filter(s=>!isFull(TB.date,s) && !(TB.date===TODAY && toMin(s)<=NOW_MIN)).length} 个可约</span></div>
-               <div class="slot-grid">` +
-        slots.map(s=>{
-          const past = TB.date === TODAY && toMin(s) <= NOW_MIN;
-          const full = isFull(TB.date, s);
-          const cls = past ? 'off' : full ? 'full' : (s===TB.time ? 'on' : '');
-          const sub = past ? '已过期' : full ? '已约满' : '';
-          return `<div class="slc ${cls}" onclick="pickSlot('${s}')">${s}${sub?`<small>${sub}</small>`:''}</div>`;
-        }).join('') + `</div></div>`;
-    });
-    document.getElementById('slotWrap').innerHTML = html;
+  function bkGoStart(s){ BK.start = s; renderTimeMode(); }
+
+  const PICK_LEN = 14;
+  function fillCol(id, arr){
+    document.getElementById(id).innerHTML = `<div class="pickpad"></div>` +
+      arr.map((v,i) => `<button class="pickitem" onclick="pickGo('${id}',${i})">${v}</button>`).join('') + `<div class="pickpad"></div>`;
   }
-  function isFull(date, s){
-    if(date === TODAY && toMin(s) <= NOW_MIN) return false;
-    const seed = (s2d(date).getDate() * 7 + toMin(s)/30) % 9;
-    return seed === 0;
+  function openPicker(){
+    fillCol('pickDate', Array.from({length:PICK_LEN},(_,i) => {
+      const d = addDays(TODAY, i), dd = s2d(d);
+      return (dd.getMonth()+1) + '月' + dd.getDate() + '日 ' + dayLabel(d);
+    }));
+    fillCol('pickHour', Array.from({length:24},(_,i) => String(i).padStart(2,'0') + ' 点'));
+    fillCol('pickMin', ['00 分','30 分']);
+    document.getElementById('bkPicker').classList.add('show');
+    document.getElementById('pickDate').scrollTop = diffDays(BK.date, TODAY) * 48;
+    document.getElementById('pickHour').scrollTop = Math.floor(BK.start / 60) * 48;
+    document.getElementById('pickMin').scrollTop = (BK.start % 60 === 30 ? 1 : 0) * 48;
+    pickScroll();
   }
-  function pickTimeDay(d){
-    TB.date = d; TB.time = null;
-    renderDayTabs(); renderSlots();
-    document.getElementById('confirmBar').style.display = 'none';
+  function pickIdx(id, max){
+    const el = document.getElementById(id);
+    return Math.max(0, Math.min(max, Math.round(el.scrollTop / 48)));
   }
-  function pickSlot(s){
-    TB.time = s; renderSlots();
-    document.getElementById('cbDate').textContent = `${md(TB.date)} ${wd(TB.date)}`;
-    document.getElementById('cbTime').textContent = s;
-    document.getElementById('confirmBar').style.display = 'block';
+  function pickScroll(){
+    const di = pickIdx('pickDate', PICK_LEN-1), hi = pickIdx('pickHour', 23), mi = pickIdx('pickMin', 1);
+    [['pickDate',di],['pickHour',hi],['pickMin',mi]].forEach(([id,idx]) =>
+      document.getElementById(id).querySelectorAll('.pickitem').forEach((n,i) => n.classList.toggle('sel', i === idx)));
+    const s = hi*60 + mi*30;
+    document.getElementById('pickPrev').innerHTML =
+      `本节课 <strong>${dsCn(addDays(TODAY, di))} ${tmn(s)} – ${bkEnd(s)}</strong>`;
   }
-  function confirmTimeBook(){
-    const time = TB.time, date = TB.date;
-    addLesson(date, time, 'main', '原版英语课（L0–L4，25分钟/课）', 'Level 0 · Unit 2 · Lesson 2', '待匹配老师', '🧑‍🏫', '#e8f3ff');
-    document.getElementById('confirmBar').style.display = 'none';
-    TB.time = null; renderSlots();
-    toast(`预约成功：${md(date)} ${wd(date)} ${time}`);
+  function pickGo(id, index){
+    const el = document.getElementById(id);
+    if(el) el.scrollTo({ top: index * 48, behavior: 'smooth' });
+  }
+  function pickerOk(){
+    BK.date  = addDays(TODAY, pickIdx('pickDate', PICK_LEN-1));
+    BK.start = pickIdx('pickHour', 23) * 60 + pickIdx('pickMin', 1) * 30;
+    pickerClose(); renderTimeMode();
+  }
+  function pickerClose(){ document.getElementById('bkPicker').classList.remove('show'); }
+
+  /* ---- 约课确认弹窗（两路径共用） ---- */
+  const CFM = { tid:null, date:null, start:null };
+  function cfmOpen(from, tid){
+    if(from === 'teacher'){ CFM.tid = SL.tid; CFM.date = SL.date; CFM.start = SL.start; }
+    else { CFM.tid = tid; CFM.date = BK.date; CFM.start = BK.start; }
+    if(CFM.start === null) return;
+    const t = TEACHERS.find(x => x.id === CFM.tid), c = bkCourse(), d = s2d(CFM.date), dur = bkDur();
+    const mask = document.getElementById('bkConfirm');
+    mask.innerHTML = `<div class="bk-cfm" onclick="event.stopPropagation()">
+      <div class="chead">约课确认<span class="x" onclick="cfmClose()">✕</span></div>
+      <div class="ctime">
+        <div class="d">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${wd(CFM.date)}</div>
+        <div class="t">${tmn(CFM.start)}<small> – ${bkEnd(CFM.start)}</small></div>
+        <div class="am">${ampmM(CFM.start)} · ${dur} 分钟</div>
+        <div class="tz">时区 Asia/Shanghai</div>
+      </div>
+      <div class="ccourse"><b>${c ? c.short : '原版英语课'}</b><span>${dur} 分钟/课</span></div>
+      <div class="cinfo">
+        <div class="crow"><span>上课学员</span><b><i>${STUDENTS[CC.student].ava}</i>${STUDENTS[CC.student].name}</b></div>
+        <div class="crow"><span>授课老师</span><b><i style="background:${t.bg}">${t.ava}</i>${t.name}</b></div>
+        <div class="crow"><span>本次消耗</span><b><span class="cost">1</span>&nbsp;课时</b></div>
+      </div>
+      <div class="cbtns">
+        <button class="btn btn-ghost" onclick="cfmClose()">取消</button>
+        <button class="btn btn-green" onclick="bkBook()">确认约课</button>
+      </div>
+    </div>`;
+    mask.onclick = cfmClose;
+    mask.classList.add('show');
+  }
+  function cfmClose(){ document.getElementById('bkConfirm').classList.remove('show'); }
+  function bkBook(){
+    const t = TEACHERS.find(x => x.id === CFM.tid), c = bkCourse();
+    if(!bkAvailable(t.id, CFM.date, CFM.start)){ cfmClose(); toast('该时段已不可约，请重新选择'); return; }
+    addLesson(CFM.date, tmn(CFM.start), (c && c.type === 'spec') ? 'spec' : 'main',
+              c ? c.name : '原版英语课（L0–L4，25分钟/课）', (c && c.progress ? c.progress.line : ''),
+              t.name, t.ava, t.bg);
+    cfmClose(); slotsBack();
+    if(BK.mode === 'time') renderTimeMode(); else renderTeachers();
+    toast(`预约成功：${md(CFM.date)} ${tmn(CFM.start)} – ${bkEnd(CFM.start)} · ${t.name}`);
   }
 
   /* 新建课程 → 同步进日历/课表/下一次课 */
@@ -1839,34 +2178,45 @@
   }
 
   /* ---- 约课模式切换 ---- */
-  /* ---- 约课：课程切换标签（只展示可约 start 课程，按最近一次完课时间倒序） ---- */
+  /* ---- 约课：课程切换标签（只展示可约 start 课程，按最近一次完课时间倒序）；课程决定单节时长（25/50 分钟） ---- */
   function renderBookChips(){
     const box = document.getElementById('bkChips');
     if(!box) return;
-    // 只展示可约课程：非 AI、status=start 且仍有可约课时（已约满不进胶囊）
-    const list = coursesFor(CC.mode, CC.student)
-      .filter(c => c.type !== 'ai' && c.status === 'start' && (c.bookable === undefined || c.bookable > 0))
-      .sort((a,b) => (b.lastStudyTS || '').localeCompare(a.lastStudyTS || ''));
-    box.innerHTML = list.map((c,i) =>
-      `<div class="chip-sm${i===0?' on':''}" onclick="pickCourse(this,'${c.short || c.name}')">${c.short || c.name}</div>`).join('');
+    const list = bkCourseList();
+    if(!BK.course || !list.some(c => c.id === BK.course)) BK.course = list.length ? list[0].id : null;
+    box.innerHTML = list.map(c =>
+      `<div class="chip-sm${c.id===BK.course?' on':''}" onclick="pickCourse('${c.id}')">${c.short || c.name}</div>`).join('');
   }
-
-  function pickCourse(el,name){
-    el.parentElement.querySelectorAll('.chip-sm').forEach(c=>c.classList.remove('on'));
-    el.classList.add('on');
-    toast('已切换课程：'+name);
+  function pickCourse(id){
+    if(BK.course !== id){
+      BK.course = id;
+      renderBookChips();
+      // 切课程 = 换单节时长：已选起点仍可约则保留，不可约则回默认并提示
+      if(BK.mode === 'time'){
+        if(!TEACHERS.some(t => !t.full && bkAvailable(t.id, BK.date, BK.start)) || childConflict(BK.date, BK.start)){
+          toast('该时间已不可约，请重新选择');
+        }
+        renderTimeMode();
+      }
+    }
+    toast('已切换课程：' + (bkCourse() ? bkCourse().short : ''));
   }
   function toggleF(el){
     el.classList.toggle('on');
-    if(el.textContent.indexOf('筛选') === -1) renderTeachers();
+    const on = el.classList.contains('on');
+    if(el.textContent.indexOf('可约今天') > -1) BK.todayOnly = on;
+    if(el.textContent.indexOf('只看收藏') > -1) BK.favOnly = on;
+    renderTeachers();
   }
   function pickMode(el,which){
     document.querySelectorAll('.mode-item').forEach(m=>m.classList.remove('on'));
     el.classList.add('on');
+    BK.mode = which;
     document.getElementById('mode-teacher').style.display = which==='teacher'?'block':'none';
     document.getElementById('mode-time').style.display    = which==='time'?'block':'none';
     document.getElementById('mode-plan').style.display    = which==='plan'?'block':'none';
-    if(which==='time'){ renderDayTabs(); renderSlots(); }
+    if(which==='time') renderTimeMode();
+    if(which==='teacher') renderTeachers();
   }
 
   /* ================= 初始化 ================= */
@@ -1876,9 +2226,8 @@
     syncBkStu();
     renderCal();
     renderSched();
+    renderBookChips();
     renderTeachers();
-    renderDayTabs();
-    renderSlots();
     hzAuto();                              // 运营区 Tab 自动轮播
   }
   init();
