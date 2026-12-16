@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-skin="index">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>虎校 LP 管台 · 十套精选风格</title>
+<title>虎校 LP 管台</title>
 <style>
 /* ============================================================
    虎校 LP 管台 · 设计语言 v0.7（WorkBuddy 成长中心同源）
@@ -3181,280 +3181,14 @@ table.tbl tbody tr:hover>td{background:var(--hover-row)!important}
 .tn-t{font-size:12.5px}
 .tn-meta,.tn-sla{font-size:11px}
 .lo-cap,.lo-hright .lo-eq,.lo-hright .lo-pg{font-size:11.5px}
-/**** Appearance picker ****/
-.skin-btn{height:32px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:var(--muted);font-size:11.5px;margin:0;flex-shrink:0}
-.skin-btn svg{width:15px;height:15px}
-.skin-btn:hover,.skin-btn[aria-expanded=true]{background:var(--brand-weak);border-color:var(--brand-line);color:var(--brand-2)}
-.skin-btn .skin-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--brand-weak)}
-.skin-pop{position:fixed;z-index:300;width:min(414px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 80px));padding:0;background:var(--card);border:1px solid var(--line-str);border-radius:18px;box-shadow:var(--shadow-pop);display:none;overflow:hidden;color:var(--text)}
-.skin-pop.on{display:flex;flex-direction:column;animation:skin-enter .16s ease-out}
-@keyframes skin-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.skin-head{display:flex;gap:12px;align-items:flex-start;padding:20px 20px 16px;border-bottom:1px solid var(--line)}
-.skin-head .skin-head-mark{width:36px;height:36px;display:grid;place-items:center;background:var(--brand-weak);color:var(--brand-2);border-radius:11px;flex:none}
-.skin-head h4{margin:0;font-size:15px;font-weight:650;letter-spacing:-.2px}
-.skin-head p{margin:3px 0 0;font-size:11px;line-height:1.6;color:var(--muted)}
-.skin-close{margin-left:auto;width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;padding:0}
-.skin-close:hover{background:var(--section);color:var(--text)}
-.skin-scroll{padding:0 17px 16px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
-.skin-sep{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;color:var(--text-2);font-size:11.5px;font-weight:600}
-.skin-sep span{font-size:10.5px;color:var(--gray);font-weight:400;margin-left:auto}
-.skin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.skin-item{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:5px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer;min-width:0;box-shadow:var(--shadow-sm);position:relative}
-.skin-item:hover{border-color:var(--line-str);box-shadow:var(--shadow-card);transform:translateY(-1px)}
-.skin-item.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand);background:var(--card)}
-.skin-mini{height:63px;position:relative;display:flex;overflow:hidden;border-radius:6px;background:var(--p-bg);border:1px solid color-mix(in srgb,var(--p-ink) 7%,transparent)}
-.skin-mini-side{width:21px;flex:none;background:var(--p-nav);border-right:1px solid color-mix(in srgb,var(--p-ink) 8%,transparent);padding:6px 5px;display:flex;flex-direction:column;gap:5px}
-.skin-mini-side i{width:9px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--p-ink) 13%,transparent)}
-.skin-mini-side i:first-child{height:8px;width:8px;background:var(--p-brand);border-radius:3px;margin-bottom:3px}
-.skin-mini-main{flex:1;padding:0 7px 6px;min-width:0}
-.skin-mini-top{height:13px;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 7%,transparent);display:flex;gap:3px;align-items:center}
-.skin-mini-top:before{content:'';display:block;width:22px;height:3px;background:var(--p-brand);border-radius:2px;opacity:.7}
-.skin-mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:5px 0}
-.skin-mini-metrics i{height:15px;border-radius:3px;background:var(--p-card);box-shadow:0 0 0 .5px color-mix(in srgb,var(--p-ink) 9%,transparent)}
-.skin-mini-metrics i:first-child{background:linear-gradient(130deg,var(--p-hero),var(--p-hero-end))}
-.skin-mini-lines{height:17px;background:var(--p-card);border-radius:3px;padding:4px 5px;display:flex;flex-direction:column;gap:3px}
-.skin-mini-lines i{display:block;width:75%;height:2px;background:color-mix(in srgb,var(--p-ink) 16%,transparent);border-radius:2px}
-.skin-mini-lines i:last-child{width:48%}
-.skin-item-foot{display:flex;align-items:center;justify-content:space-between;padding:9px 5px 4px;gap:5px}
-.skin-item-name{font-size:11.5px;color:var(--text);font-weight:500;display:flex;align-items:center;gap:4px}
-.skin-item-name em{font-size:9px;font-style:normal;color:var(--muted);font-weight:400;padding:1px 4px;border-radius:4px;background:var(--section)}
-.skin-item-foot small{display:block;margin-top:2px;color:var(--gray);font-size:10px;font-weight:400}
-.skin-check{width:17px;height:17px;border:1px solid var(--line-str);border-radius:50%;color:transparent;display:grid;place-items:center;flex:none;background:var(--card)}
-.skin-item.on .skin-check{background:var(--brand);border-color:var(--brand);color:#fff}
-.skin-check svg{width:11px;height:11px}
-.skin-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 19px;border-top:1px solid var(--line);background:var(--section);flex:none}
-.skin-footer p{margin:0;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
-.skin-footer p svg{width:12px;height:12px;color:var(--ok)}
-.skin-reset{border:0;background:none;color:var(--brand-2);font:inherit;font-size:11px;cursor:pointer;padding:3px}
-.skin-reset:hover{text-decoration:underline}
-.skin-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-
-.skin-btn{height:30px;border-radius:6px;background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--muted);font-size:11px;padding:0 9px}
-.skin-btn:hover,.skin-btn[aria-expanded=true]{background:var(--section);border-color:var(--line-str);color:var(--text)}
-.skin-btn .skin-dot{display:none}
-.skin-pop{width:min(350px,calc(100vw - 24px));max-height:min(600px,calc(100dvh - 80px));border-radius:12px;border-color:var(--line-str);box-shadow:var(--shadow-pop)}
-.skin-head{padding:17px 18px 14px;align-items:center;gap:10px}
-.skin-head h4{font-size:14px;font-weight:600}
-.skin-head p{font-size:11px;color:var(--muted)}
-.skin-scroll{padding:12px;scrollbar-gutter:auto}
-.skin-grid{display:flex;flex-direction:column;gap:7px}
-.skin-item{flex-direction:row;align-items:center;gap:8px;padding:8px;border-radius:7px;border-color:transparent;box-shadow:none}
-.skin-item:hover{background:var(--section);transform:none;box-shadow:none;border-color:var(--line)}
-.skin-item.on{background:var(--section);border-color:var(--line-str);box-shadow:none}
-.skin-mini{width:96px;height:54px;flex:none;border-radius:4px}
-.skin-mini-main{padding:0 5px 4px}
-.skin-mini-top{height:11px}
-.skin-mini-metrics{margin:4px 0;gap:3px}
-.skin-mini-metrics i{height:12px}
-.skin-mini-metrics i:first-child{background:var(--p-card)}
-.skin-mini-lines{height:14px;padding:3px 4px;gap:3px}
-.skin-item-foot{flex:1;padding:0 1px 0 3px;min-width:0;gap:6px}
-.skin-item-name{font-size:12px;font-weight:500;gap:3px}
-.skin-item-name em{font-size:9px;background:#E8E8EB;color:#64646C}
-.skin-item-foot small{font-size:10px;color:var(--gray);margin-top:5px}
-.skin-check{width:15px;height:15px;border-color:var(--line-str)}
-.skin-item.on .skin-check{background:var(--action);border-color:var(--action)}
-.skin-footer{padding:12px 17px;background:var(--section)}
-.skin-footer p,.skin-reset{font-size:10.5px}
-.skin-reset{color:var(--text-2)}
-@media(max-width:1250px){.skin-btn{width:30px;padding:0}.skin-btn .skin-btn-label{display:none}}
 
 @media(max-width:1250px){#view-dash .kpi .val{font-size:27px}.topbar>#crumb.lp-page-tabs{max-width:calc(100% - 270px)}}
 @media(max-width:720px){.topbar{padding:0 14px}.topbar .v12-me{display:flex}.v12-me-name,.v12-me-date{display:none}.topbar>#crumb.lp-page-tabs{max-width:calc(100% - 95px)}.wrap{padding-top:14px}.card-hd{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Four additional treatments designed for a dense, everyday operations workspace. */
-:root[data-skin="clarity"]{
- --canvas:#F3F5F8;--card:#FFFFFF;--section:#F5F7FA;--chip:#EDF1F6;--nav-bg:#F9FAFC;
- --line:#E2E7EE;--line-str:#CAD2DD;--text:#212A38;--text-2:#425065;--muted:#667185;--gray:#788396;
- --brand:#3568B4;--brand-2:#2E5EAA;--brand-3:#254D8D;--brand-accent:#87A6D2;--brand-mid:#B2C4DF;--brand-weak:#EFF4FC;--brand-line:#D5E0F2;
- --action:#2F5FAD;--action-hover:#254E92;--chart:#557DB7;--r:10px;--r-s:6px;--thead:#F0F3F7;--zebra:#FAFBFD;--hover-row:#F0F5FC;
-}
-:root[data-skin="paper"]{
- --canvas:#F5F3EF;--card:#FFFEFC;--section:#F8F6F1;--chip:#EFEBE4;--nav-bg:#F8F6F2;
- --line:#E8E2D8;--line-str:#D3C9BA;--text:#302E2A;--text-2:#514D46;--muted:#777168;--gray:#878076;
- --brand:#5C6F68;--brand-2:#48645A;--brand-3:#354C44;--brand-accent:#A1B0A6;--brand-mid:#C3CEC6;--brand-weak:#F0F4EE;--brand-line:#DEE6DB;
- --action:#47453D;--action-hover:#302F2A;--chart:#778C7F;--r:6px;--r-s:5px;--thead:#F3F0E9;--zebra:#FBF9F5;--hover-row:#F1F1EA;
-}
-:root[data-skin="ledger"]{
- --canvas:#F3F5F7;--card:#FFFFFF;--section:#F2F4F6;--chip:#E9EDF1;--nav-bg:#F8F9FB;
- --line:#DFE4EA;--line-str:#C5CFDA;--text:#263341;--text-2:#485969;--muted:#667687;--gray:#7C8996;
- --brand:#456683;--brand-2:#315776;--brand-3:#24435D;--brand-accent:#89A2B6;--brand-mid:#B7C8D4;--brand-weak:#EEF3F7;--brand-line:#D9E3EB;
- --action:#304E68;--action-hover:#243E55;--chart:#5E7B93;--r:4px;--r-s:4px;--thead:#EAF0F5;--zebra:#F7F9FB;--hover-row:#EDF3F7;
-}
-:root[data-skin="airy"]{
- --canvas:#EEF2F5;--card:#FFFFFF;--section:#F5F7FA;--chip:#EDF1F5;--nav-bg:#F8FAFC;
- --line:#E8ECF1;--line-str:#CDD6E1;--text:#263040;--text-2:#49566B;--muted:#6B7688;--gray:#7C8798;
- --brand:#52728B;--brand-2:#3D667F;--brand-3:#2E4F64;--brand-accent:#91ACBB;--brand-mid:#BBCED8;--brand-weak:#F0F5F8;--brand-line:#DCE7ED;
- --action:#33495B;--action-hover:#273B4B;--chart:#698DA2;--r:14px;--r-s:8px;--thead:#F4F7FA;--zebra:#FBFCFD;--hover-row:#F0F5F8;
-}
-/* Shared readability rules for the added styles. */
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .card-hd h2,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) #fsKpis .lo-head h2,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) #taskCard .tn-ttl,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) #fsFollow .card-hd h2{font-size:14px;font-weight:600}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .nc-kick,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .npar .nc-sh{font-size:14px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .nc-kv .kv .v,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .np-row .v{font-size:13px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .nc-kv .kv .k,
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .np-row .k{font-size:11.5px;color:var(--muted)}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) #fsFollow .fr-txt{font-size:13px;line-height:1.85}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .fr-call-grid{font-size:12px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .fr-k{font-size:11.5px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) #fsFollow .fr-top .fr-t{font-size:11px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .tn-t{font-size:13px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) .tn-r1>b{font-size:13px}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) table.tbl thead th{font-size:12.5px!important}
-:root:is([data-skin="clarity"],[data-skin="paper"],[data-skin="ledger"],[data-skin="airy"]) table.tbl td{font-size:12.5px}
-/* Clear blue — distinct actions and selected states; content stays neutral. */
-:root[data-skin="clarity"] .sb-logo .mark{background:var(--action);border-radius:7px}
-:root[data-skin="clarity"] .sb-item.on,:root[data-skin="clarity"] .sb-item.on:hover{background:var(--brand-weak);color:var(--brand-2)}
-:root[data-skin="clarity"] .sb-item.on .i{color:var(--brand-2)}
-:root[data-skin="clarity"] .lp-page-tab.active{background:var(--brand-weak);color:var(--brand-2)}
-:root[data-skin="clarity"] .card-hd,:root[data-skin="clarity"] #fsKpis .lo-head{background:#FCFDFE}
-:root[data-skin="clarity"] .card-hd h2 .i,:root[data-skin="clarity"] #fsKpis .lo-head h2 .i{color:var(--brand)}
-:root[data-skin="clarity"] .nc-band{border-left:2px solid var(--brand-mid);background:#F5F7FA;border-radius:3px}
-:root[data-skin="clarity"] #fsFollow .fr-chip.type{background:var(--brand-weak);color:var(--brand-2)}
-:root[data-skin="clarity"] #fsKpis .lo-big b{color:#2B4468}
-:root[data-skin="clarity"] .v12-rank-me{background:var(--brand-weak)}
-:root[data-skin="clarity"] .v12-rank-me b{color:var(--brand-2)}
-/* Warm paper — quiet editorial surfaces with measured section rhythm. */
-:root[data-skin="paper"] .card-hd,:root[data-skin="paper"] #fsKpis .lo-head{border-bottom:0;padding-top:15px;padding-bottom:13px}
-:root[data-skin="paper"] .card-hd h2{letter-spacing:.1px}
-:root[data-skin="paper"] .sb-item.on,:root[data-skin="paper"] .lp-page-tab.active{background:#ECE8E0;color:var(--text)}
-:root[data-skin="paper"] .sb-logo .mark{background:#55584C}
-:root[data-skin="paper"] #fsFollow .fr-call{background:#F7F4ED}
-:root[data-skin="paper"] .nc-band{background:#F5F2EB;border-radius:3px}
-:root[data-skin="paper"] .lo-chart{background:#FBF9F4;border-radius:4px}
-:root[data-skin="paper"] #fsFollow .fr-item{padding-top:15px!important;padding-bottom:15px!important}
-:root[data-skin="paper"] .v3-service-node-card .node{background:var(--card)!important;border-radius:4px}
-:root[data-skin="paper"] .v12-rank-me{background:#F4F1EA}
-:root[data-skin="paper"] .tn-tab.on::after{background:#6C7664}
-:root[data-skin="paper"] .lo-two>.lo-sec{padding-top:15px}
-/* Section list — squared regions, clear section bars, aligned data rows. */
-:root[data-skin="ledger"] .card-hd,:root[data-skin="ledger"] #fsKpis .lo-head{background:#F1F4F7;border-bottom:1px solid var(--line);min-height:45px}
-:root[data-skin="ledger"] #view-stuDetail .nc-cover{background:#F1F4F7!important;padding-bottom:11px!important;margin-bottom:4px}
-:root[data-skin="ledger"] .npar>.nc-sh{background:#F1F4F7;padding:9px 12px;margin:-13px -14px 14px;border-bottom:1px solid var(--line)}
-:root[data-skin="ledger"] .nc-sub{font-size:11px;color:var(--muted)}
-:root[data-skin="ledger"] .nc-band{background:#F0F4F7;border-radius:2px}
-:root[data-skin="ledger"] .sb-logo .mark{border-radius:4px}
-:root[data-skin="ledger"] .sb-item,:root[data-skin="ledger"] .lp-page-tab{border-radius:3px}
-:root[data-skin="ledger"] .sb-item.on,:root[data-skin="ledger"] .lp-page-tab.active{background:#E7EDF3;color:#2E4D68}
-:root[data-skin="ledger"] .sb-item.on .i{color:#2E4D68}
-:root[data-skin="ledger"] #taskCard .tn-hd{background:#F1F4F7;padding-top:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
-:root[data-skin="ledger"] .lo-sec-t{font-weight:600}
-:root[data-skin="ledger"] .lo-sec-t>span{font-weight:400;color:var(--muted)}
-:root[data-skin="ledger"] #fsFollow .fr-call{background:#F2F5F8;border-radius:3px}
-:root[data-skin="ledger"] .v3-service-node-card .node{border-radius:3px}
-:root[data-skin="ledger"] .v12-rank li{padding-top:10px;padding-bottom:10px}
-:root[data-skin="ledger"] .tbl-wrap,:root[data-skin="ledger"] .v3-tabcard{border-radius:3px}
-/* Bright cards — a softly recessed canvas, with elevation on the main cards only. */
-:root[data-skin="airy"] .card,:root[data-skin="airy"] .ncard,:root[data-skin="airy"] .npar,:root[data-skin="airy"] #fsKpis,:root[data-skin="airy"] #taskCard,:root[data-skin="airy"] #calCard,:root[data-skin="airy"] #fsFollow,:root[data-skin="airy"] .kpi{border-color:#E3E9EF!important;box-shadow:0 1px 3px rgba(38,56,76,.035),0 5px 14px rgba(38,56,76,.035)!important}
-:root[data-skin="airy"] .card-hd,:root[data-skin="airy"] #fsKpis .lo-head{padding-top:14px;padding-bottom:14px;border-bottom-color:#EDF0F4}
-:root[data-skin="airy"] .head-icon{color:var(--muted)}
-:root[data-skin="airy"] .sb-logo .mark{border-radius:9px}
-:root[data-skin="airy"] .sb-item{border-radius:8px}
-:root[data-skin="airy"] .sb-item.on,:root[data-skin="airy"] .lp-page-tab.active{background:#E9F0F4;color:var(--action)}
-:root[data-skin="airy"] .sb-item.on .i{color:var(--action)}
-:root[data-skin="airy"] .nc-band{background:#F3F7F9;border-radius:7px}
-:root[data-skin="airy"] #fsFollow .fr-call{background:#F4F7F9;border-radius:8px}
-:root[data-skin="airy"] .v12-rank-me{background:#F1F6F9;border-radius:7px}
-:root[data-skin="airy"] .lo-chart{background:#F7F9FB;border-radius:7px}
-:root[data-skin="airy"] .v3-service-node-card .node{border-radius:9px;box-shadow:none!important}
-/* A compact visual catalog groups the new options separately. */
-.skin-pop{width:min(470px,calc(100vw - 24px));max-height:min(710px,calc(100dvh - 80px));border-radius:13px}
-.skin-head{padding:17px 18px 14px}
-.skin-scroll{padding:0 14px 14px}
-.skin-sep{margin:15px 2px 9px;font-size:11.5px;font-weight:600;color:var(--text-2)}
-.skin-sep span{font-size:10.5px;color:var(--muted)}
-.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.skin-item{display:flex;flex-direction:column;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px;min-width:0}
-.skin-item:hover{border-color:var(--line-str);background:var(--section);box-shadow:none}
-.skin-item.on{border-color:var(--action);box-shadow:0 0 0 1px var(--action);background:var(--card)}
-.skin-mini{width:auto;height:62px;flex:none;border-radius:var(--p-radius);border-color:var(--p-line);background:var(--p-bg)}
-.skin-mini-side{background:var(--p-nav);width:22px;padding:6px 6px}
-.skin-mini-side i:first-child{background:var(--p-action);height:8px}
-.skin-mini-top{height:13px}
-.skin-mini-top:before{background:var(--p-brand)}
-.skin-mini-main{padding:0 6px 5px}
-.skin-mini-metrics{margin:5px 0;gap:4px}
-.skin-mini-metrics i{height:15px;background:var(--p-card);border-radius:var(--p-radius);box-shadow:0 0 0 .5px var(--p-line)}
-.skin-mini-metrics i:first-child{background:var(--p-card)}
-.skin-mini-lines{background:var(--p-card);height:17px;border-radius:var(--p-radius);padding:4px 5px;box-shadow:var(--p-shadow)}
-.skin-item[data-k="ledger"] .skin-mini-top{background:#EAF0F5}
-.skin-item[data-k="paper"] .skin-mini-lines{background:#F7F4ED}
-.skin-item[data-k="clarity"] .skin-mini-metrics i:first-child{border-top:2px solid #87A6D2}
-.skin-item-foot{padding:9px 3px 3px;gap:6px;min-height:46px}
-.skin-item-name{font-size:12px;line-height:1.3;font-weight:500}
-.skin-item-foot small{font-size:10px;line-height:1.4;margin-top:4px;color:var(--muted)}
-.skin-check{width:15px;height:15px;flex:none}
-.skin-item-name em{font-size:9px;font-weight:400;padding:1px 4px;background:var(--section);color:var(--muted)}
-.skin-footer{padding:12px 17px}
-@media(max-width:500px){.skin-mini{height:55px}.skin-item-name{font-size:11.5px}.skin-item-foot small{font-size:9.5px}.skin-scroll{padding-left:11px;padding-right:11px}.skin-item-foot{min-height:46px}}
-/* Closed dialogs must release the keyboard focus before appearance settings open. */
+/* 关闭的弹窗需先释放焦点。 */
 .modal:not(.on){visibility:hidden}
 .modal.on{visibility:visible}
-/* New variants change the visual organization of the workspace. */
-:root[data-skin="rail"]{
- --canvas:#F2F5F8;--card:#FFFFFF;--section:#F5F7FA;--chip:#EDF1F6;
- --line:#E0E6EE;--line-str:#C6D0DD;--text:#243043;--text-2:#435269;--muted:#69768A;--gray:#7C8799;
- --brand:#4777B1;--brand-2:#38659C;--brand-3:#2B507D;--brand-accent:#8EAACB;--brand-mid:#B3C8DF;--brand-weak:#EEF4FB;--brand-line:#D7E4F2;
- --action:#355B87;--action-hover:#294A70;--chart:#5E83AE;--r:9px;--r-s:6px;
- --nav-bg:#202C3F;--thead:#EDF2F7;--zebra:#FAFBFD;--hover-row:#F0F5FB;
-}
-:root[data-skin="rail"] .sidebar{background:#202C3F!important;border-right-color:#202C3F}
-:root[data-skin="rail"] .sb-logo{border-bottom-color:#354156}
-:root[data-skin="rail"] .sb-logo .mark{background:#6388B5;color:#FFF;border-radius:7px}
-:root[data-skin="rail"] .sb-logo .lb{color:#EEF3FA}
-:root[data-skin="rail"] .sb-item{color:#AFBBD0;border-radius:6px}
-:root[data-skin="rail"] .sb-item:hover{background:#2B3A50;color:#FFF}
-:root[data-skin="rail"] .sb-item.on,:root[data-skin="rail"] .sb-item.on:hover{background:#3A5070;color:#FFF}
-:root[data-skin="rail"] .sb-item.on .i{color:#FFF}
-:root[data-skin="rail"] .sb-foot{border-color:#354156}
-:root[data-skin="rail"] .sb-item::after{background:#FFF;color:#243043;border-color:#D8E0EA}
-:root[data-skin="rail"] .lp-page-tab.active{background:#EDF3FA;color:#355B87}
-:root[data-skin="rail"] .card-hd h2 .i,:root[data-skin="rail"] #fsKpis .lo-head h2 .i{color:#6C819A}
-:root[data-skin="rail"] .nc-band{background:#F1F5FA;border-left:2px solid #A9BFD7;border-radius:4px}
-:root[data-skin="rail"] #fsFollow .fr-chip.type{background:#F0F4FA;color:#46688E}
-:root[data-skin="rail"] #fsKpis .lo-big b{color:#2D4868}
-:root[data-skin="rail"] .v12-rank-me{background:#EDF3F9}
-/* A continuous workbook: white paper, horizontal rules, no stacked frames. */
-:root[data-skin="workbook"]{
- --canvas:#FFFFFF;--card:#FFFFFF;--section:#F7F7F8;--chip:#F1F1F3;--nav-bg:#FBFBFC;
- --line:#E4E5E8;--line-str:#C7C9D0;--text:#242529;--text-2:#4A4C52;--muted:#72747C;--gray:#83858D;
- --brand:#456A93;--brand-2:#3B608A;--brand-3:#2D4B6E;--brand-accent:#8FA4BD;--brand-mid:#B9C6D7;--brand-weak:#F0F4F9;--brand-line:#D9E2ED;
- --action:#282A30;--action-hover:#41444B;--chart:#77889E;--r:0px;--r-s:4px;--thead:#F2F3F5;--zebra:#FAFAFB;--hover-row:#F2F4F7;
-}
-:root[data-skin="workbook"] .wrap{padding-top:20px}
-:root[data-skin="workbook"] .card,:root[data-skin="workbook"] .ncard,:root[data-skin="workbook"] .npar,:root[data-skin="workbook"] #fsKpis,:root[data-skin="workbook"] #taskCard,:root[data-skin="workbook"] #calCard,:root[data-skin="workbook"] #fsFollow{border:0!important;border-radius:0;box-shadow:none!important}
-:root[data-skin="workbook"] .card-hd,:root[data-skin="workbook"] #fsKpis .lo-head{padding-top:12px;padding-bottom:13px;border-bottom:1px solid #D8DAE0;background:transparent}
-:root[data-skin="workbook"] .card-hd h2,:root[data-skin="workbook"] #fsKpis .lo-head h2{font-size:14px;font-weight:600;color:#242529}
-:root[data-skin="workbook"] .sb-logo .mark{background:#35373D;border-radius:4px}
-:root[data-skin="workbook"] .sb-item.on,:root[data-skin="workbook"] .lp-page-tab.active{background:#EBEDF0;color:#242529}
-:root[data-skin="workbook"] #view-stuDetail .fs-cols{gap:16px}
-:root[data-skin="workbook"] #fsColM,:root[data-skin="workbook"] #fsColR{position:relative}
-:root[data-skin="workbook"] #fsColM:before,:root[data-skin="workbook"] #fsColR:before{content:'';position:absolute;left:-9px;top:0;bottom:0;width:1px;background:#EBECEF;pointer-events:none}
-:root[data-skin="workbook"] #view-stuDetail .nc-cover{border-bottom:1px solid #D8DAE0;padding-top:12px;padding-bottom:13px!important;margin-bottom:9px}
-:root[data-skin="workbook"] .nc-kick,:root[data-skin="workbook"] .npar .nc-sh{font-size:14px}
-:root[data-skin="workbook"] .nc-band{padding:10px 0;background:transparent;border:0;border-top:1px solid #ECEDEF;border-radius:0}
-:root[data-skin="workbook"] .npar>.nc-sh{padding-bottom:12px;border-bottom:1px solid #D8DAE0}
-:root[data-skin="workbook"] .lo-chart{background:transparent;border-radius:0}
-:root[data-skin="workbook"] .lo-two{border-top-color:#ECEDEF}
-:root[data-skin="workbook"] #taskCard .tn-hd{padding-top:13px;padding-bottom:12px}
-:root[data-skin="workbook"] #taskCard .tn-tabs{border-color:#D8DAE0}
-:root[data-skin="workbook"] #fsFollow .fr-call{background:#F6F7F9;border-radius:3px}
-:root[data-skin="workbook"] #stuTabs.v3-maintabs{border:0;border-bottom:1px solid #D8DAE0;border-radius:0;padding:0;background:transparent}
-:root[data-skin="workbook"] #stuTabs.v3-maintabs>button{border-radius:0;border-bottom:2px solid transparent;background:transparent}
-:root[data-skin="workbook"] #stuTabs.v3-maintabs>button.on{border-bottom-color:#424B59;background:transparent}
-:root[data-skin="workbook"] .v3-tabcard{border-radius:0;border-left:0;border-right:0}
-:root[data-skin="workbook"] #view-dash .kpi-grid{gap:0;border-bottom:1px solid #D8DAE0;padding-bottom:15px}
-:root[data-skin="workbook"] #view-dash .kpi,:root[data-skin="workbook"] #view-dash .kpi:first-child{border:0!important;border-right:1px solid #E5E6EA!important;border-radius:0;box-shadow:none!important;padding:12px 18px;min-height:120px}
-:root[data-skin="workbook"] #view-dash .kpi:last-child{border-right:0!important}
-:root[data-skin="workbook"] .v3-service-node-card .node-grid{gap:0;border-top:1px solid #E5E6EA}
-:root[data-skin="workbook"] .v3-service-node-card .node{border:0!important;border-right:1px solid #E5E6EA!important;border-bottom:1px solid #E5E6EA!important;border-radius:0;padding:15px 14px;min-height:105px}
-:root[data-skin="workbook"] .v3-service-node-card .node:nth-child(4n){border-right:0!important}
-:root[data-skin="workbook"] .v12-rank-me{border-radius:0;background:#F4F5F7}
-/* Section indexes add a small, stable visual cue to each content group. */
+/* 彩色索引：为每个内容分区加稳定的视觉索引色。 */
 :root[data-skin="index"]{
  --canvas:#F5F6F8;--card:#FFFFFF;--section:#F6F7F9;--chip:#EFF1F5;--nav-bg:#F9FAFC;
  --line:#E4E7ED;--line-str:#CCD3DE;--text:#29313F;--text-2:#48556A;--muted:#6C7789;--gray:#7F8998;
@@ -3489,16 +3223,12 @@ table.tbl tbody tr:hover>td{background:var(--hover-row)!important}
 :root[data-skin="index"] #view-dash .v3-target-card{border-top:3px solid #7B9FBF!important}
 :root[data-skin="index"] #view-dash .v3-lp-podium-card{border-top:3px solid #A292B2!important}
 
-/* ===== 业务线主题：Tiger School / SayABC（共用彩色索引皮肤，只换主题色与 logo） ===== */
-:root[data-skin="index"][data-line="tiger"]{
+/* ===== 业务线：Tiger School / SayABC（共用彩色索引皮肤与蓝色主题，仅换 logo 与名称） ===== */
+:root[data-skin="index"][data-line="tiger"],
+:root[data-skin="index"][data-line="sayabc"]{
  --brand:#2A5EA8;--brand-2:#1B4F8F;--brand-3:#143F73;--brand-accent:#9DBCDE;--brand-mid:#B7CDE6;--brand-weak:#F0F5FB;--brand-line:#D5E2F1;
  --action:#1B4F8F;--action-hover:#143F73;--chart:#5E8CC4;
  --line-sel-bg:#E8EFF8;--line-sel-fg:#143E78;
-}
-:root[data-skin="index"][data-line="sayabc"]{
- --brand:#128168;--brand-2:#0F6E56;--brand-3:#0B5745;--brand-accent:#8FCDB9;--brand-mid:#B4DED1;--brand-weak:#EDF8F3;--brand-line:#C6E6DA;
- --action:#0F6E56;--action-hover:#0B5745;--chart:#3E9E7F;
- --line-sel-bg:#E6F4EF;--line-sel-fg:#0A5240;
 }
 :root[data-skin="index"][data-line] .sb-logo .mark{background:var(--action);border-radius:7px}
 :root[data-skin="index"][data-line] .sb-item.on,
@@ -3517,176 +3247,20 @@ table.tbl tbody tr:hover>td{background:var(--hover-row)!important}
 .line-switch button.on{background:var(--card);color:var(--line-sel-fg,#29313F);font-weight:600;box-shadow:0 1px 2px rgba(29,41,61,.08)}
 .line-switch .ls-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
 :root[data-skin="index"][data-line] .v12-me{margin-left:0}
-/* Keep the new options as readable as the selected everyday variants. */
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .card-hd h2,
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) #fsKpis .lo-head h2,
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) #taskCard .tn-ttl,
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) #fsFollow .card-hd h2{font-size:14px;font-weight:600}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .nc-kv .kv .v,
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .np-row .v{font-size:13px}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) #fsFollow .fr-txt{font-size:13px;line-height:1.85}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .fr-k{font-size:11.5px}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .tn-t{font-size:13px}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) .tn-r1>b{font-size:13px}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) table.tbl thead th{font-size:12.5px!important}
-:root:is([data-skin="rail"],[data-skin="workbook"],[data-skin="index"]) table.tbl td{font-size:12.5px}
-/* Visual catalog: the third feature spans the row; no empty cell is left behind. */
-.skin-grid.featured .skin-item:last-child{grid-column:1/-1;flex-direction:row;gap:12px;align-items:center;padding:8px}
-.skin-grid.featured .skin-item:last-child .skin-mini{width:156px;flex:none;height:54px}
-.skin-grid.featured .skin-item:last-child .skin-item-foot{flex:1;padding:2px 4px 2px 0}
-.skin-mini-content{display:flex;gap:4px;height:18px;margin-top:4px}
-.skin-mini-region{display:flex;flex-direction:column;gap:3px;flex:1;padding:4px;background:var(--p-card);border:1px solid var(--p-line);border-radius:var(--p-radius)}
-.skin-mini-region i{display:block;height:2px;border-radius:2px;background:color-mix(in srgb,var(--p-ink) 14%,transparent)}
-.skin-item[data-k="rail"] .skin-mini-side i{background:#7C8BA2}
-.skin-item[data-k="rail"] .skin-mini-side i:first-child{background:#6388B5}
-.skin-item[data-k="rail"] .skin-mini-side i:nth-child(2){background:#C4D4E8}
-.skin-item[data-k="workbook"] .skin-mini-metrics{gap:0}
-.skin-item[data-k="workbook"] .skin-mini-metrics i{border-radius:0;box-shadow:none;border-bottom:1px solid #D9DCE2;border-right:1px solid #D9DCE2}
-.skin-item[data-k="workbook"] .skin-mini-region{border:0;border-top:1px solid #D9DCE2;padding:3px;border-radius:0}
-.skin-item[data-k="index"] .skin-mini-metrics i:nth-child(1){border-top:2px solid #8392BB}
-.skin-item[data-k="index"] .skin-mini-metrics i:nth-child(2){border-top:2px solid #8CA798}
-.skin-item[data-k="index"] .skin-mini-metrics i:nth-child(3){border-top:2px solid #C0A880}
-.skin-item[data-k="index"] .skin-mini-region:nth-child(1){border-top:2px solid #7B9FBF}
-.skin-item[data-k="index"] .skin-mini-region:nth-child(2){border-top:2px solid #A292B2}
-@media(max-width:500px){.skin-grid.featured .skin-item:last-child .skin-mini{width:120px}.skin-grid.featured .skin-item:last-child{gap:8px}}
-@media(max-width:1080px){:root[data-skin="workbook"] #fsColM:before,:root[data-skin="workbook"] #fsColR:before{display:none}}
-/* Frosted glass: a quiet fixed backdrop, translucent shells, readable content. */
-:root[data-skin="glass"]{
- --canvas:#EDF3F8;--card:rgba(255,255,255,.80);--section:rgba(244,248,252,.82);--chip:#EDF2F7;--nav-bg:rgba(249,252,255,.72);
- --line:#DEE6EF;--line-str:#C8D4E2;--text:#263548;--text-2:#44576F;--muted:#65788E;--gray:#788BA0;
- --brand:#5B819F;--brand-2:#446D8D;--brand-3:#345773;--brand-accent:#97B4C8;--brand-mid:#B8CEDD;--brand-weak:#EDF4F9;--brand-line:#D4E4EF;
- --action:#466C89;--action-hover:#335771;--chart:#759CB7;--r:16px;--r-s:8px;
- --thead:rgba(242,248,253,.96);--zebra:rgba(245,249,253,.92);--hover-row:#EEF5FA;
-}
-:root[data-skin="glass"] body{
- background:radial-gradient(ellipse at 8% 8%,#D7E7F4 0,transparent 48%),radial-gradient(ellipse at 92% 16%,#E0EDE9 0,transparent 45%),radial-gradient(ellipse at 74% 94%,#E5E1F1 0,transparent 53%),#EDF3F8;
- background-attachment:fixed;
-}
-:root[data-skin="glass"] .main{background:transparent;min-height:100vh}
-:root[data-skin="glass"] .sidebar{background:rgba(249,252,255,.66)!important;border-right:1px solid rgba(255,255,255,.86);backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%)}
-:root[data-skin="glass"] .topbar{background:rgba(251,253,255,.69)!important;border-bottom:1px solid rgba(255,255,255,.92);backdrop-filter:blur(24px) saturate(115%);-webkit-backdrop-filter:blur(24px) saturate(115%)}
-:root[data-skin="glass"] .sb-logo .mark{background:#6587A4;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-:root[data-skin="glass"] .sb-item.on,:root[data-skin="glass"] .lp-page-tab.active{background:rgba(224,235,245,.74);color:#3D607D}
-:root[data-skin="glass"] .sb-item.on .i{color:#3D607D}
-:root[data-skin="glass"] .card,:root[data-skin="glass"] .ncard,:root[data-skin="glass"] .npar,:root[data-skin="glass"] #fsKpis,:root[data-skin="glass"] #taskCard,:root[data-skin="glass"] #calCard,:root[data-skin="glass"] #fsFollow,:root[data-skin="glass"] .kpi{
- background:rgba(255,255,255,.69)!important;border:1px solid rgba(255,255,255,.92)!important;
- box-shadow:0 4px 16px rgba(55,78,105,.045),inset 0 1px 0 rgba(255,255,255,.95)!important;
- backdrop-filter:blur(18px) saturate(112%);-webkit-backdrop-filter:blur(18px) saturate(112%);
-}
-:root[data-skin="glass"] .card-hd,:root[data-skin="glass"] #fsKpis .lo-head{border-bottom-color:rgba(209,222,234,.64);background:transparent;padding-top:13px;padding-bottom:13px}
-:root[data-skin="glass"] .card-hd h2,:root[data-skin="glass"] #fsKpis .lo-head h2,:root[data-skin="glass"] #fsFollow .card-hd h2,:root[data-skin="glass"] #taskCard .tn-ttl{font-size:14px}
-:root[data-skin="glass"] #view-dash .kpi:first-child,:root[data-skin="glass"] #view-dash .kpi:hover{background:rgba(255,255,255,.76)!important;border-color:rgba(255,255,255,.95)!important}
-:root[data-skin="glass"] .nc-band{background:rgba(236,244,250,.75);border-radius:8px}
-:root[data-skin="glass"] .lo-chart{background:rgba(245,249,252,.64);border-radius:8px}
-:root[data-skin="glass"] #fsFollow .fr-call{background:rgba(247,251,254,.78);border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
-:root[data-skin="glass"] .fr-player{background:rgba(255,255,255,.89);border-radius:6px}
-:root[data-skin="glass"] .btn,:root[data-skin="glass"] .icon-btn,:root[data-skin="glass"] .qa,:root[data-skin="glass"] .skin-btn,:root[data-skin="glass"] .v12-call-bind{background:rgba(255,255,255,.91);border-color:#CEDBE7;border-radius:8px}
-:root[data-skin="glass"] input,:root[data-skin="glass"] select,:root[data-skin="glass"] textarea,:root[data-skin="glass"] .lf-box{background:rgba(255,255,255,.94)}
-:root[data-skin="glass"] .v3-service-node-card .node{background:rgba(255,255,255,.52)!important;border-color:rgba(212,225,237,.78)!important;border-radius:9px;box-shadow:none!important}
-:root[data-skin="glass"] .v3-service-node-card .node:hover{background:rgba(255,255,255,.88)!important}
-:root[data-skin="glass"] .v12-rank-me{background:rgba(236,244,250,.8);border-radius:8px}
-:root[data-skin="glass"] .qact{background:rgba(253,254,255,.87);border-color:rgba(255,255,255,.95);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-:root[data-skin="glass"] .skin-pop{background:rgba(250,253,255,.96);border-color:rgba(255,255,255,.98);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
-:root[data-skin="glass"] .modal{background:rgba(254,255,255,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-@supports not (backdrop-filter:blur(1px)){
- :root[data-skin="glass"] .sidebar,:root[data-skin="glass"] .topbar{background:#F7FAFD!important}
- :root[data-skin="glass"] .card,:root[data-skin="glass"] .ncard,:root[data-skin="glass"] .npar,:root[data-skin="glass"] #fsKpis,:root[data-skin="glass"] #taskCard,:root[data-skin="glass"] #calCard,:root[data-skin="glass"] #fsFollow,:root[data-skin="glass"] .kpi{background:#FAFCFE!important}
-}
-/* Wisteria: a neutral workspace with purple reserved for focused signals. */
-:root[data-skin="wisteria"]{
- --canvas:#F5F5F8;--card:#FFFFFF;--section:#F7F7F9;--chip:#F0F0F4;--nav-bg:#FBFBFD;
- --line:#E6E7ED;--line-str:#D1D2DE;--text:#292B35;--text-2:#4D5060;--muted:#717586;--gray:#838797;
- --brand:#8473B5;--brand-2:#725DA8;--brand-3:#5D478F;--brand-accent:#B2A5D2;--brand-mid:#CCC1E2;--brand-weak:#F3F0FA;--brand-line:#E2DAF1;
- --action:#7058A6;--action-hover:#5C448D;--chart:#9987C2;--r:12px;--r-s:7px;
- --thead:#F4F3F8;--zebra:#FBFBFD;--hover-row:#F5F2FA;
-}
-:root[data-skin="wisteria"] .sb-logo .mark{background:#7964AC;border-radius:8px}
-:root[data-skin="wisteria"] .sb-item.on,:root[data-skin="wisteria"] .lp-page-tab.active{background:#F0EBF8;color:#6A529C}
-:root[data-skin="wisteria"] .sb-item.on .i{color:#6A529C}
-:root[data-skin="wisteria"] .card,:root[data-skin="wisteria"] .ncard,:root[data-skin="wisteria"] .npar,:root[data-skin="wisteria"] #fsKpis,:root[data-skin="wisteria"] #taskCard,:root[data-skin="wisteria"] #calCard,:root[data-skin="wisteria"] #fsFollow{box-shadow:0 1px 3px rgba(44,43,61,.025)!important}
-:root[data-skin="wisteria"] #fsKpis .lo-big b{color:#735DA5}
-:root[data-skin="wisteria"] #fsKpis .lo-head h2 .i{color:#8E7DB9}
-:root[data-skin="wisteria"] .nc-band{background:#F7F6FA;border-left:2px solid #C7BCDE;border-radius:5px}
-:root[data-skin="wisteria"] #fsFollow .fr-chip.type{background:#F3EFF9;color:#7964A3}
-:root[data-skin="wisteria"] #fsFollow .fr-call{background:#F7F7FA;border-radius:7px}
-:root[data-skin="wisteria"] .tn-tab.on{color:#6E579F}
-:root[data-skin="wisteria"] #view-dash .kpi:first-child{border-top:2px solid #9C8BC2!important}
-:root[data-skin="wisteria"] .v12-rank-me{background:#F5F2FA;border-radius:7px}
-:root[data-skin="wisteria"] .v12-rank-me b{color:#735DA5}
-:root[data-skin="wisteria"] .v12-rank .bar i{background:#D5CCE6}
-:root[data-skin="wisteria"] .v12-rank li.me .bar i{background:#9987C2}
-/* Modern editorial: precise ink frames, measured hard shadows, a terracotta accent. */
-:root[data-skin="editorial"]{
- --canvas:#F3F1EB;--card:#FFFEFC;--section:#F8F6F1;--chip:#EEEAE3;--nav-bg:#FAF9F5;
- --line:#E3DED4;--line-str:#BEB5A7;--text:#2E2C28;--text-2:#514D46;--muted:#797268;--gray:#8B8276;
- --brand:#A56346;--brand-2:#935237;--brand-3:#75412E;--brand-accent:#C6997E;--brand-mid:#DAC1AD;--brand-weak:#F9F0E9;--brand-line:#EBD8CA;
- --action:#A85031;--action-hover:#8B4027;--chart:#AF876D;--r:3px;--r-s:3px;
- --thead:#EEEAE2;--zebra:#FBF9F4;--hover-row:#F5F0E7;
-}
-:root[data-skin="editorial"] .card,:root[data-skin="editorial"] .ncard,:root[data-skin="editorial"] .npar,:root[data-skin="editorial"] #fsKpis,:root[data-skin="editorial"] #taskCard,:root[data-skin="editorial"] #calCard,:root[data-skin="editorial"] #fsFollow,:root[data-skin="editorial"] .kpi{border-color:#BCB4A7!important;box-shadow:2px 2px 0 #E1DCD2!important}
-:root[data-skin="editorial"] .card-hd,:root[data-skin="editorial"] #fsKpis .lo-head{border-bottom:1px solid #DAD3C7;background:transparent}
-:root[data-skin="editorial"] .card-hd h2{font-size:14px;letter-spacing:.1px}
-:root[data-skin="editorial"] .card-hd h2:after{content:'';width:9px;height:3px;background:#C18C6D;display:inline-block;margin-left:2px;flex:none}
-:root[data-skin="editorial"] .sb-logo .mark{background:#36342E;border-radius:3px}
-:root[data-skin="editorial"] .sb-item{border-radius:3px}
-:root[data-skin="editorial"] .sb-item.on{background:#EEE9DF;color:#4B4439}
-:root[data-skin="editorial"] .sb-item.on .i{color:#8F5A3E}
-:root[data-skin="editorial"] .lp-page-tab.active{background:#FFFEFC;border:1px solid #BCB4A7;border-bottom:2px solid #A9714F;color:#4A4237;border-radius:3px}
-:root[data-skin="editorial"] .nc-kick,:root[data-skin="editorial"] .npar .nc-sh{font-size:14px}
-:root[data-skin="editorial"] .nc-band{background:#F6F2E9;border-radius:2px;border-left:2px solid #B89375}
-:root[data-skin="editorial"] #fsKpis .lo-big b{color:#302D27;font-weight:650}
-:root[data-skin="editorial"] .lo-chart{background:#FAF7F0;border-radius:1px}
-:root[data-skin="editorial"] #fsFollow .fr-chip.type{background:#F8EEE5;color:#8D634A}
-:root[data-skin="editorial"] #fsFollow .fr-call{background:#F7F3EC;border-radius:2px}
-:root[data-skin="editorial"] .v12-rank-me{background:#F2EDE3;border-radius:2px}
-:root[data-skin="editorial"] .v3-service-node-card .node{border-color:#DED6CA!important;border-radius:2px;box-shadow:none!important}
-:root[data-skin="editorial"] .btn,:root[data-skin="editorial"] .icon-btn{border-radius:3px}
-:root[data-skin="editorial"] .v3-tabcard,:root[data-skin="editorial"] .tbl-wrap{border-radius:2px}
-/* Readability stays consistent across the new themes. */
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) #fsKpis .lo-head h2,
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) #fsFollow .card-hd h2,
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) #taskCard .tn-ttl{font-size:14px;font-weight:600}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) .nc-kv .kv .v,
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) .np-row .v{font-size:13px}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) #fsFollow .fr-txt{font-size:13px;line-height:1.85}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) .fr-k{font-size:11.5px}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) .tn-t{font-size:13px}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) table.tbl thead th{font-size:12.5px!important}
-:root:is([data-skin="glass"],[data-skin="wisteria"],[data-skin="editorial"]) table.tbl td{font-size:12.5px}
-/* Three new directions at a glance; existing themes stay in one compact catalog. */
-.skin-pop{width:min(540px,calc(100vw - 24px))}
-.skin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.skin-grid.featured .skin-item:last-child{grid-column:auto;flex-direction:column;gap:0;align-items:stretch;padding:6px}
-.skin-grid.featured .skin-item:last-child .skin-mini{width:auto;height:62px;flex:none}
-.skin-grid.featured .skin-item:last-child .skin-item-foot{flex:1;padding:9px 3px 3px;min-height:46px}
-.skin-grid.existing .skin-item:last-child{grid-column:1/-1;flex-direction:row;gap:14px;align-items:center;padding:8px}
-.skin-grid.existing .skin-item:last-child .skin-mini{width:156px;height:54px;flex:none}
-.skin-grid.existing .skin-item:last-child .skin-item-foot{flex:1;padding:2px 4px 2px 0}
-.skin-item[data-k="glass"] .skin-mini{background:linear-gradient(135deg,#D8EAF4,#E5E6F3 55%,#DCECE5);border:1px solid #FFF}
-.skin-item[data-k="glass"] .skin-mini-side{background:rgba(255,255,255,.58)}
-.skin-item[data-k="glass"] .skin-mini-metrics i,:root .skin-item[data-k="glass"] .skin-mini-region{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.85)}
-.skin-item[data-k="wisteria"] .skin-mini-metrics i:first-child{border-top:2px solid #AA9BCB}
-.skin-item[data-k="wisteria"] .skin-mini-top:before{background:#9987C2}
-.skin-item[data-k="editorial"] .skin-mini-metrics i,:root .skin-item[data-k="editorial"] .skin-mini-region{border:1px solid #BCB4A7;box-shadow:1px 1px 0 #E1DCD2;border-radius:0}
-.skin-item[data-k="editorial"] .skin-mini-top:before{background:#A9714F}
-@media(max-width:500px){
- .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .skin-grid.featured .skin-item:last-child{grid-column:1/-1;flex-direction:row;gap:8px;align-items:center;padding:8px}
- .skin-grid.featured .skin-item:last-child .skin-mini{width:120px;height:54px}
- .skin-grid.featured .skin-item:last-child .skin-item-foot{flex:1;padding:2px 4px 2px 0;min-height:auto}
- .skin-grid.existing .skin-item:last-child .skin-mini{width:120px}
- .skin-grid.existing .skin-item:last-child{gap:8px}
-}
-:root[data-skin="glass"] .lo-sched{background:transparent}
-:root[data-skin="glass"] #view-dash .kpi:first-child{box-shadow:0 4px 16px rgba(55,78,105,.045),inset 0 1px 0 rgba(255,255,255,.95)!important}
-:root[data-skin="editorial"] #view-dash .kpi:first-child,:root[data-skin="editorial"] #view-dash .kpi:hover{border-color:#BCB4A7!important;box-shadow:2px 2px 0 #E1DCD2!important}
-:root[data-skin="glass"] .qact .qa:first-of-type{background:var(--action);border-color:var(--action);color:#FFFFFF}
-:root[data-skin="glass"] .qact .qa:first-of-type:hover{background:var(--action-hover);border-color:var(--action-hover)}
-
+/* 跨页面可读性（彩色索引）。 */
+:root[data-skin="index"] .card-hd h2,
+:root[data-skin="index"] #fsKpis .lo-head h2,
+:root[data-skin="index"] #taskCard .tn-ttl,
+:root[data-skin="index"] #fsFollow .card-hd h2{font-size:14px;font-weight:600}
+:root[data-skin="index"] .nc-kv .kv .v,
+:root[data-skin="index"] .np-row .v{font-size:13px}
+:root[data-skin="index"] #fsFollow .fr-txt{font-size:13px;line-height:1.85}
+:root[data-skin="index"] .fr-k{font-size:11.5px}
+:root[data-skin="index"] .tn-t{font-size:13px}
+:root[data-skin="index"] .tn-r1>b{font-size:13px}
+:root[data-skin="index"] table.tbl thead th{font-size:12.5px!important}
+:root[data-skin="index"] table.tbl td{font-size:12.5px}
 </style>
-<script id="lp-appearance-init">
-window.LP_THEMES=[{"k":"glass","n":"磨砂玻璃","d":"半透层次 · 清透轻盈","g":0,"action":"#466C89","r":"16px","p":{"canvas":"#EDF3F8","card":"rgba(255,255,255,.8)","nav":"rgba(249,252,255,.72)","line":"#D9E4EE","brand":"#5B819F","action":"#6587A4","text":"#263548","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"4px","shadow":"0 1px 3px rgba(55,78,105,.08)"}},{"k":"wisteria","n":"紫藤","d":"中性色面 · 紫色强调","g":0,"action":"#7058A6","r":"12px","p":{"canvas":"#F5F5F8","card":"#FFFFFF","nav":"#FBFBFD","line":"#E6E7ED","brand":"#8473B5","action":"#7964AC","text":"#292B35","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"3px","shadow":"none"}},{"k":"editorial","n":"现代编辑","d":"硬朗细线 · 清晰层级","g":0,"action":"#A85031","r":"3px","p":{"canvas":"#F3F1EB","card":"#FFFEFC","nav":"#FAF9F5","line":"#BCB4A7","brand":"#A56346","action":"#36342E","text":"#2E2C28","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"0px","shadow":"1px 1px 0 #E1DCD2"}},{"k":"rail","n":"墨色侧栏","d":"深浅对比 · 导航清楚","g":1,"action":"#355B87","r":"9px","p":{"canvas":"#F2F5F8","card":"#FFFFFF","nav":"#202C3F","line":"#E0E6EE","brand":"#4777B1","action":"#6388B5","text":"#243043","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"3px","shadow":"none"}},{"k":"workbook","n":"无框工作簿","d":"连续版面 · 轻量有序","g":1,"action":"#282A30","r":"0px","p":{"canvas":"#FFFFFF","card":"#FFFFFF","nav":"#FBFBFC","line":"#E4E5E8","brand":"#456A93","action":"#35373D","text":"#242529","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"0px","shadow":"none"}},{"k":"index","n":"彩色索引","d":"色彩分区 · 快速定位","g":1,"action":"#3F597B","r":"10px","p":{"canvas":"#F5F6F8","card":"#FFFFFF","nav":"#F9FAFC","line":"#E4E7ED","brand":"#5B7699","action":"#59718F","text":"#29313F","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"3px","shadow":"none"}},{"k":"clarity","n":"清晰蓝","d":"蓝白分明 · 操作清楚","g":1,"action":"#2F5FAD","r":"3px","p":{"canvas":"#F3F5F8","card":"#FFFFFF","nav":"#F9FAFC","line":"#E2E7EE","brand":"#3568B4","action":"#2F5FAD","text":"#26272B","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"3px","shadow":"none"}},{"k":"paper","n":"暖纸阅读","d":"温和纸色 · 阅读舒适","g":1,"action":"#47453D","r":"2px","p":{"canvas":"#F5F3EF","card":"#FFFEFC","nav":"#F8F6F2","line":"#E8E2D8","brand":"#5C6F68","action":"#47453D","text":"#26272B","hero":"#FFFEFC","heroend":"#FFFEFC","radius":"2px","shadow":"none"}},{"k":"ledger","n":"分区清单","d":"分区明确 · 整齐紧凑","g":1,"action":"#304E68","r":"1px","p":{"canvas":"#F3F5F7","card":"#FFFFFF","nav":"#F8F9FB","line":"#DFE4EA","brand":"#456683","action":"#304E68","text":"#26272B","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"1px","shadow":"none"}},{"k":"airy","n":"明亮卡片","d":"轻盈层次 · 视觉舒展","g":1,"action":"#33495B","r":"4px","p":{"canvas":"#EEF2F5","card":"#FFFFFF","nav":"#F8FAFC","line":"#E8ECF1","brand":"#52728B","action":"#33495B","text":"#26272B","hero":"#FFFFFF","heroend":"#FFFFFF","radius":"4px","shadow":"0 1px 3px rgba(38,56,76,.09)"}}];(function(){var k='clarity',saved=null,map={cal:'clarity',linear:'clarity',vercel:'workbook',tiger:'paper'};try{saved=localStorage.getItem('lp-theme');k=map[saved]||saved||k}catch(e){}if(!window.LP_THEMES.some(function(t){return t.k===k}))k='clarity';document.documentElement.setAttribute('data-skin',k);if(saved!==k)try{localStorage.setItem('lp-theme',k)}catch(e){}})();
-</script>
 
 <style id="parent-sections-shared">
 /* Shared parent-card structure; theme tokens supply the colors in every skin. */
@@ -3771,12 +3345,35 @@ window.LP_THEMES=[{"k":"glass","n":"磨砂玻璃","d":"半透层次 · 清透轻
 .lp-recording-placeholder .fr-track i{width:0}
 .lp-recording-placeholder .lp-recording-label{font-size:10px;color:var(--muted);margin-left:2px}
 .fr-call .lp-call-no-answer{font-size:11px;color:var(--muted);padding-top:10px}
-:root[data-skin="glass"] .lp-call-float,:root[data-skin="glass"] .lp-call-pending{background:rgba(253,254,255,.93);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 @media(max-width:600px){.lp-call-float,.lp-call-pending{right:16px;bottom:80px}.lp-account-kvs{grid-template-columns:98px minmax(0,1fr)}#v3Modal.lp-account-modal .m-ft,#v3Modal.lp-follow-modal .m-ft{flex-wrap:wrap}}
+#view-parList .v12-wx{cursor:pointer;transition:filter .15s}
+#view-parList .v12-wx:hover{filter:brightness(.96)}
+.par-id-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-parList button.v12-wx{appearance:none;-webkit-appearance:none;font:inherit;font-size:11px;font-weight:600;line-height:1;border:0;cursor:pointer;transition:background .15s,box-shadow .15s}
+#view-parList button.v12-wx.unbound{background:var(--chip);color:var(--gray);box-shadow:inset 0 0 0 1px var(--line)}
+#view-parList button.v12-wx.bound{background:color-mix(in srgb,var(--ok) 11%,#fff);color:color-mix(in srgb,var(--ok) 78%,#000);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 28%,#fff)}
+#view-parList button.v12-wx:hover{filter:none;box-shadow:inset 0 0 0 1px currentColor}
+#view-parList button.v12-wx.unbound:hover{background:var(--line);color:var(--text-2)}
+#view-parList button.v12-wx.bound:hover{background:color-mix(in srgb,var(--ok) 16%,#fff)}
+#view-parList button.v12-wx.bound:hover{filter:brightness(.97)}
+.wx-search{position:relative;margin:0 0 12px}
+.wx-search input{width:100%;height:34px;padding:0 12px 0 32px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--text);background:var(--surface);outline:none}
+.wx-search input::placeholder{color:var(--muted)}
+.wx-search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-weak)}
+.wx-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);pointer-events:none}
+.wx-empty td{text-align:center;color:var(--muted);padding:22px 10px!important}
+.wx-table{width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--line-str);border-radius:8px;overflow:hidden}
+.wx-table th{background:var(--thead)!important;color:var(--text-2);font-weight:600;font-size:11.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-str);white-space:nowrap}
+.wx-table td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--text)}
+.wx-table tr:last-child td{border-bottom:0}
+.wx-table .c{text-align:center}
+.wx-ava{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:17px;line-height:1;flex:none}
+.wx-nick{font-weight:600;color:var(--text)}
 
 </style>
 <style id="lp-order-fields-style">
-.lp-order-table{min-width:1240px!important;table-layout:auto!important}
+.lp-order-table{min-width:100%!important;table-layout:auto!important}
+#view-ordList table.lp-order-table{min-width:1100px!important;width:100%}
 .lp-order-table th{white-space:nowrap;font-size:11px}
 .lp-order-table td{vertical-align:middle;font-size:13px}
 .lp-order-table .lp-order-num{font-variant-numeric:tabular-nums;font-weight:600;text-align:center;white-space:nowrap}
@@ -3849,18 +3446,32 @@ window.LP_THEMES=[{"k":"glass","n":"磨砂玻璃","d":"半透层次 · 清透轻
 
 </style>
 <style id="lp-balance-course-style">
-.lp-balance-table{min-width:1050px!important}
+.lp-balance-table{min-width:1120px!important;table-layout:fixed}
+.lp-balance-table thead tr:first-child th.lg-txt{text-align:left!important;padding-left:12px}
+/* 课时变动 */
+.v3-muted-num{color:var(--gray);font-weight:400}
+.lp-lg-num{font-variant-numeric:tabular-nums;text-align:right}
+.lp-lg-type{border-bottom:1px dotted var(--line-2);cursor:help}
 .lp-balance-table th{white-space:nowrap;font-size:11px}
 .lp-balance-table td{font-size:12px;vertical-align:middle}
-.lp-balance-table .lp-balance-name{min-width:230px;max-width:300px;white-space:normal;line-height:1.65}
+.lp-balance-table thead tr:first-child th{text-align:center;color:var(--text-2);font-weight:600;vertical-align:middle;border-bottom:1px solid var(--line-2)}
+.lp-balance-table thead tr:nth-child(2) th{text-align:center;color:var(--muted);font-weight:500;background:var(--card)}
+/* 两级表头分组：占用中 / 已结束 用结构线区分归属（无底色）：一级组名灰字小号，组间竖线贯穿表头表体，分界落在「消耗」左侧 */
+.lp-balance-table thead th.lg-occ,.lp-balance-table thead th.lg-end{background:var(--thead)!important;color:var(--muted)!important;font-weight:500!important;font-size:11px!important;letter-spacing:.02em}
+.lp-balance-table thead tr:nth-child(2) th.lg-occ,.lp-balance-table thead tr:nth-child(2) th.lg-end{background:var(--thead)!important;color:var(--text-2)!important;font-weight:600!important;font-size:11.5px!important}
+.lp-balance-table thead tr:first-child th.lg-occ + th.lg-end{border-left:1px solid var(--line-2)!important}
+.lp-balance-table thead tr:nth-child(2) th.lg-occ + th.lg-end{border-left:1px solid var(--line-2)!important}
+.lp-balance-table tbody td.lg-grp-start{border-left:1px solid var(--line-2)}
+.lp-balance-table tbody tr td.lg-occ,.lp-balance-table tbody tr td.lg-end{background:transparent}
+.lp-balance-table .lp-balance-name{white-space:normal;line-height:1.65}
 .lp-balance-table .lp-balance-name small{line-height:1.7}
 .lp-balance-table .lp-balance-type{white-space:nowrap;font-size:11px}
-.lp-balance-table .lp-balance-num{font-variant-numeric:tabular-nums;text-align:right}
+.lp-balance-table .lp-balance-num{font-variant-numeric:tabular-nums;text-align:center}
 .lp-balance-table .lp-balance-expired.has-expired{color:var(--no);font-weight:600}
+.lp-balance-table .lp-balance-occ{color:var(--amber);font-weight:600}
 .lp-balance-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 12px;font-size:12px}
 .lp-balance-toolbar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
 .lp-balance-toolbar .sel{height:32px;font-size:12px;color:var(--text-2);background:var(--card);border-color:var(--line)}
-.lp-balance-toolbar .v3-caption{margin-left:auto}
 .lp-course-toolbar{flex-wrap:wrap}
 .lp-course-toolbar .sel{max-width:175px}
 .lp-course-toolbar .inp{min-width:180px;max-width:245px;flex:1}
@@ -4121,6 +3732,11 @@ window.LP_THEMES=[{"k":"glass","n":"磨砂玻璃","d":"半透层次 · 清透轻
 #view-ordList #v3OrderSummary h2{font-size:13px;font-weight:600;color:var(--text);margin:0}
 #view-ordList #v3OrderSummary .lp-manage-result-count{font-size:11px;color:var(--muted)}
 #view-ordList #v3OrderSummary .lp-manage-sort{margin-left:auto;font-size:11px;color:var(--muted)}
+.lp-course-stats .stat{appearance:none;-webkit-appearance:none;font:inherit;text-align:left;cursor:pointer;border-radius:10px;transition:box-shadow .15s,border-color .15s,transform .15s}
+.lp-course-stats .stat:hover{border-color:var(--brand-wk,var(--line-2));box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.lp-course-stats .stat:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lp-course-stats .stat.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.lp-course-stats .stat[data-cs="issue"].on{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
 #view-ordList .v3-ordercard>.tbl-scroll{max-height:min(54vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #view-ordList table.lp-order-table{table-layout:fixed!important}
 #view-ordList table.lp-order-table th{position:sticky;top:0;z-index:2;min-width:0;width:auto;background:var(--section);border-bottom:1px solid var(--line);text-align:left}
@@ -4164,7 +3780,8 @@ table.v3-student-orders :is(th,td):nth-child(6){text-align:right}
 #view-course .lp-student-name{font-size:12px;font-weight:600}
 #view-teacher .tbl-tea{min-width:1180px;table-layout:fixed}
 #view-teacher .tbl-tea :is(th,td):nth-child(4),#view-teacher .tbl-tea :is(th,td):nth-child(5),#view-teacher .tbl-tea :is(th,td):nth-child(8){text-align:center}
-#view-teacher .tbl-tea :is(th,td):nth-child(11){text-align:right}
+#view-teacher .tbl-tea :is(th,td):nth-child(11){text-align:center}
+#view-teacher .tbl-tea :is(th,td):last-child{text-align:right}
 @media(max-width:1000px){:is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){:is(#view-ordList,#view-teacher,#view-course) .lp-search-grid,:is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){:is(#view-ordList,#view-teacher,#view-course) .lp-list-filters{padding:14px}#view-course .lp-course-selects{grid-template-columns:1fr 1fr}#view-course .lp-course-selects>label:last-child{grid-column:1/-1}}
@@ -4232,6 +3849,7 @@ table.lp-unified-courses .v11-resource-list{display:flex;flex-direction:row;flex
 table.lp-unified-courses .v11-resource{font-size:11.5px;padding:2px 0}
 #view-course table.lp-unified-courses th:last-child,#view-course table.lp-unified-courses td:last-child{position:sticky;right:0;background:var(--card);border-left:1px solid var(--line);z-index:1}
 #view-course table.lp-unified-courses th:last-child{z-index:3;background:var(--section)}
+#view-course table.lp-unified-courses :is(th,td):last-child{text-align:right}
 .lp-leave-reason{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .lp-leave-reason textarea{min-height:84px;box-sizing:border-box}
 .lp-course-warning{color:var(--text-2)}
@@ -4468,6 +4086,18 @@ body .qact .qa.pri.lp-action-call{color:white}
 /* 隐藏外层容器旧边框，避免与表格四边形成双线 */
 #view-parList .tbl-wrap{border-color:transparent;box-shadow:none}
 
+/* ---------- 全站统一：列表表格四边闭合线（与家长列表一致） ---------- */
+table.tbl thead tr:first-child th{border-top:1px solid var(--line-str)}
+table.tbl thead tr:first-child th:first-child{border-left:1px solid var(--line-str);border-top-left-radius:var(--r-s)}
+table.tbl thead tr:first-child th:last-child{border-right:1px solid var(--line-str);border-top-right-radius:var(--r-s)}
+table.tbl tbody td:first-child{border-left:1px solid var(--line-str)}
+table.tbl tbody td:last-child{border-right:1px solid var(--line-str)}
+table.tbl tbody tr:last-child td{border-bottom:1px solid var(--line-str)}
+table.tbl tbody tr:last-child td:first-child{border-bottom-left-radius:var(--r-s)}
+table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s)}
+/* 两级表头：第二行子列不重复加左右边，仅保留分隔底线 */
+.lp-balance-table thead tr:nth-child(2) th{border-left:0;border-right:0}
+
 /* ---------- 全站统一：列表分页 ---------- */
 .lp-pager{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 4px 4px;border-top:1px solid var(--line-2);color:var(--muted);font-size:12.5px}
 .lp-pager-summary{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -4575,7 +4205,7 @@ body .qact .qa.pri.lp-action-call{color:white}
   <div class="spacer"></div>
   <div class="line-switch" id="lineSwitch" role="group" aria-label="业务线切换">
     <button type="button" data-line-btn="tiger"><i class="ls-dot" style="background:#1B4F8F"></i>Tiger School</button>
-    <button type="button" data-line-btn="sayabc"><i class="ls-dot" style="background:#0F7A5F"></i>SayABC</button>
+    <button type="button" data-line-btn="sayabc"><i class="ls-dot" style="background:#1B4F8F"></i>SayABC</button>
   </div>
   <div class="me v12-me">
     <span class="v12-me-name">王娟</span>
@@ -4765,7 +4395,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
         <div class="lp-pager-summary" id="stuPageSummary"></div>
         <div class="lp-pager-tools">
           <label class="lp-pager-size">每页
-            <select id="stuPageSize" aria-label="每页显示学员数"><option value="10" selected>10 条</option><option value="20">20 条</option><option value="50">50 条</option></select>
+            <select id="stuPageSize" aria-label="每页显示学员数"><option value="10" selected>10 条</option><option value="20">20 条</option><option value="50">50 条</option><option value="100">100 条</option></select>
           </label>
           <button class="lp-pager-btn" id="stuPrevPage" onclick="changeStuPage(-1)">上一页</button>
           <div class="lp-pager-numbers" id="stuPageNumbers"></div>
@@ -5057,7 +4687,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
       <div class="lp-manage-filter-error" id="lpManageFilterError" role="alert"></div>
       <div id="v3OrderChips" class="filter-chips" hidden></div>
     </div>
-    <div class="tbl-scroll"><table class="tbl v3-orders"><colgroup><col style="width:150px"><col style="width:95px"><col style="width:150px"><col style="width:100px"><col style="width:95px"><col style="width:75px"><col style="width:110px"><col style="width:95px"><col style="width:140px"><col style="width:140px"><col style="width:90px"></colgroup><thead><tr><th>订单</th><th>学员</th><th>商品与数量</th><th class="num">原价 / 实付</th><th>订单状态</th><th>支付信息</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="ordTbody"></tbody></table></div>
+    <div class="tbl-scroll"><table class="tbl v3-orders"><colgroup><col style="width:148px"><col style="width:98px"><col style="width:150px"><col style="width:90px"><col style="width:94px"><col style="width:62px"><col style="width:92px"><col style="width:88px"><col style="width:116px"><col style="width:104px"><col style="width:100px"></colgroup><thead><tr><th>订单</th><th>学员</th><th>商品与数量</th><th class="num">原价 / 实付</th><th>订单状态</th><th>支付信息</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="ordTbody"></tbody></table></div>
     <div class="lp-pager" id="v3OrderPagination"></div>
   </div>
 </section>
@@ -5068,15 +4698,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 <!-- ============ 外教 ============ -->
 <section class="view" id="view-teacher">
   <div class="card"><div class="card-bd lp-list-filters" id="lpTeacherFilters">
-    <div class="lp-search-grid"><label class="lp-list-field"><span>外教编号</span><input class="tf" data-f="tid" id="tidF" type="search" placeholder="输入完整编号" aria-label="外教编号"></label><label class="lp-list-field"><span>展示名称</span><input class="tf" data-f="show" id="tkw" type="search" placeholder="支持关键词" aria-label="展示名称"></label><label class="lp-list-field"><span>真实姓名</span><input class="tf" data-f="real" id="trealF" type="search" placeholder="支持关键词" aria-label="真实姓名"></label><label class="lp-list-field"><span>性别</span><select class="tf" data-f="sex" id="tsexF" aria-label="性别"><option value="">全部性别</option><option value="男">男</option><option value="女">女</option></select></label></div>
-    <div class="lp-list-advanced" id="lpTeacherAdvanced" hidden><label class="lp-list-field"><span>外教状态</span><select class="tf" data-f="mark" id="tstF" aria-label="外教状态"><option value="">全部状态</option><option value="normal">正常</option><option value="rec">推荐名单</option><option value="black">黑名单</option></select></label><label class="lp-list-field"><span>国家</span><select class="tf" data-f="country" aria-label="国家"><option value="">全部国家</option><option value="USA">美国</option><option value="UK">英国</option><option value="Canada">加拿大</option><option value="South Africa">南非</option><option value="Philippines">菲律宾</option></select></label><label class="lp-list-field"><span>平台黑 / 灰名单</span><select class="tf" data-f="gmark" aria-label="平台黑 / 灰名单"><option value="">全部名单</option><option value="normal">正常</option><option value="gray">灰名单</option><option value="black">黑名单</option></select></label><label class="lp-list-field"><span>证书级别</span><input class="tf" data-f="cert" type="search" placeholder="输入证书关键词" aria-label="证书级别"></label></div>
+    <div class="lp-search-grid"><label class="lp-list-field"><span>外教ID</span><input class="tf" data-f="tid" id="tidF" type="search" placeholder="输入完整 ID" aria-label="外教ID"></label><label class="lp-list-field"><span>展示名称</span><input class="tf" data-f="show" id="tkw" type="search" placeholder="支持关键词" aria-label="展示名称"></label><label class="lp-list-field"><span>真实姓名</span><input class="tf" data-f="real" id="trealF" type="search" placeholder="支持关键词" aria-label="真实姓名"></label><label class="lp-list-field"><span>性别</span><select class="tf" data-f="sex" id="tsexF" aria-label="性别"><option value="">全部性别</option><option value="男">男</option><option value="女">女</option></select></label></div>
+    <div class="lp-list-advanced" id="lpTeacherAdvanced" hidden><label class="lp-list-field"><span>外教状态</span><select class="tf" data-f="mark" id="tstF" aria-label="外教状态"><option value="">全部状态</option><option value="normal">正常</option><option value="black">黑名单</option><option value="gray">灰名单</option><option value="left">离职</option></select></label><label class="lp-list-field"><span>国家</span><select class="tf" data-f="country" aria-label="国家"><option value="">全部国家</option><option value="USA">美国</option><option value="UK">英国</option><option value="Canada">加拿大</option><option value="South Africa">南非</option><option value="Philippines">菲律宾</option></select></label><label class="lp-list-field"><span>教龄</span><select class="tf" data-f="years" aria-label="教龄"><option value="">全部教龄</option><option value="1-3">1–3 年</option><option value="4-6">4–6 年</option><option value="7-10">7–10 年</option><option value="10+">10 年以上</option></select></label></div>
     <div class="lp-list-actions"><button class="btn pri" onclick="renderTeachers()"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>查询</button><button class="btn" id="lpTeacherMore" aria-controls="lpTeacherAdvanced" aria-expanded="false" onclick="toggleFilterPanel('lpTeacherAdvanced',this)"><svg class="i s" aria-hidden="true"><use href="#i-filter"/></svg>更多筛选</button><button class="btn lp-list-reset" onclick="resetTeacherFilter()"><svg class="i s" aria-hidden="true"><use href="#i-reset"/></svg>重置</button></div>
     <div class="filter-chips" id="lpTeacherChips" hidden></div>
   </div>
   <div style="padding:0 18px 18px">
     <div class="tbl-scroll"><table class="tbl tbl-tea"><colgroup><col style="width:110px"><col style="width:135px"><col style="width:190px"><col style="width:60px"><col style="width:50px"><col style="width:115px"><col style="width:95px"><col style="width:70px"><col style="width:100px"><col style="width:105px"><col style="width:88px"><col style="width:70px"></colgroup>
       <thead><tr>
-        <th style="width:96px">外教编号</th><th style="width:122px">展示名称</th><th style="width:168px">真实姓名</th>
+        <th style="width:96px">外教ID</th><th style="width:122px">展示名称</th><th style="width:168px">真实姓名</th>
         <th style="width:76px">头像</th><th style="width:56px">性别</th><th style="width:118px">证书级别</th>
         <th style="width:104px">国家</th><th style="width:66px" title="教龄：平台在册教学年限">教龄</th>
         <th style="width:96px" title="学生黑名单：被该学生家长拉黑的次数">学生黑名单</th><th style="width:110px" title="全局黑/灰名单：平台级标记">全局黑/灰名单</th>
@@ -5091,28 +4721,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 <!-- ============ 课程管理 ============ -->
 <section class="view" id="view-course">
-  <div class="stat-strip" style="margin-bottom:14px">
-    <div class="stat"><div class="s-l">今日课程</div><div class="s-v">6 <span class="small muted">节</span></div></div>
-    <div class="stat"><div class="s-l">本周课程</div><div class="s-v">31 <span class="small muted">节</span></div></div>
-    <div class="stat"><div class="s-l">已约待上</div><div class="s-v">18 <span class="small muted">节</span></div></div>
-    <div class="stat"><div class="s-l">问题课程（30天）</div><div class="s-v" style="color:var(--danger)">7 <span class="small muted">节</span></div></div>
+  <div class="stat-strip lp-course-stats" style="margin-bottom:14px">
+    <button type="button" class="stat" data-cs="today" aria-pressed="false"><div class="s-l">今日课程</div><div class="s-v"><span id="lpStatToday">1</span> <span class="small muted">节</span></div></button>
+    <button type="button" class="stat" data-cs="week" aria-pressed="false"><div class="s-l">本周课程</div><div class="s-v"><span id="lpStatWeek">22</span> <span class="small muted">节</span></div></button>
+    <button type="button" class="stat" data-cs="booked" aria-pressed="false"><div class="s-l">已约待上</div><div class="s-v"><span id="lpStatBooked">22</span> <span class="small muted">节</span></div></button>
+    <button type="button" class="stat" data-cs="issue" aria-pressed="false"><div class="s-l">问题课程（30天）</div><div class="s-v" style="color:var(--danger)"><span id="lpStatIssue">7</span> <span class="small muted">节</span></div></button>
   </div>
   <div class="card">
     <div class="card-bd tight">
       <div class="filters lp-list-filters" id="lpCourseFilters">
-        <div class="lp-search-grid"><label class="lp-list-field"><span>课程编号</span><input class="cf" data-f="cid" id="ckw" type="search" placeholder="输入完整课程编号" aria-label="课程编号"></label><label class="lp-list-field"><span>学员 SID</span><input class="cf" data-f="sid" id="csid" type="search" placeholder="输入完整 SID" aria-label="学员 SID"></label><label class="lp-list-field"><span>家长 PID</span><input class="cf" data-f="pid" id="cpid" type="search" placeholder="输入完整 PID" aria-label="家长 PID"></label><label class="lp-list-field"><span>家长手机号</span><input class="cf" data-f="phone" id="cphone" type="search" placeholder="输入完整手机号" aria-label="家长手机号" inputmode="tel" autocomplete="off"></label></div>
+        <div class="lp-search-grid"><label class="lp-list-field"><span>课程ID</span><input class="cf" data-f="cid" id="ckw" type="search" placeholder="输入完整课程ID" aria-label="课程ID"></label><label class="lp-list-field"><span>学员 SID</span><input class="cf" data-f="sid" id="csid" type="search" placeholder="输入完整 SID" aria-label="学员 SID"></label><label class="lp-list-field"><span>家长 PID</span><input class="cf" data-f="pid" id="cpid" type="search" placeholder="输入完整 PID" aria-label="家长 PID"></label><label class="lp-list-field"><span>家长手机号</span><input class="cf" data-f="phone" id="cphone" type="search" placeholder="输入完整手机号" aria-label="家长手机号" inputmode="tel" autocomplete="off"></label></div>
         <div class="lp-course-selects"><label class="lp-list-field"><span>上课时间</span><select class="cf" data-f="range" aria-label="上课时间"><option value="">全部时间</option><option value="today">今日</option><option value="week">本周</option><option value="month">本月</option></select></label><label class="lp-list-field"><span>课程状态</span><select class="cf" data-f="status" aria-label="课程状态"><option value="">全部课程状态</option></select></label><label class="lp-list-field"><span>约课人</span><select class="cf" data-f="by" aria-label="约课人"><option value="">全部约课人</option></select></label></div>
-        <div class="lp-list-advanced" id="lpCourseAdvanced" hidden><label class="lp-list-field"><span>外教编号</span><input class="cf" data-f="tid" type="search" placeholder="输入完整外教编号" aria-label="外教编号"></label><label class="lp-list-field"><span>外教姓名</span><input class="cf" data-f="teacher" type="search" placeholder="支持关键词" aria-label="外教姓名"></label><label class="lp-list-field"><span>学员姓名</span><input class="cf" data-f="student" type="search" placeholder="中文名或英文名" aria-label="学员姓名"></label><label class="lp-list-field"><span>课标</span><input class="cf" data-f="level" type="search" placeholder="支持关键词" aria-label="课标"></label><label class="lp-list-field"><span>上课开始日期</span><input class="cf" data-f="from" type="date" placeholder="" aria-label="上课开始日期"></label><label class="lp-list-field"><span>上课结束日期</span><input class="cf" data-f="to" type="date" placeholder="" aria-label="上课结束日期"></label></div>
-        <div class="lp-list-actions"><button class="btn pri" onclick="renderCourses()"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>查询</button><button class="btn" id="lpCourseMore" aria-controls="lpCourseAdvanced" aria-expanded="false" onclick="toggleFilterPanel('lpCourseAdvanced',this)"><svg class="i s" aria-hidden="true"><use href="#i-filter"/></svg>更多筛选</button><button class="btn lp-list-reset" onclick="resetCourseFilter()"><svg class="i s" aria-hidden="true"><use href="#i-reset"/></svg>重置</button><button class="btn pri" style="margin-left:auto" onclick="toast('打开约课流程')"><svg class="i s" aria-hidden="true"><use href="#i-calplus"/></svg>约课</button></div>
+        <div class="lp-list-advanced" id="lpCourseAdvanced" hidden><label class="lp-list-field"><span>外教ID</span><input class="cf" data-f="tid" type="search" placeholder="输入完整外教ID" aria-label="外教ID"></label><label class="lp-list-field"><span>外教姓名</span><input class="cf" data-f="teacher" type="search" placeholder="支持关键词" aria-label="外教姓名"></label><label class="lp-list-field"><span>学员姓名</span><input class="cf" data-f="student" type="search" placeholder="中文名或英文名" aria-label="学员姓名"></label><label class="lp-list-field"><span>课标</span><input class="cf" data-f="level" type="search" placeholder="支持关键词" aria-label="课标"></label><label class="lp-list-field"><span>上课开始日期</span><input class="cf" data-f="from" type="date" placeholder="" aria-label="上课开始日期"></label><label class="lp-list-field"><span>上课结束日期</span><input class="cf" data-f="to" type="date" placeholder="" aria-label="上课结束日期"></label></div>
+        <div class="lp-list-actions"><button class="btn pri" onclick="renderCourses()"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>查询</button><button class="btn" id="lpCourseMore" aria-controls="lpCourseAdvanced" aria-expanded="false" onclick="toggleFilterPanel('lpCourseAdvanced',this)"><svg class="i s" aria-hidden="true"><use href="#i-filter"/></svg>更多筛选</button><button class="btn lp-list-reset" onclick="resetCourseFilter()"><svg class="i s" aria-hidden="true"><use href="#i-reset"/></svg>重置</button></div>
         <div id="lpCourseFilterError" class="lp-manage-filter-error" role="alert"></div>
         <div class="filter-chips" id="lpCourseChips" hidden></div>
       </div>
     </div>
     <div class="tabs">
-      <button class="on" data-ct="all">全部 <span class="badge">12</span></button>
-      <button data-ct="booked">已约待上 <span class="badge">4</span></button>
-      <button data-ct="done">完课记录 <span class="badge">4</span></button>
-      <button data-ct="issue">问题课程 <span class="badge">2</span></button>
+      <button class="on" data-ct="all">全部</button>
+      <button data-ct="booked">已约待上</button>
+      <button data-ct="done">完课记录</button>
+      <button data-ct="issue">问题课程</button>
     </div>
     <div style="padding:0 18px 18px">
       <div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-cou">
@@ -5207,7 +4837,7 @@ const STUDENTS = [
  {id:'315014',name:'Olivia',en:'Olivia',birthday:'2018-04-12',age:'8岁',gender:'女',grade:'二年级',city:'北京',school:'人大附小',lexile:'520L',
   lp:'王娟',cc:'温晓旭',course:'原版英语课（0-4）',next:'OW-L2-U3-LC1-1',pid:'363454',pname:'Olivia妈妈',
   remain:32,paid:28,gift:4,bookedTo:'10/30',bookedPending:3,cover:7,mDone:3,mShould:12,last:'10-19',
-  weeks:'0·1·1·1',miss:'0·0·1·0',freq:'4.0节/月',total:48,learned:16,valid:'2027-06-30',task:'问题课程',taskState:'已超时'},
+  weeks:'0·1·1·1',miss:'0·0·1·0',freq:'4.0节/月',total:48,learned:16,valid:'2027-06-30',giftValid:'2026-12-31',task:'问题课程',taskState:'已超时'},
  {id:'315088',name:'Eason',en:'Eason',birthday:'2017-04-15',age:'9岁',gender:'男',grade:'三年级',school:'中关村三小',lexile:'610L',
   lp:'王娟',cc:'温晓旭',course:'原版英语课（0-4）',next:'OW-L3-U1-LC2-1',pid:'363511',pname:'Eason妈妈',
   remain:12,paid:12,gift:0,bookedTo:'10/29',bookedPending:1,cover:9,mDone:8,mShould:12,last:'10-19',
@@ -5342,9 +4972,9 @@ const TEACHERS=[
  {tid:'14709448',show:'Sarah BS',real:'Sarah Krystle Carr',sex:'女',cert:'Grammar',country:'USA',years:3,stuBlack:0,gmark:'normal',ts:0,mark:'normal'},
  {tid:'9720695',show:'Junebelyn R',real:'Junebelyn Rowell',sex:'女',cert:'Adult_Speaking',country:'USA',years:7,stuBlack:0,gmark:'normal',ts:163,mark:'normal'},
  {tid:'46764114',show:'Brianna FY',real:'Brianna C Hanson',sex:'女',cert:'ME_LEVEL_7',country:'USA',years:8,stuBlack:0,gmark:'normal',ts:0,mark:'normal'},
- {tid:'6033',show:'Estelle M',real:'Estelle Morrison',sex:'女',cert:'GR1_ALL',country:'South Africa',years:5,stuBlack:0,gmark:'normal',ts:128,mark:'rec'},
- {tid:'6118',show:'Marcus L',real:'Marcus Lee',sex:'男',cert:'BRC_ALL',country:'UK',years:4,stuBlack:1,gmark:'normal',ts:96,mark:'rec'},
- {tid:'6255',show:'Lily W',real:'Lily Wong',sex:'女',cert:'GR_J',country:'USA',years:3,stuBlack:0,gmark:'normal',ts:74,mark:'rec'},
+ {tid:'6033',show:'Estelle M',real:'Estelle Morrison',sex:'女',cert:'GR1_ALL',country:'South Africa',years:5,stuBlack:0,gmark:'normal',ts:128,mark:'gray'},
+ {tid:'6118',show:'Marcus L',real:'Marcus Lee',sex:'男',cert:'BRC_ALL',country:'UK',years:4,stuBlack:1,gmark:'normal',ts:96,mark:'left'},
+ {tid:'6255',show:'Lily W',real:'Lily Wong',sex:'女',cert:'GR_J',country:'USA',years:3,stuBlack:0,gmark:'normal',ts:74,mark:'normal'},
  {tid:'6402',show:'Nathan K',real:'Nathan King',sex:'男',cert:'Adult_Speaking',country:'Canada',years:5,stuBlack:0,gmark:'normal',ts:88,mark:'normal'},
  {tid:'6455',show:'Chloe B',real:'Chloe Bennett',sex:'女',cert:'BRC_ALL',country:'UK',years:4,stuBlack:0,gmark:'normal',ts:63,mark:'normal'},
  {tid:'6510',show:'Ryan P',real:'Ryan Parker',sex:'男',cert:'GR1_ALL',country:'USA',years:7,stuBlack:0,gmark:'normal',ts:0,mark:'normal'},
@@ -6206,8 +5836,8 @@ function renderCalendar(){
   const list=LESSONS[curStu.id]||LESSONS['default'], byDay={};
   list.forEach(l=>{(byDay[l.d]=byDay[l.d]||[]).push(l)});
   /* 一天里多节课时，圆点取"最需要被看到"的状态 */
-  const prio={live:0,noshow:1,teacher_noshow:1,booked:2,done:3,cancel:4,teacher:4};
-  const dotCls={done:'g',booked:'b',live:'y',noshow:'r',teacher_noshow:'r',cancel:'x',teacher:'x'};
+  const prio={live:0,noshow:1,student_it:1,teacher_noshow:1,teacher_it:1,system:1,booked:2,done:3,cancel:4,teacher:4};
+  const dotCls={done:'g',booked:'b',live:'y',noshow:'r',student_it:'r',teacher_noshow:'r',teacher_it:'r',system:'r',cancel:'x',teacher:'x'};
   let html='<div class="mcal-wrap"><div class="mcal"><div class="mh">'
     +WEEK.map(w=>`<span>${w}</span>`).join('')+'</div><div class="mg">';
   let day=1-start;
@@ -6380,20 +6010,20 @@ function renderStuTabLegacy(target){
       <div class="row" style="margin-top:14px"><a class="link small" onclick="go('ordList')">查看全部订单 →</a></div>`;
   }
   if(stuTab==='billing'){
-    box.innerHTML=`<div class="subsec" style="margin-top:0"><h3>课时包 · 账单明细</h3><span class="hint">剩余课时已扣除已预约课时</span></div>${billHTML()}`;
+    box.innerHTML=`<div class="subsec" style="margin-top:0"><h3>课时包 · 账单明细</h3></div>${billHTML()}`;
   }
   if(stuTab==='rights'){
     const isOlivia=curStu.id==='315014';
     const leaveLeft=isOlivia?2:1, suspendLeft=isOlivia?1:0;
     box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
-      <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">请假权益</h2><span class="hint">按权益订单与审核结果核算</span></div><span class="tag b">SID ${curStu.id}</span></div>
+      <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">请假权益</h2></div><span class="tag b">SID ${curStu.id}</span></div>
         <div class="card-bd"><div class="row" style="align-items:flex-end"><div><div class="small muted">剩余可用次数</div><div style="font-size:30px;font-weight:700;line-height:1.2">${leaveLeft}<span class="small muted"> 次</span></div></div><span class="spacer"></span><button class="btn sm pri" onclick="openModal('mLeave')">办理请假</button></div>
         <div class="demo-note" style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>课程开始前 2–24 小时申请；超过 24 小时可直接取消或改约，少于 2 小时不可申请。审核通过消耗 1 次权益，不扣课时，外教不结算课酬。</span></div>
         <div class="subsec"><h3>最近使用记录</h3></div><div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-mini"><thead><tr><th>申请时间</th><th>课程</th><th>处理结果</th><th>权益变化</th><th>订单</th></tr></thead><tbody>
           <tr><td class="small">2026-10-05 09:11</td><td>2026-10-06 · Estelle</td><td><span class="tag g">已通过</span></td><td>−1 次</td><td><a class="link" onclick="openOrder('ORD20261005004')">ORD20261005004</a></td></tr>
           <tr><td class="small">2026-09-12 17:20</td><td>2026-09-13 · Marcus</td><td><span class="tag gray">已撤回</span></td><td>不扣减</td><td>—</td></tr>
         </tbody></table></div></div></div></div>
-      <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">休学权益</h2><span class="hint">按自然月办理</span></div><span class="tag b">SID ${curStu.id}</span></div>
+      <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">休学权益</h2></div><span class="tag b">SID ${curStu.id}</span></div>
         <div class="card-bd"><div class="row" style="align-items:flex-end"><div><div class="small muted">剩余可用次数</div><div style="font-size:30px;font-weight:700;line-height:1.2">${suspendLeft}<span class="small muted"> 次</span></div></div><span class="spacer"></span><button class="btn sm pri" onclick="openModal('mSuspend')">办理休学</button></div>
         <div class="demo-note" style="margin-top:14px"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>仅可按自然月办理，不可跨月，不能连续两个月。已预约课程不会自动取消；休学期间家长约课时会提示并可结束休学。办理前需处理课程安排并记录 Follow。</span></div>
         <div class="subsec"><h3>最近使用记录</h3></div><div class="tbl-wrap"><div class="tbl-scroll"><table class="tbl tbl-mini"><thead><tr><th>办理时间</th><th>休学月份</th><th>处理结果</th><th>权益变化</th><th>备注</th></tr></thead><tbody>
@@ -6407,10 +6037,9 @@ function renderStuTabLegacy(target){
     const rec=isOlivia?[['Estelle M','T6033','课堂互动好 · 已完课 12 次'],['Marcus L','T6118','课频稳定 · 已完课 8 次']]:[];
     const black=isOlivia?[['Ryan P','T6510','家长反馈不匹配']]:[];
     const person=(arr,kind)=>arr.length?arr.map(([name,id,reason])=>`<div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${name}</b><span class="small muted" style="margin-left:8px">TID ${id}</span><div class="small muted" style="margin-top:4px">${reason}</div></div><button class="btn xs" onclick="toast('${kind.indexOf('推荐')===0?'已取消推荐':'已移出不推荐名单'}')">移除</button></div>`).join(''):`<div class="empty sm"><svg class="i s" aria-hidden="true"><use href="#i-inbox"/></svg>该学员暂未设置${kind}</div>`;
-    box.innerHTML=`<div class="demo-note" style="margin:0 0 14px"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>外教偏好仅对 SID ${curStu.id} 生效，不影响该 LP 名下其他学员；全量外教档案可在「外教」菜单查看。</span></div>
-      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
-        <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">推荐外教</h2><span class="hint">约课时优先提示</span></div><button class="btn sm" onclick="openModal('mRec')">＋ 添加推荐</button></div><div class="card-bd">${person(rec,'推荐名单')}</div></div>
-        <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">不推荐外教</h2><span class="hint">约课时排除并提示原因</span></div><button class="btn sm" onclick="openModal('mBlack')">＋ 添加不推荐</button></div><div class="card-bd">${person(black,'不推荐名单')}</div></div>
+    box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+        <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">推荐外教</h2></div><button class="btn sm" onclick="openModal('mRec')">＋ 添加推荐</button></div><div class="card-bd">${person(rec,'推荐名单')}</div></div>
+        <div class="card" style="margin:0"><div class="card-hd"><div><h2 style="font-size:14px">不推荐外教</h2></div><button class="btn sm" onclick="openModal('mBlack')">＋ 添加不推荐</button></div><div class="card-bd">${person(black,'不推荐名单')}</div></div>
       </div>`;
   }
   if(stuTab==='act'){
@@ -6921,7 +6550,8 @@ function lpTeacherPageSize(value){lpTeacherSize=Number(value)||10;lpTeacherPage=
 function renderTeachers(){
  const f=lpListFilterValues('teacher','tf'),signature=JSON.stringify(f);if(signature!==lpTeacherSignature){lpTeacherSignature=signature;lpTeacherPage=1}
  const contains=(text,q)=>!q||String(text||'').toLocaleLowerCase().includes(q.toLocaleLowerCase());
- const rows=TEACHERS.filter(t=>(!f.tid||String(t.tid).replace(/^T/i,'')===f.tid.replace(/^T/i,''))&&contains(t.show,f.show)&&contains(t.real,f.real)&&contains(t.cert,f.cert)&&['sex','mark','gmark','country'].every(k=>!f[k]||t[k]===f[k]));
+ const yearMatch=(y,v)=>!v||(v==='10+'?y>10:(a=>y>=a[0]&&y<=a[1])(v.split('-').map(Number)));
+ const rows=TEACHERS.filter(t=>(!f.tid||String(t.tid).replace(/^T/i,'')===f.tid.replace(/^T/i,''))&&contains(t.show,f.show)&&contains(t.real,f.real)&&['sex','mark','country'].every(k=>!f[k]||t[k]===f[k])&&yearMatch(t.years,f.years));
  const pages=Math.max(1,Math.ceil(rows.length/lpTeacherSize));lpTeacherPage=Math.max(1,Math.min(lpTeacherPage,pages));const offset=(lpTeacherPage-1)*lpTeacherSize;
  if($('teaCount'))$('teaCount').textContent=rows.length;
  $('teaTbody').innerHTML=rows.length?rows.slice(offset,offset+lpTeacherSize).map(t=>{
@@ -6945,6 +6575,7 @@ document.querySelector('#view-course .tabs').addEventListener('click',e=>{
   renderCourses();
 });
 let couPage=1,couPageSize=10,couSig='';
+document.querySelector('#view-course .lp-course-stats')?.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;lpCourseStatClick(b.dataset.cs)});
 function couPaginate(rows,sig){
   if(sig!==couSig){couSig=sig;couPage=1}
   const total=rows.length,pages=Math.max(1,Math.ceil(total/couPageSize));
@@ -6992,10 +6623,33 @@ const V3_PACKS=STUDENTS.flatMap(s=>{
   const paidRemaining=Number(s.remain)-giftRemaining;
   const booked=Math.min(Number(s.bookedPending)||0,Math.max(0,paidRemaining));
   const a=[{...base,id:'P'+s.id,name:s.course+' · 付费课时',kind:'付费',oid:ord?ord.id:null,total:total-giftTotal,used:used-giftUsed,booked,remain:paidRemaining}];
-  if(giftTotal)a.push({...base,id:'G'+s.id,name:'课包赠送课时',kind:'赠送',oid:ord?ord.id:null,total:giftTotal,used:giftUsed,booked:Math.max(0,(s.bookedPending||0)-booked),remain:giftRemaining});
+  if(giftTotal)a.push({...base,id:'G'+s.id,name:'课包赠送课时',kind:'赠送',oid:ord?ord.id:null,valid:s.giftValid||s.valid,total:giftTotal,used:giftUsed,booked:Math.max(0,(s.bookedPending||0)-booked),remain:giftRemaining});
   return a;
 });
-const V3_LEDGER=[{sid:'315014',t:'2026-10-20 19:55',type:'上课扣减',delta:-1,balance:32,oid:'88201',cid:'C90820',why:'课程完课扣减',who:'系统'},{sid:'315014',t:'2026-10-19 19:55',type:'上课扣减',delta:-1,balance:33,oid:'88201',cid:'C90819',why:'课程完课扣减',who:'系统'},{sid:'315014',t:'2026-09-20 19:18',type:'赠送入账',delta:6,balance:48,oid:'88201',cid:'',why:'购买课包附赠',who:'系统'},{sid:'315014',t:'2026-09-20 19:18',type:'购买入账',delta:42,balance:42,oid:'88201',cid:'',why:'订单支付成功',who:'系统'}];
+/* 课时变动：口径对齐 t_session_inventory_record.operate_type（tl/ts 实际存在的类型）。
+   type=中文短名（进列表），code=operate_type 数字（技术核对，进 title），g=按可用课时增减归类（进筛选）。
+   g 由 delta 符号决定，保证筛选分组与「变动数量」列的正负/0 一致。
+   11/12/13/14/16/17/18/19 两站为 0 不列出；30/31/32 退款流程不动课时桶不进本表。 */
+const V3_LG_GROUPS=['课时增加','课时减少','占用不变'];
+const V3_LG_DEF={
+ 1:{n:'入账'},15:{n:'系统预占'},2:{n:'锁定'},3:{n:'释放'},4:{n:'消耗'},5:{n:'返还'},7:{n:'补扣'},8:{n:'补录'},
+ 6:{n:'冻结'},9:{n:'解冻'},10:{n:'过期'},21:{n:'拆分作废'},22:{n:'兑换作废'},23:{n:'重复赠课作废'},24:{n:'测试课时作废'},26:{n:'退费冻结作废'},27:{n:'固定课消作废'},20:{n:'家庭课时转移'}
+};
+const V3_LEDGER=[
+ {sid:'315014',t:'2026-10-20 14:00',code:23,delta:-1,balance:44,mig:'重复赠课作废',oid:'',cid:'',why:'重复赠课核对作废',who:'系统'},
+ {sid:'315014',t:'2026-10-20 12:00',code:8,delta:0,balance:45,mig:'不改动课时桶',oid:'',cid:'',why:'课时补录流水（系数 0）',who:'系统'},
+ {sid:'315014',t:'2026-10-20 11:00',code:7,delta:-1,balance:45,mig:'可用→已消耗',oid:'',cid:'C90820',why:'改判学生责任补扣',who:'系统'},
+ {sid:'315014',t:'2026-10-20 10:00',code:10,delta:-1,balance:46,mig:'可用→已过期',oid:'',cid:'',why:'课时到期过期划走',who:'系统'},
+ {sid:'315014',t:'2026-10-19 19:55',code:4,delta:0,balance:47,mig:'锁定→已消耗',oid:'',cid:'C90819',why:'课程完课消课',who:'系统'},
+ {sid:'315014',t:'2026-10-19 18:00',code:2,delta:0,balance:47,mig:'预占→锁定',oid:'',cid:'C90819',why:'距开课 24h 内，定时任务翻转',who:'系统'},
+ {sid:'315014',t:'2026-10-18 18:00',code:15,delta:-1,balance:47,mig:'可用→预占',oid:'',cid:'C90819',why:'约课成功，距开课 >24h',who:'系统'},
+ {sid:'315014',t:'2026-10-17 11:00',code:9,delta:1,balance:48,mig:'冻结→可用',oid:'',cid:'',why:'冻结课时解冻',who:'客服'},
+ {sid:'315014',t:'2026-10-17 10:00',code:6,delta:-1,balance:47,mig:'可用→冻结',oid:'',cid:'',why:'客服冻结课时',who:'客服'},
+ {sid:'315014',t:'2026-10-16 19:00',code:3,delta:1,balance:48,mig:'预占→可用',oid:'',cid:'C90818',why:'家长取消约课，课时释放',who:'家长'},
+ {sid:'315014',t:'2026-10-16 18:00',code:15,delta:-1,balance:47,mig:'可用→预占',oid:'',cid:'C90818',why:'约课成功，距开课 >24h',who:'系统'},
+ {sid:'315014',t:'2026-09-20 19:18',code:1,delta:6,balance:48,oid:'88201',cid:'',mig:'新增→可用',why:'购买课包附赠课时',who:'系统'},
+ {sid:'315014',t:'2026-09-20 19:18',code:1,delta:42,balance:42,oid:'88201',cid:'',mig:'新增→可用',why:'订单支付成功入账',who:'系统'}
+].map(x=>({...x,type:(V3_LG_DEF[x.code]||{}).n||'未知',group:x.delta>0?V3_LG_GROUPS[0]:x.delta<0?V3_LG_GROUPS[1]:V3_LG_GROUPS[2]}));
 const v3E=v=>htmlSafe(v==null?'—':v);
 const v3Num=v=>{const x=Number(String(v==null?'':v).replace(/[^\d.-]/g,''));return Number.isFinite(x)?x:0};
 const v3Money=n=>'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -7010,7 +6664,7 @@ const v3KVs=items=>`<div class="v3-kvs">${items.map(([k,v])=>`<div class="kv"><s
 const v3Table=(heads,rows,cls='v3-compact')=>`<div class="tbl-scroll"><table class="tbl ${cls}"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${heads.length}">${v3Empty('暂无记录')}</td></tr>`}</tbody></table></div>`;
 function v3Status(st){const k=({支付完成:'g',待支付:'y',支付中:'y',已付定金:'b',关闭:'gray',退款中:'r',已退款:'p',已过期:'gray',未成功支付:'r',已完成:'g',已解决:'g',处理中:'y',待处理:'y',失败:'r',成功:'g',启用:'g',暂停:'gray',已办理:'g',已结束:'gray'})[st]||'gray';return `<span class="tag ${k}">${v3E(st)}</span>`}
 function v3Modal(title,body,foot){closeAll();$('v3ModalTitle').textContent=title;$('v3ModalBody').innerHTML=body;$('v3ModalFoot').innerHTML=foot||'<button class="btn" onclick="closeAll()">关闭</button>';openModal('v3Modal')}
-async function v3Copy(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();if(!document.execCommand('copy'))throw Error();t.remove()}toast('已复制')}catch(e){v3Modal('复制内容',`<input class="v3-inputwide" readonly value="${v3E(text)}" onclick="this.select()"><p class="v3-subtle">点击选中内容后复制。</p>`)}}
+async function v3Copy(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();if(!document.execCommand('copy'))throw Error();t.remove()}toast('已复制')}catch(e){v3Modal('复制内容',`<input class="v3-inputwide" readonly value="${v3E(text)}" onclick="this.select()">`)}}
 function v3Log(sid,action,detail,oid){V3.logs.unshift({sid,action,detail,oid:oid||'',t:v3Now(),who:'王娟'})}
 function v3OrderById(id){return ORDERS.find(o=>o.id===String(id))}
 function v3OpenOrderId(id){const o=v3OrderById(id);if(o)openOrder(o.no);else toast('未关联订单')}
@@ -7030,7 +6684,7 @@ function v3OrderTab(key){V3.orderTab=key;document.querySelectorAll('#v3OrderTabs
  if(key==='goods'){const packs=V3_PACKS.filter(p=>p.oid===o.id&&p.sid===o.sid),rights=V3.rights.filter(r=>r.oid===o.id&&r.sid===o.sid);box.innerHTML=`<div class="v3-section"><h3 class="v3-block-title">商品信息</h3>${v3KVs([['商品名称',o.goods],['商品类别',o.type],['商品数量',v3Qty(o)],...(o.type==='课时数量'?[['课时类型',o.hourType]]:[]),['原价',o.p0]])}</div><div class="v3-section"><h3 class="v3-block-title">${o.type==='实物商品'?'实物履约':/权益/.test(o.type)?'权益使用':'课时与有效期'}</h3>${packs.length?v3Table(['课时构成','总课时','已消耗','剩余','已约占用','可预约','有效期'],packs.map(p=>`<tr><td>${p.kind}</td><td>${p.total}</td><td>${p.used}</td><td>${p.remain}</td><td>${p.booked}</td><td><b>${v3Available(p)}</b></td><td>${p.valid}</td></tr>`).join('')):rights.length?v3KVs(rights.flatMap(r=>[['权益名称',r.kind],['可用次数',r.remain+' 次'],['有效期',r.valid]])):v3Empty(o.st==='待支付'?'订单尚未支付':o.type==='实物商品'?'暂无物流信息':'暂无关联权益明细',o.type==='实物商品'?'发货、物流和收货地址在此按订单展示。':'仅展示本单已关联的课时或权益。')}</div>`}
  if(key==='pay')box.innerHTML=`<div class="v3-section"><h3 class="v3-block-title">支付信息</h3>${v3KVs([['原价',o.p0],['成交金额',o.p1],['价格差额',v3Money(v3Num(o.p0)-v3Num(o.p1))],['实际支付',o.paid],['支付方式',o.payType],['支付时间',o.pt],['下单时间',o.ct]])}</div><div class="v3-note">实付金额记录付款事实；退款处理结果在「退款记录」查看。</div>`;
  if(key==='related'){const list=v3RelatedOrders(o);box.innerHTML=`<div class="v3-tabheading"><div><h3>关联订单</h3><p>${o.main&&o.main!=='—'?'本单为子单 · 主单 ID '+o.main:'当前订单 ID '+o.id}</p></div></div>${list.length?v3Table(['订单','关系','学员','商品','成交金额','状态','操作'],list.map(x=>`<tr><td><button class="v3-link" onclick="openOrder('${x.no}')">${x.no}</button><small>ID ${x.id}</small></td><td>${x.id===o.main?'主单':x.main===o.id?'子单':'同主单关联'}</td><td><button class="v3-link" onclick="openStu('${x.sid}')">${x.sid}</button></td><td>${v3E(x.goods)}</td><td>${x.p1}</td><td>${v3Status(x.st)}</td><td><button class="btn xs" onclick="openOrder('${x.no}')">查看</button></td></tr>`).join('')):v3Empty('暂无关联订单')}`}
- if(key==='refund')box.innerHTML=/退费/.test(o.st)||o.rr?`<div class="v3-refund-card"><div class="row"><h3 class="v3-block-title" style="margin:0">退款处理</h3>${v3Status(o.st)}</div>${v3KVs([['退款理由',o.rr],['退款理由备注',o.rn],['原实付金额',o.paid],['申请退款金额',o.refundAmount==null?'未记录':v3Money(o.refundAmount)],['退款完成时间',o.refundedAt||'未记录']])}<div class="v3-note">关联订单的处理情况可在「关联订单」中查看。</div></div>`:v3Empty('暂无退款记录','该订单尚无退款处理记录。');
+ if(key==='refund')box.innerHTML=/退费/.test(o.st)||o.rr?`<div class="v3-refund-card"><div class="row"><h3 class="v3-block-title" style="margin:0">退款处理</h3>${v3Status(o.st)}</div>${v3KVs([['退款理由',o.rr],['退款理由备注',o.rn],['原实付金额',o.paid],['申请退款金额',o.refundAmount==null?'未记录':v3Money(o.refundAmount)],['退款完成时间',o.refundedAt||'未记录']])}</div>`:v3Empty('暂无退款记录','该订单尚无退款处理记录。');
  if(key==='log'){const logs=[{t:o.ct,who:'系统',action:'创建订单',detail:o.src},...(o.pt&&o.pt!=='—'?[{t:o.pt,who:'系统',action:'订单支付',detail:o.paid+' · '+o.payType}]:[]),...V3.logs.filter(l=>l.oid===o.id)].sort((a,b)=>b.t.localeCompare(a.t));box.innerHTML=v3Table(['时间','操作人','操作','详情'],logs.map(l=>`<tr><td>${v3E(l.t)}</td><td>${v3E(l.who)}</td><td>${v3E(l.action)}</td><td>${v3E(l.detail)}</td></tr>`).join(''))}
 }
 function v3RefundEntry(){v3OrderTab('refund')}
@@ -7038,6 +6692,7 @@ function v3EditRemark(){v3Modal('修改订单备注',`<div class="form-row"><lab
 function v3SaveRemark(){const old=curOrder.remark||'',val=$('v3RemarkInput').value.trim();curOrder.remark=val;v3Log(curOrder.sid,'修改订单备注',`原备注：${old||'无'}；新备注：${val||'无'}`,curOrder.id);closeAll();renderOrderDetail(curOrder);toast('订单备注已更新')}
 function v3Available(p){return Math.max(0,p.remain-p.booked-p.frozen)}
 function v3Packs(sid){return V3_PACKS.filter(p=>p.sid===sid)}
+function v3EarliestValid(sid){const d=CAL_TODAY,today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const ds=v3Packs(sid).filter(p=>Number(p.remain)>0&&p.valid&&p.valid>=today).map(p=>p.valid).sort();return ds[0]||''}
 function v3Totals(sid){const list=v3Packs(sid);return list.reduce((r,p)=>{['total','used','remain','booked','frozen','expired','voided'].forEach(k=>r[k]+=p[k]||0);r.available+=v3Available(p);r[p.kind==='赠送'?'gift':'paid']+=p.remain;return r},{total:0,used:0,remain:0,booked:0,frozen:0,expired:0,voided:0,available:0,paid:0,gift:0})}
 function renderFacts(s){renderFactsLegacy(s);const t=v3Totals(s.id),pct=t.total?Math.round(t.used/t.total*100):0;const dates=[...new Set(v3Packs(s.id).filter(p=>p.remain>0).map(p=>p.valid))].sort();$('ovProg').innerHTML=`<div class="op-t"><span class="op-n">${t.remain}<small>节剩余</small></span><span class="tag b" style="margin-left:auto">可预约 ${t.available} 节</span></div><div class="op-secondary v3-op-secondary"><div class="v3-balance-split"><span>付费剩余 <b>${t.paid} 节</b></span><span>赠送剩余 <b>${t.gift} 节</b></span></div><span class="tag">总课时 ${t.total} 节</span><span class="tag">${dates.length>1?'最近到期':'有效期至'} ${dates[0]||'—'}</span></div><div class="hr-bar"><i class="d" style="width:${pct}%"></i><i class="b" style="width:${t.total?t.booked/t.total*100:0}%"></i><i class="f" style="width:${t.total?t.available/t.total*100:0}%"></i></div><div class="op-leg"><span><i style="background:var(--brand)"></i>已消耗 <b>${t.used}</b></span><span><i style="background:var(--brand-mid)"></i>已约占用 <b>${t.booked}</b></span><span><i style="background:var(--brand-line)"></i>可预约 <b>${t.available}</b></span><button class="st-a" onclick="gotoDetail('billing')">查看明细 ${ic('right','xs')}</button></div>`;}
 function renderStudent(s){if(V3.sid!==s.id){V3.sid=s.id;V3.sub={course:'records',assets:'balance',service:'follow',history:'activity'};V3.courseStatus='';V3.courseQuery='';V3.studentOrderStatus='';V3.studentOrderType='';V3.followKind='all';V3.pendingNode=''}renderStudentLegacy(s);const suspension=V3.suspensions.find(x=>x.sid===s.id&&x.active);$('ncPill').hidden=!suspension;if(suspension)$('ncPill').textContent='休学中';if($('tnOrder'))$('tnOrder').textContent=ORDERS.filter(o=>o.sid===s.id).length||'';v3SyncTabState()}
@@ -7058,7 +6713,7 @@ function renderStuTab(target){const box=target||$('stuTabBody');if(!box)return;c
  box.innerHTML=`<div class="v3-tabcard">${nav}<div class="v3-tabpad">${content}</div></div>`;
  if(active==='service'&&V3.sub.service==='follow')renderFollow();
 }
-function v3StudentOrders(){const mine=ORDERS.filter(o=>o.sid===curStu.id),list=mine.filter(o=>(!V3.studentOrderStatus||o.st===V3.studentOrderStatus)&&(!V3.studentOrderType||o.type===V3.studentOrderType));return `<div class="v3-tabheading"><div><h3>学员订单</h3><p>SID ${curStu.id} · 共 ${mine.length} 笔订单</p></div><button class="btn sm" onclick="v3AllStudentOrders()">在订单管理中查看 ${ic('right','xs')}</button></div><div class="v3-toolbar"><select class="sel" aria-label="学员订单状态" onchange="V3.studentOrderStatus=this.value;renderStuTab()"><option value="">全部订单状态</option>${['待支付','关闭','支付中','已付定金','支付完成','退款中','已退款','已过期','未成功支付'].map(x=>`<option ${V3.studentOrderStatus===x?'selected':''}>${x}</option>`).join('')}</select><select class="sel" aria-label="学员商品类别" onchange="V3.studentOrderType=this.value;renderStuTab()"><option value="">全部商品类别</option>${[...new Set(mine.map(o=>o.type))].map(x=>`<option ${V3.studentOrderType===x?'selected':''}>${x}</option>`).join('')}</select><span class="v3-caption">匹配 ${list.length} 笔</span></div>${v3Table(['订单','商品与数量','成交 / 实付','订单状态','支付信息','下单时间','操作'],orderRows(list,false),'v3-student-orders v3-compact')}`}
+function v3StudentOrders(){const mine=ORDERS.filter(o=>o.sid===curStu.id),list=mine.filter(o=>(!V3.studentOrderStatus||o.st===V3.studentOrderStatus)&&(!V3.studentOrderType||o.type===V3.studentOrderType));return `<div class="v3-tabheading"><div><h3>学员订单</h3></div><button class="btn sm" onclick="v3AllStudentOrders()">在订单管理中查看 ${ic('right','xs')}</button></div><div class="v3-toolbar"><select class="sel" aria-label="学员订单状态" onchange="V3.studentOrderStatus=this.value;renderStuTab()"><option value="">全部订单状态</option>${['待支付','关闭','支付中','已付定金','支付完成','退款中','已退款','已过期','未成功支付'].map(x=>`<option ${V3.studentOrderStatus===x?'selected':''}>${x}</option>`).join('')}</select><select class="sel" aria-label="学员商品类别" onchange="V3.studentOrderType=this.value;renderStuTab()"><option value="">全部商品类别</option>${[...new Set(mine.map(o=>o.type))].map(x=>`<option ${V3.studentOrderType===x?'selected':''}>${x}</option>`).join('')}</select><span class="v3-caption">匹配 ${list.length} 笔</span></div>${v3Table(['订单','商品与数量','成交 / 实付','订单状态','支付信息','下单时间','操作'],orderRows(list,false),'v3-student-orders v3-compact')}`}
 function v3AllStudentOrders(){go('ordList');resetOrdFilter();$('osid').value=curStu.id;renderOrderList()}
 function v3Courses(){
  const all=COURSES_ALL.filter(c=>c.sid===curStu.id);
@@ -7072,12 +6727,17 @@ function v3CourseDetail(cid,sid){
  v3Modal('课程详情 · '+cid,v3KVs([['课程 ID',c.cid],['学员 SID',c.sid],['课标',c.lv],['老师',c.te+' · '+c.tid],['上课时间（北京时间）',c.time],['课程状态',ST[c.st]?.t||c.st],['约课人',c.by],['约课取消人',c.cancelBy||'—'],['约课取消时间',c.cancelAt||'—']])+`<div class="v11-detail-course"><div><h3>课前与课后</h3>${v11TaskList(c)}</div><div><h3>回放与报告</h3><div class="v11-resource-list">${v11ResourceButtons(c)}</div><h3 style="margin-top:20px">请假</h3><button class="btn sm" ${c.st==='booked'?'':'disabled'} onclick="v11CourseLeave('${c.cid}','${c.sid}')">办理本节课请假</button>${c.st==='booked'?'':'<p class="v3-caption">当前课程状态不可请假</p>'}</div></div>`);
 }
 
-function v3Plans(){const plans=V3.plans.filter(p=>p.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>自动约课计划</h3><p>查看周期安排及最近执行结果；计划调整不取消已约课程。</p></div><button class="btn sm" onclick="gotoBook()">查看课表</button></div>${plans.length?v3Table(['课程 / 级别','老师与周期','有效期','计划状态','最近执行','操作'],plans.map(p=>`<tr><td>${v3E(p.course)}<small>${p.lv}</small></td><td>${v3E(p.teacher)}<small>${p.day} ${p.time}</small></td><td>${p.start}<small>至 ${p.end}</small></td><td>${v3Status(p.st)}</td><td>${v3Status(p.result)}<small>${p.last}</small></td><td><button class="btn xs" onclick="v3PlanDetail('${p.id}')">执行详情</button><button class="btn xs" onclick="v3PlanEdit('${p.id}')">编辑</button></td></tr>`).join('')):v3Empty('暂无自动约课计划','可通过课表查看或手动安排课程。')}`}
+function v3Plans(){const plans=V3.plans.filter(p=>p.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>自动约课计划</h3></div><button class="btn sm" onclick="gotoBook()">查看课表</button></div>${plans.length?v3Table(['课程 / 级别','老师与周期','有效期','计划状态','最近执行','操作'],plans.map(p=>`<tr><td>${v3E(p.course)}<small>${p.lv}</small></td><td>${v3E(p.teacher)}<small>${p.day} ${p.time}</small></td><td>${p.start}<small>至 ${p.end}</small></td><td>${v3Status(p.st)}</td><td>${v3Status(p.result)}<small>${p.last}</small></td><td><button class="btn xs" onclick="v3PlanDetail('${p.id}')">执行详情</button><button class="btn xs" onclick="v3PlanEdit('${p.id}')">编辑</button></td></tr>`).join('')):v3Empty('暂无自动约课计划','可通过课表查看或手动安排课程。')}`}
 function v3PlanDetail(id){const p=V3.plans.find(x=>x.id===id);if(!p)return;v3Modal('约课计划 · 执行详情',v3KVs([['计划',p.id],['适用学员',p.sid],['课程',p.course+' '+p.lv],['周期',p.day+' '+p.time],['老师',p.teacher],['最近执行',p.last],['执行结果',p.result],['执行说明',p.reason]]),`<button class="btn" onclick="closeAll()">关闭</button>${p.result==='失败'?'<button class="btn pri" onclick="closeAll();gotoBook()">去约课</button>':''}`)}
 function v3PlanEdit(id){const p=V3.plans.find(x=>x.id===id);v3Modal('编辑约课计划',`<div class="v3-formgrid"><div class="form-row"><label>每周</label><select id="v3PlanDay">${['周一','周二','周三','周四','周五','周六','周日'].map(d=>`<option ${d===p.day?'selected':''}>${d}</option>`).join('')}</select></div><div class="form-row"><label>上课时间（北京时间）</label><input id="v3PlanTime" type="time" value="${p.time}"></div><div class="form-row"><label>计划状态</label><select id="v3PlanState"><option ${p.st==='启用'?'selected':''}>启用</option><option ${p.st==='暂停'?'selected':''}>暂停</option></select></div></div><div class="v3-note">本次调整用于后续计划执行，已预约课程保持不变。</div><div class="v3-error" id="v3FormError"></div>`,`<button class="btn" onclick="closeAll()">取消</button><button class="btn pri" onclick="v3SavePlan('${id}')">保存</button>`)}
 function v3SavePlan(id){const p=V3.plans.find(x=>x.id===id),time=$('v3PlanTime').value;if(!time){$('v3FormError').textContent='请选择上课时间';return}p.day=$('v3PlanDay').value;p.time=time;p.st=$('v3PlanState').value;v3Log(p.sid,'调整约课计划',`${p.id} · ${p.day} ${p.time} · ${p.st}`);closeAll();renderStuTab();toast('约课计划已更新')}
-function v3Balances(){const packs=v3Packs(curStu.id),t=v3Totals(curStu.id);return `<div class="v3-summary-strip"><div class="v3-mini"><span>剩余课时</span><strong>${t.remain}<small>节</small></strong><div class="v3-balance-split"><span>付费剩余 <b>${t.paid} 节</b></span><span>赠送剩余 <b>${t.gift} 节</b></span></div></div><div class="v3-mini"><span>已约占用</span><strong>${t.booked}<small>节</small></strong></div><div class="v3-mini"><span>冻结</span><strong>${t.frozen}<small>节</small></strong></div><div class="v3-mini"><span>可预约课时</span><strong style="color:var(--brand-2)">${t.available}<small>节</small></strong></div></div>${v3Table(['课包 / 订单','课时类型','总课时','已消耗','剩余','已约占用','冻结','可预约','有效期'],packs.map(p=>`<tr><td><b>${v3E(p.name)}</b><small>${p.kind}${p.oid?` · <button class="v3-link" onclick="v3OpenOrderId('${p.oid}')">订单 ${p.oid}</button>`:' · 暂无关联订单'}</small></td><td>${p.hourType}</td><td>${p.total}</td><td>${p.used}</td><td>${p.remain}</td><td>${p.booked}</td><td>${p.frozen}</td><td><b>${v3Available(p)}</b></td><td>${p.valid}</td></tr>`).join(''))}<p class="v3-credit-footer">剩余包含已约占用和冻结课时；可预约＝剩余－已约占用－冻结。过期、作废等变动在「课时变动」查看。</p>`}
-function v3Ledger(){const list=V3_LEDGER.filter(x=>x.sid===curStu.id&&(!V3.ledgerType||x.type===V3.ledgerType));return `<div class="v3-tabheading"><div><h3>课时变动记录</h3><p>按发生时间倒序查看每次变动及关联对象。</p></div></div><div class="v3-toolbar"><select class="sel" aria-label="课时变动类型" onchange="V3.ledgerType=this.value;renderStuTab()"><option value="">全部变动类型</option>${['购买入账','赠送入账','上课扣减','冻结','解冻','过期','作废','退费'].map(x=>`<option ${V3.ledgerType===x?'selected':''}>${x}</option>`).join('')}</select><span class="v3-caption">${list.length} 条记录</span></div>${v3Table(['时间','变动类型','变动数量','变动后剩余','关联对象','原因','操作人'],list.map(l=>`<tr><td>${l.t}</td><td>${l.type}</td><td class="${l.delta>0?'v3-good':'v3-bad'}"><b>${l.delta>0?'+':''}${l.delta} 节</b></td><td>${l.balance} 节</td><td>${l.oid?`<button class="v3-link" onclick="v3OpenOrderId('${l.oid}')">订单 ${l.oid}</button>`:''}${l.cid?`<small><button class="v3-link" onclick="v3CourseDetail('${l.cid}')">课程 ${l.cid}</button></small>`:''}</td><td>${v3E(l.why)}</td><td>${l.who}</td></tr>`).join(''))}`}
+function v3Balances(){const packs=v3Packs(curStu.id),t=v3Totals(curStu.id);return `<div class="v3-summary-strip"><div class="v3-mini"><span>剩余课时</span><strong>${t.remain}<small>节</small></strong><div class="v3-balance-split"><span>付费剩余 <b>${t.paid} 节</b></span><span>赠送剩余 <b>${t.gift} 节</b></span></div></div><div class="v3-mini"><span>已约占用</span><strong>${t.booked}<small>节</small></strong></div><div class="v3-mini"><span>冻结</span><strong>${t.frozen}<small>节</small></strong></div><div class="v3-mini"><span>可预约课时</span><strong style="color:var(--brand-2)">${t.available}<small>节</small></strong></div></div>${v3Table(['课包 / 订单','课时类型','总课时','已消耗','剩余','已约占用','冻结','可预约','有效期'],packs.map(p=>`<tr><td><b>${v3E(p.name)}</b><small>${p.kind}${p.oid?` · <button class="v3-link" onclick="v3OpenOrderId('${p.oid}')">订单 ${p.oid}</button>`:' · 暂无关联订单'}</small></td><td>${p.hourType}</td><td>${p.total}</td><td>${p.used}</td><td>${p.remain}</td><td>${p.booked}</td><td>${p.frozen}</td><td><b>${v3Available(p)}</b></td><td>${p.valid}</td></tr>`).join(''))}`}
+function v3Ledger(){
+ const list=V3_LEDGER.filter(x=>x.sid===curStu.id&&(!V3.ledgerType||x.group===V3.ledgerType));
+ const opts=V3_LG_GROUPS.map(g=>`<option value="${g}" ${V3.ledgerType===g?'selected':''}>${g}</option>`).join('');
+ const delta=l=>l.delta===0?'<span class="v3-muted-num">0</span>':`<b class="${l.delta>0?'v3-good':'v3-bad'}">${l.delta>0?'+':''}${l.delta}</b>`;
+ return `<div class="v3-tabheading"><div><h3>课时变动记录</h3></div></div><div class="v3-toolbar"><select class="sel" aria-label="课时变动类型" onchange="V3.ledgerType=this.value;renderStuTab()"><option value="">全部变动类型</option>${opts}</select><span class="v3-caption">${list.length} 条记录</span></div>${v3Table(['时间','变动类型','变动数量','关联对象','原因','操作人'],list.map(l=>`<tr><td>${l.t}</td><td><span class="lp-lg-type" title="operate_type ${l.code}">${l.type}</span></td><td class="lp-lg-num">${delta(l)}</td><td>${l.oid?`<button class="v3-link" onclick="v3OpenOrderId('${l.oid}')">订单 ${l.oid}</button>`:''}${l.cid?`<small><button class="v3-link" onclick="v3CourseDetail('${l.cid}')">课程 ${l.cid}</button></small>`:''}${(l.oid||l.cid)?'':'—'}</td><td>${v3E(l.why)}</td><td>${l.who}</td></tr>`).join(''))}`;
+}
 function v3Rights(){const rights=V3.rights.filter(r=>r.sid===curStu.id),records=V3.rightRecords.filter(r=>r.sid===curStu.id);return `<div class="v3-cardgrid">${['请假权益','休学权益'].map(k=>{const items=rights.filter(r=>r.kind===k),count=items.reduce((a,r)=>a+r.remain,0);return `<div class="v3-softcard"><div class="row"><h3>${k}</h3><span class="spacer"></span><span class="tag">${items.length} 个权益包</span></div><div style="font-size:30px;font-weight:600;margin-top:14px">${count}<span class="small muted"> 次可用</span></div>${items.length?items.map(r=>`<div class="v3-subtle" style="margin-top:10px">${v3E(r.source)} · 剩余 ${r.remain} / 总 ${r.total} 次<br>有效期至 ${r.valid}${r.oid?` · <button class="v3-link" onclick="v3OpenOrderId('${r.oid}')">查看订单</button>`:''}</div>`).join(''):'<div class="v3-subtle" style="margin-top:10px">暂无可用权益包</div>'}<div class="v3-actions"><button class="btn sm" ${count?'':'disabled'} onclick="v3RightsAction('${k}')">办理${k.slice(0,2)}</button></div></div>`}).join('')}</div><div class="v3-section" style="margin-top:22px"><h3 class="v3-block-title">使用记录</h3>${v3Table(['办理时间','类型','课程 / 休学期间','权益变化','状态','操作人'],records.map(r=>`<tr><td>${r.time}</td><td>${r.kind}</td><td>${v3E(r.target)}</td><td>${r.change}</td><td>${v3Status(r.st)}</td><td>${r.who}</td></tr>`).join(''))}</div>`}
 function v3RightsAction(kind){v3Modal('办理'+kind.slice(0,2),`<p style="margin:0 0 16px">当前学员：<b>${v3E(curStu.name)}</b> · SID ${curStu.id}</p>${v3KVs(V3.rights.filter(r=>r.sid===curStu.id&&r.kind===kind).flatMap(r=>[['权益来源',r.source],['剩余可用',r.remain+' 次'],['有效期',r.valid]]))}<div class="v3-note">办理时沿用现有${kind.slice(0,2)}规则，核对适用课程、时间范围及对应权益。</div>`)}
 function v3FollowTypeDetail(type){
@@ -7128,13 +6788,13 @@ return `<div class="fr-item">
 </div>`}).join('')}
 function gotoFollow(type){V3.pendingNode=type&&buildTodo(curStu).some(n=>n.type===type)?type:'';gotoDetail('follow');setTimeout(()=>{$('qIn')?.focus({preventScroll:true})},120)}
 function finishTask(type,followId){const task=buildTodo(curStu).find(x=>x.type===type);if(!task)return;TASK_DONE[task.key]={...task,completedAt:v3Now(),completedBy:'王娟',wasOverdue:task.state==='已超时',followId:followId||'',sub:'已处理并确认完成'};renderTasks();renderFacts(curStu)}
-function v3Nodes(){const active=buildTodo(curStu),session=Object.keys(TASK_DONE).filter(k=>k.startsWith(curStu.id+'|')).map(k=>TASK_DONE[k]),historic=curStu.id==='315014'?TASKS_DONE:[],done=[...session,...historic];const current=V3.serviceState==='active',list=current?active:done;return `<div class="v3-toolbar"><div class="seg"><button class="${current?'on':''}" onclick="V3.serviceState='active';renderStuTab()">待处理 ${active.length}</button><button class="${!current?'on':''}" onclick="V3.serviceState='done';renderStuTab()">已完成 ${done.length}</button></div><span class="v3-caption">节点按处理记录归档</span></div>${v3Table(['节点','事项','状态','触发时间',current?'截止 / 超时':'完成时间','操作'],list.map(n=>`<tr><td><span class="tag">${v3E(n.type)}</span></td><td style="max-width:300px">${v3E(n.title)}</td><td>${v3Status(current?n.state:'已完成')}${!current&&n.wasOverdue?'<small class="v3-bad">逾期完成</small>':''}</td><td>${v3E(n.trig||'—')}</td><td>${v3E(current?n.due:n.completedAt||n.time)}</td><td>${current?`<button class="btn xs pri" onclick="gotoFollow('${n.type}')">处理并记录</button>`:`<button class="btn xs" onclick="v3NodeDetail('${n.key||n.type}')">查看记录</button>`}</td></tr>`).join(''))}`}
+function v3Nodes(){const active=buildTodo(curStu),session=Object.keys(TASK_DONE).filter(k=>k.startsWith(curStu.id+'|')).map(k=>TASK_DONE[k]),historic=curStu.id==='315014'?TASKS_DONE:[],done=[...session,...historic];const current=V3.serviceState==='active',list=current?active:done;return `<div class="v3-toolbar"><div class="seg"><button class="${current?'on':''}" onclick="V3.serviceState='active';renderStuTab()">待处理 ${active.length}</button><button class="${!current?'on':''}" onclick="V3.serviceState='done';renderStuTab()">已完成 ${done.length}</button></div></div>${v3Table(['节点','事项','状态','触发时间',current?'截止 / 超时':'完成时间','操作'],list.map(n=>`<tr><td><span class="tag">${v3E(n.type)}</span></td><td style="max-width:300px">${v3E(n.title)}</td><td>${v3Status(current?n.state:'已完成')}${!current&&n.wasOverdue?'<small class="v3-bad">逾期完成</small>':''}</td><td>${v3E(n.trig||'—')}</td><td>${v3E(current?n.due:n.completedAt||n.time)}</td><td>${current?`<button class="btn xs pri" onclick="gotoFollow('${n.type}')">处理并记录</button>`:`<button class="btn xs" onclick="v3NodeDetail('${n.key||n.type}')">查看记录</button>`}</td></tr>`).join(''))}`}
 function v3NodeDetail(key){const n=TASK_DONE[key]||(curStu.id==='315014'?TASKS_DONE.find(x=>x.type===key):null);if(!n)return;const f=FOLLOWS.find(x=>x.id===n.followId);v3Modal('服务节点记录',v3KVs([['节点',n.type],['事项',n.title],['触发时间',n.trig],['完成时间',n.completedAt||n.time],['完成方式',n.completedBy?'LP 确认':'历史记录'],['完成时效',n.wasOverdue===true?'逾期完成':n.wasOverdue===false?'时限内完成':'未记录']])+`${f?`<div class="v3-note"><b>关联 Follow</b><br>${v3E(f.txt)}</div>`:''}`)}
 function taskOp(op,type){if(op==='外呼'||op==='立即外呼'){V3.pendingNode=type||'';return openCall()}if(op==='重新约课'||op==='约课')return gotoBook();if(op==='留 Follow')return gotoFollow(type);if(op==='查看记录')return gotoDetail('tasklist');if(op==='订单'||op==='催付')return gotoDetail('order');if(op==='查看指南'){const task=buildTodo(curStu).find(x=>x.type===type);v3Modal((type||'服务')+' · 处理要点',`<p>${v3E(task?.title||'确认家长诉求并记录处理结果。')}</p><ol style="line-height:2;padding-left:18px"><li>核对关联课程、订单与当前安排。</li><li>联系家长，记录反馈及本次处理结果。</li><li>明确后续动作；完成事项后确认对应节点。</li></ol>`,`<button class="btn" onclick="closeAll()">关闭</button><button class="btn pri" onclick="closeAll();gotoFollow('${type||''}')">记录 Follow</button>`);return}toast(op)}
-function v3Logs(){const list=V3.logs.filter(l=>l.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>操作日志</h3><p>记录本次操作的时间、人员、对象和变更内容。</p></div></div>${v3Table(['时间','操作人','操作','变更详情','关联订单'],list.map(l=>`<tr><td>${l.t}</td><td>${v3E(l.who)}</td><td>${v3E(l.action)}</td><td style="max-width:420px;white-space:normal">${v3E(l.detail)}</td><td>${l.oid?`<button class="v3-link" onclick="v3OpenOrderId('${l.oid}')">${l.oid}</button>`:'—'}</td></tr>`).join(''))}`}
-function v3Reports(){const list=V3.reports.filter(r=>r.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>学习与测评报告</h3><p>成绩与测评时间同时保留，按报告查看学习情况。</p></div></div>${v3Table(['报告类型','测评名称','测评时间','成绩','建议定级','状态','操作'],list.map((r)=>`<tr><td>${r.type}</td><td>${r.name}</td><td>${r.time}</td><td><b>${r.score}</b></td><td>${r.lv}</td><td>${v3Status(r.st)}</td><td><button class="btn xs" onclick="v3ReportDetail('${r.type}')">查看</button></td></tr>`).join(''))}`}
+function v3Logs(){const list=V3.logs.filter(l=>l.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>操作日志</h3></div></div>${v3Table(['时间','操作人','操作','变更详情','关联订单'],list.map(l=>`<tr><td>${l.t}</td><td>${v3E(l.who)}</td><td>${v3E(l.action)}</td><td style="max-width:420px;white-space:normal">${v3E(l.detail)}</td><td>${l.oid?`<button class="v3-link" onclick="v3OpenOrderId('${l.oid}')">${l.oid}</button>`:'—'}</td></tr>`).join(''))}`}
+function v3Reports(){const list=V3.reports.filter(r=>r.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>学习与测评报告</h3></div></div>${v3Table(['报告类型','测评名称','测评时间','成绩','建议定级','状态','操作'],list.map((r)=>`<tr><td>${r.type}</td><td>${r.name}</td><td>${r.time}</td><td><b>${r.score}</b></td><td>${r.lv}</td><td>${v3Status(r.st)}</td><td><button class="btn xs" onclick="v3ReportDetail('${r.type}')">查看</button></td></tr>`).join(''))}`}
 function v3ReportDetail(type){const r=V3.reports.find(x=>x.sid===curStu.id&&x.type===type);if(r)v3Modal('测评报告',v3KVs([['测评名称',r.name],['报告类型',r.type],['学员',curStu.name+' · '+curStu.id],['测评时间',r.time],['成绩',r.score],['建议定级',r.lv],['报告状态',r.st]]))}
-function v3Activities(key){const pid=curStu.pid;const prefix=`<div class="v3-tabheading"><div><h3>${key==='activity'?'活动任务':key==='referral'?'转介绍记录':'优惠券'}</h3><p>家长 PID ${pid} · 家长维度信息</p></div><button class="btn sm" onclick="openParent('${pid}')">家长档案 ${ic('right','xs')}</button></div>`;if(pid!=='363454')return prefix+v3Empty(key==='activity'?'暂无活动任务':key==='referral'?'暂无转介绍记录':'暂无可用优惠券');if(key==='activity')return prefix+`<div class="v3-softcard"><div class="row"><h3>新生 60 课包朋友圈分享活动</h3><span class="spacer"></span><span class="tag y">进行中</span></div><div class="v3-kvs">${[['任务进度','2 / 6 次'],['活动有效期','2027-02-17'],['活动 ID','96'],['获取时间','2026-10-20']].map(([k,v])=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div><div class="v3-actions"><button class="btn sm" onclick="v3ActivityRecords()">查看审核记录</button></div></div>`;if(key==='referral')return prefix+v3Table(['被推荐人 PID','注册时间','试听次数','付费次数','付费时间'],[['398012','2026-08-10 14:20',2,1,'2026-08-15 11:00'],['401233','2026-09-02 10:05',1,0,'—']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''));return prefix+v3Empty('暂无可用优惠券','后续获取的优惠券可在此查询有效期和使用情况。')}
+function v3Activities(key){const pid=curStu.pid;const prefix=`<div class="v3-tabheading"><div><h3>${key==='activity'?'活动任务':key==='referral'?'转介绍记录':'优惠券'}</h3><p>家长 PID ${pid}</p></div><button class="btn sm" onclick="openParent('${pid}')">家长档案 ${ic('right','xs')}</button></div>`;if(pid!=='363454')return prefix+v3Empty(key==='activity'?'暂无活动任务':key==='referral'?'暂无转介绍记录':'暂无可用优惠券');if(key==='activity')return prefix+`<div class="v3-softcard"><div class="row"><h3>新生 60 课包朋友圈分享活动</h3><span class="spacer"></span><span class="tag y">进行中</span></div><div class="v3-kvs">${[['任务进度','2 / 6 次'],['活动有效期','2027-02-17'],['活动 ID','96'],['获取时间','2026-10-20']].map(([k,v])=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}</div><div class="v3-actions"><button class="btn sm" onclick="v3ActivityRecords()">查看审核记录</button></div></div>`;if(key==='referral')return prefix+v3Table(['被推荐人 PID','注册时间','试听次数','付费次数','付费时间'],[['398012','2026-08-10 14:20',2,1,'2026-08-15 11:00'],['401233','2026-09-02 10:05',1,0,'—']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''));return prefix+v3Empty('暂无可用优惠券','后续获取的优惠券可在此查询有效期和使用情况。')}
 function v3ActivityRecords(){v3Modal('活动审核记录',v3Table(['上传时间','审核状态','备注'],[['2026-10-08 21:02','已通过',''],['2026-10-15 20:11','未通过','图片模糊不可辨认']].map(r=>`<tr>${r.map(x=>`<td>${v3E(x||'—')}</td>`).join('')}</tr>`).join('')))}
 // Scope legacy shortcut bridges to the new information architecture.
 function quickAction(action){closeQuickMenu();const actions={order:gotoOrder,coupon:()=>{V3.sub.history='coupons';gotoDetail('history')},level:()=>toast('修改定级入口沿用现有流程'),leave:()=>v3RightsAction('请假权益'),suspend:()=>v3RightsAction('休学权益'),edit:openStudentEdit,sms:()=>toast('短信发送入口沿用现有流程'),copy:()=>toast('当前资料未提供可复制的微信号'),parent:()=>openParent(curStu.pid),export:()=>{const list=COURSES_ALL.filter(c=>c.sid===curStu.id);downloadCsv('学员课程记录.csv',['课程ID','课标','老师','上课时间','课程状态'],list.map(c=>[c.cid,c.lv,c.te,c.time,ST[c.st]?.t||c.st]));toast('已导出课程记录')},poster:()=>gotoDetail('history'),history:()=>gotoDetail('logs')};if(actions[action])actions[action]()}
@@ -7238,10 +6898,10 @@ const V3_COLUMN_DEFAULTS={
   {key:'moments',label:'本月发圈',width:90,visible:true},
   {key:'follow',label:'跟进情况',width:170,visible:true},
   {key:'followTime',label:'跟进时间',width:125,visible:true},
-  {key:'task',label:'待办服务节点',width:124,visible:true},
+  {key:'task',label:'待办服务节点',width:145,visible:true},
  ],
  parents:[
-  {key:'pid',label:'家长 PID',width:120,visible:true},
+  {key:'pid',label:'家长 PID',width:126,visible:true},
   {key:'phone',label:'手机号',width:170,visible:true},
   {key:'children',label:'关联学员 / SID',width:165,visible:true},
   {key:'remain',label:'剩余主修课时',width:150,visible:true},
@@ -7323,7 +6983,7 @@ function v3StudentColumnValue(s,parent,key){
  if(key==='student')return v3StudentCell(s);
  if(key==='parent')return v3StudentParentCell(s,parent);
  if(key==='course')return`<div class="stu-course-cell"><div class="course-name" title="${v3E(s.course)}">${v3E(s.course)}</div><div class="course-standard" title="下次课标：${v3E(s.next||'未填写')}">${v3E(s.next||'未填写')}</div></div>`;
- if(key==='remain'){const pct=totals.total?Math.max(0,Math.min(100,Math.round(totals.remain/totals.total*100))):0;return`<div class="v3-stu-remain"><div class="v3-stu-remain-top"><strong>${totals.remain} 节</strong><small>/ ${totals.total} 节</small></div><div class="v3-stu-remain-track" aria-label="剩余 ${totals.remain} 节，共 ${totals.total} 节"><i style="width:${pct}%"></i></div><small class="v3-stu-remain-valid">有效期至 ${v3E(s.valid||'—')}</small></div>`}
+ if(key==='remain'){const pct=totals.total?Math.max(0,Math.min(100,Math.round(totals.remain/totals.total*100))):0,earliestValid=v3EarliestValid(s.id);return`<div class="v3-stu-remain"><div class="v3-stu-remain-top"><strong>${totals.remain} 节</strong><small>/ ${totals.total} 节</small></div><div class="v3-stu-remain-track" aria-label="剩余 ${totals.remain} 节，共 ${totals.total} 节"><i style="width:${pct}%"></i></div><small class="v3-stu-remain-valid">${earliestValid?'有效期至 '+v3E(earliestValid):'—'}</small></div>`}
  if(key==='booked')return`<div class="stu-booked-count">${s.bookedPending}<span> 节</span></div><div class="small muted">${s.bookedPending?'预约至 '+v3E(s.bookedTo):'暂无待上'}</div>`;
  if(key==='consumption')return`<span class="${s.mDone/s.mShould<.5?'v3-bad':''}"><b>${s.mDone}</b><span class="v3-caption"> / ${s.mShould}</span></span>`;
  if(key==='moments')return `<span class="${moments.tasks&&moments.posted/moments.tasks<.5?'v3-bad':''}"><b>${moments.posted}</b><span class="v3-caption"> / ${moments.tasks}</span></span>`;
@@ -7335,13 +6995,13 @@ function v3StudentColumnValue(s,parent,key){
 function renderList(){
  purchaseDisplayUpdate();
  v11RenderStudentTypes();
- const rows=getFilteredStudents(),pageCount=Math.max(1,Math.ceil(rows.length/stuPageSize));stuPage=Math.max(1,Math.min(stuPage,pageCount));
+ const rows=getFilteredStudents().slice().sort((x,y)=>{const tx=v3LatestFollow(x.id)?.time||'',ty=v3LatestFollow(y.id)?.time||'';if(tx&&!ty)return -1;if(!tx&&ty)return 1;return ty.localeCompare(tx)}),pageCount=Math.max(1,Math.ceil(rows.length/stuPageSize));stuPage=Math.max(1,Math.min(stuPage,pageCount));
  const visibleRows=rows.slice((stuPage-1)*stuPageSize,stuPage*stuPageSize),columns=v3SyncListTable('students');
  renderFilterMeta('stu',rows.length,['nodeState','consumption','follow','booked']);
  $('stuTbody').innerHTML=visibleRows.length?visibleRows.map(s=>{const parent=PARENTS.find(p=>p.pid===s.pid)||{};return`<tr style="cursor:pointer" onclick="openStu('${s.id}')">${columns.map(c=>`<td data-column="${c.key}">${v3StudentColumnValue(s,parent,c.key)}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${Math.max(1,columns.length)}"><div class="empty"><svg class="i s"><use href="#i-inbox"/></svg>没有符合条件的学员<div class="small">可调整或清空筛选条件后再试</div><button class="btn sm" onclick="resetFilter()">重置筛选</button></div></td></tr>`;
  renderStuPagination(rows.length,pageCount);
 }
-function v3ParentIdCell(parent){const bound=parent.wxStatus==='已绑定',label=bound?'已绑定家长微信':'未绑定家长微信';return`<div class="par-id-cell"><button class="par-pid-link" title="查看家长详情" onclick="event.stopPropagation();openParent('${parent.pid}')">${v3E(parent.pid)}</button><span class="v12-wx ${bound?'bound':'unbound'}" role="img" aria-label="${label}" title="${label}"><svg class="i" aria-hidden="true"><use href="#i-wechat"/></svg>${bound?'已绑定':'未绑定'}</span></div>`}
+function v3ParentIdCell(parent){const bound=parent.wxStatus==='已绑定',label=bound?'已绑定家长微信':'未绑定家长微信';return`<div class="par-id-cell"><button class="par-pid-link" title="查看家长详情" onclick="event.stopPropagation();openParent('${parent.pid}')">${v3E(parent.pid)}</button><div class="par-id-sub"><button class="v12-wx ${bound?'bound':'unbound'}" type="button" aria-label="${label}，打开${bound?'解绑微信':'绑定微信'}弹窗" title="点击${bound?'解绑微信':'绑定微信'}" onclick="event.stopPropagation();openWxBind('${parent.pid}')"><svg class="i" aria-hidden="true"><use href="#i-wechat"/></svg>${bound?'已绑定':'未绑定'}</button></div></div>`}
 function v3ParentPhoneCell(parent){return`<div class="par-phone-row"><span class="par-phone-value">${v3E(parent.phone||'未填写')}</span><button class="lp-action-decrypt icon-btn par-phone-action" title="解密手机号" aria-label="解密 PID ${v3E(parent.pid)} 的手机号" onclick="event.stopPropagation();decrypt(this)" ${parent.phone?'':'disabled'}><svg aria-hidden="true" class="i s"><use href="#i-unlock"/></svg></button><button class="lp-action-call icon-btn par-phone-action" title="外呼家长" aria-label="外呼 PID ${v3E(parent.pid)} 的家长" onclick="event.stopPropagation();openParentCall('${parent.pid}')" ${parent.phone?'':'disabled'}><svg aria-hidden="true" class="i s"><use href="#i-call-out"/></svg></button></div>`}
 function v3ParentChildrenCell(parent){const children=parent.kids.map(id=>STUDENTS.find(s=>s.id===id)).filter(Boolean);return children.length?`<div class="par-student-list">${children.map(s=>`<button class="par-student-link" title="查看 ${v3E(s.name)} 的学员详情" onclick="event.stopPropagation();openStu('${s.id}')">${v3E(s.name)} · ${v3E(s.id)}</button>`).join('')}</div>`:'—'}
 function v3ParentColumnValue(parent,key){
@@ -7356,6 +7016,25 @@ function v3ParentColumnValue(parent,key){
  if(key==='owner')return`<div class="par-two-line"><span class="par-primary" title="LP：${v3E(lp)}">${v3E(lp)}</span><span class="par-secondary" title="CC：${v3E(cc)}">${v3E(cc)}</span></div>`;
  return'—';
 }
+const WX_CANDIDATES=[
+ {id:'wx1',nick:'小嘉~',remark:'小嘉~',emoji:'🐱',bg:'#FDE8E4'},
+ {id:'wx2',nick:'彤彤妈',remark:'彤彤妈',emoji:'🐰',bg:'#E6F1FB'},
+ {id:'wx3',nick:'在风中等你',remark:'在风中等你',emoji:'🌙',bg:'#EEE9FA'},
+ {id:'wx4',nick:'土豆地瓜我是萝卜',remark:'土豆地瓜我是萝卜136',emoji:'🥕',bg:'#E8F3E6'}
+];
+function wxBoundAccount(p){return {id:'bound',nick:p.nick||'—',remark:p.note||'—',emoji:p.wxEmoji||'🐻',bg:p.wxBg||'#EAF0F7'}}
+function openWxBind(pid){
+ const p=PARENTS.find(x=>x.pid===String(pid));if(!p)return;
+ const bound=p.wxStatus==='已绑定';
+ const rows=bound?[Object.assign(wxBoundAccount(p),{status:'已绑定',act:'解绑'})]:WX_CANDIDATES.map(a=>Object.assign({},a,{status:'未绑定',act:'绑定'}));
+ const intro=`<div class="lp-account-intro">${ic('wechat','s')}<span>家长：<strong>${v3E(p.name)}</strong> · PID ${v3E(p.pid)}</span><span class="tag ${bound?'g':'y'}">${bound?'已绑定':'未绑定'}</span></div>`;
+ const search=bound?'':`<div class="wx-search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="wxSearchInput" type="search" autocomplete="off" placeholder="搜索微信昵称 / 微信备注" aria-label="搜索微信昵称或微信备注" oninput="wxFilter()"></div>`;
+ const table=`<table class="wx-table"><thead><tr><th>微信昵称</th><th>微信备注</th><th class="c">头像</th><th class="c">状态</th><th class="c">操作</th></tr></thead><tbody id="wxTableBody">${rows.map((r,i)=>`<tr data-idx="${i}" data-q="${v3E((r.nick+' '+r.remark).toLowerCase())}"><td><span class="wx-nick">${v3E(r.nick)}</span></td><td>${v3E(r.remark)}</td><td class="c"><span class="wx-ava" style="background:${r.bg}" aria-hidden="true">${r.emoji}</span></td><td class="c"><span class="tag ${r.status==='已绑定'?'g':'gray'}">${r.status}</span></td><td class="c"><button class="btn sm${bound?'':' pri'}" type="button" onclick="${bound?`wxUnbindAccount('${v3E(p.pid)}')`:`wxBindAccount('${v3E(p.pid)}',${i})`}">${r.act}</button></td></tr>`).join('')}${bound?'':'<tr class="wx-empty" hidden><td colspan="5">未找到匹配的微信</td></tr>'}</tbody></table>`;
+ lpShowModal(bound?'解绑微信':'绑定微信',`${intro}${search}${table}`,`<button class="btn" onclick="closeAll()">关闭</button>`,bound?'wx-unbind':'wx-bind',true);
+}
+function wxFilter(){const inp=$('wxSearchInput'),body=$('wxTableBody');if(!inp||!body)return;const q=inp.value.trim().toLowerCase();let shown=0;body.querySelectorAll('tr[data-idx]').forEach(tr=>{const ok=!q||(tr.dataset.q||'').includes(q);tr.hidden=!ok;if(ok)shown++});const emp=body.querySelector('.wx-empty');if(emp)emp.hidden=shown>0}
+function wxBindAccount(pid,idx){const p=PARENTS.find(x=>x.pid===String(pid));if(!p)return;const a=WX_CANDIDATES[idx];if(!a)return;p.wxStatus='已绑定';p.nick=a.nick;p.note=a.remark;p.wxEmoji=a.emoji;p.wxBg=a.bg;p.wxBoundAt=v3Now();if(document.querySelector('#view-parList.on'))renderParList();toast('微信已绑定');openWxBind(pid)}
+function wxUnbindAccount(pid){const p=PARENTS.find(x=>x.pid===String(pid));if(!p)return;p.wxStatus='未绑定';if(document.querySelector('#view-parList.on'))renderParList();toast('已解除微信绑定');openWxBind(pid)}
 function renderParList(){
  const rows=getFilteredParents(),pageCount=Math.max(1,Math.ceil(rows.length/parPageSize));parPage=Math.max(1,Math.min(parPage,pageCount));
  const visibleRows=rows.slice((parPage-1)*parPageSize,parPage*parPageSize),columns=v3SyncListTable('parents');renderFilterMeta('par',rows.length,['follow']);
@@ -7508,8 +7187,8 @@ function renderCalendar(){
   const first=new Date(calY,calM-1,1), start=(first.getDay()+6)%7, days=new Date(calY,calM,0).getDate();
   const list=(calY===2026&&calM===10)?(LESSONS[curStu.id]||LESSONS['default']):[], byDay={};
   list.forEach(l=>{(byDay[l.d]=byDay[l.d]||[]).push(l)});
-  const prio={live:0,noshow:1,teacher_noshow:1,booked:2,done:3,cancel:4,teacher:4};
-  const dotCls={done:'g',booked:'b',live:'y',noshow:'r',teacher_noshow:'r',cancel:'x',teacher:'x'};
+  const prio={live:0,noshow:1,student_it:1,teacher_noshow:1,teacher_it:1,system:1,booked:2,done:3,cancel:4,teacher:4};
+  const dotCls={done:'g',booked:'b',live:'y',noshow:'r',student_it:'r',teacher_noshow:'r',teacher_it:'r',system:'r',cancel:'x',teacher:'x'};
   let html='<div class="mcal-wrap"><div class="mcal"><div class="mh">'+WEEK.map(w=>`<span>${w}</span>`).join('')+'</div><div class="mg">';
   let day=1-start;
   const cells=Math.ceil((start+days)/7)*7;
@@ -7735,7 +7414,7 @@ function tkItem(t,first){
   const e=htmlSafe,st=t.p?t.p.text:(t.due||'进行中');
   return `<div class="tn-item ${t.over?'over':''}"><span class="tn-rail"></span><div class="tn-main">
     <div class="tn-r1"><b>${e(t.type)}</b><span class="tn-st ${t.over?'over':''}">${e(st)}</span></div>
-    ${t.trig?`<div class="tn-meta"><span>触发事件</span> ${e(t.trig)}</div>`:''}
+    ${t.trig?`<div class="tn-meta">${e(t.trig)}</div>`:''}
     </div>
     <div class="tn-ops"><button class="btn sm ${first?'pri':''}" onclick="taskOp('留 Follow','${t.type}')">处理</button><button class="lp-action-call btn sm tn-ib" title="外呼" aria-label="外呼" onclick="taskOp('外呼','${t.type}')">${ic('call-out','s')}</button><button class="btn sm tn-ib" aria-label="更多操作" onclick="tkMore(event,'${t.type}')">${ic('more','s')}</button></div></div>`;
 }
@@ -7907,45 +7586,6 @@ try{
   grip.addEventListener('dblclick',reset);
   window.addEventListener('resize',()=>{if(bar.classList.contains('moved')){const r=bar.getBoundingClientRect();place(r.left,r.top)}});
 })();
-</script><script id="lp-appearance-ui">
-(function(){
-  'use strict';
-  var themes=window.LP_THEMES||[], fallback='clarity', selected=document.documentElement.getAttribute('data-skin')||fallback;
-  var palette='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.7-.7 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.4-.5-.7-.5-1.1 0-1 .8-1.7 1.8-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3Z"/><circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.4" r=".8"/><circle cx="14.5" cy="7.4" r=".8"/></svg>';
-  var check='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>';
-  var x='<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>';
-  var pop=document.createElement('section');pop.className='skin-pop';pop.id='lpAppearance';pop.setAttribute('role','dialog');pop.setAttribute('aria-labelledby','skinTitle');pop.setAttribute('aria-hidden','true');
-  function tile(t){return '<button type="button" class="skin-item" data-k="'+t.k+'" aria-pressed="false" aria-label="'+t.n+'，'+t.d+'" style="--p-bg:'+t.p.canvas+';--p-card:'+t.p.card+';--p-nav:'+t.p.nav+';--p-brand:'+t.p.brand+';--p-action:'+t.p.action+';--p-hero:'+t.p.hero+';--p-hero-end:'+t.p.heroend+';--p-ink:'+t.p.text+';--p-line:'+t.p.line+';--p-radius:'+t.p.radius+';--p-shadow:'+t.p.shadow+'"><span class="skin-mini" aria-hidden="true"><span class="skin-mini-side"><i></i><i></i><i></i><i></i></span><span class="skin-mini-main"><span class="skin-mini-top"></span><span class="skin-mini-metrics"><i></i><i></i><i></i></span><span class="skin-mini-content"><span class="skin-mini-region"><i></i><i></i></span><span class="skin-mini-region"><i></i><i></i></span></span></span></span><span class="skin-item-foot"><span><span class="skin-item-name">'+t.n+(t.k===fallback?'<em>推荐</em>':'')+'</span><small>'+t.d+'</small></span><span class="skin-check" aria-hidden="true">'+check+'</span></span></button>'}
-  pop.innerHTML='<header class="skin-head"><div><h4 id="skinTitle">界面风格</h4><p>选择一套看得清、用得顺的工作界面</p></div><button class="skin-close" type="button" aria-label="关闭外观设置">'+x+'</button></header><div class="skin-scroll"><div class="skin-sep">新增风格<span>玻璃 · 紫色 · 编辑</span></div><div class="skin-grid featured">'+themes.filter(t=>t.g===0).map(tile).join('')+'</div><div class="skin-sep">精选风格<span>清晰 · 耐看</span></div><div class="skin-grid existing">'+themes.filter(t=>t.g===1).map(tile).join('')+'</div></div><footer class="skin-footer"><p>'+check+'<span id="skinCurrent"></span></p><button type="button" class="skin-reset">恢复推荐</button></footer><div class="skin-live" role="status" aria-live="polite"></div>';
-  document.body.appendChild(pop);
-  var btn=document.createElement('button');btn.className='skin-btn';btn.type='button';btn.title='外观设置';btn.setAttribute('aria-label','外观设置');btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',pop.id);btn.innerHTML=palette+'<span class="skin-btn-label">外观</span><span class="skin-dot" aria-hidden="true"></span>';
-  var call=document.getElementById('v12CallBind');if(call&&call.parentNode)call.parentNode.insertBefore(btn,call);else document.querySelector('.topbar').appendChild(btn);
-  function mark(){var t=themes.find(t=>t.k===selected)||themes[0];pop.querySelectorAll('.skin-item').forEach(b=>{var on=b.dataset.k===selected;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});pop.querySelector('#skinCurrent').textContent='当前：'+t.n;btn.title='外观设置 · '+t.n}
-  function apply(k,announce){if(!themes.some(t=>t.k===k))k=fallback;selected=k;document.documentElement.setAttribute('data-skin',k);try{localStorage.setItem('lp-theme',k)}catch(e){}mark();if(announce)pop.querySelector('.skin-live').textContent='已切换为'+themes.find(t=>t.k===k).n;window.dispatchEvent(new CustomEvent('lp:appearance',{detail:{theme:k}}))}
-  function position(){if(!pop.classList.contains('on'))return;var r=btn.getBoundingClientRect();pop.style.top=Math.round(r.bottom+10)+'px';pop.style.right=Math.min(Math.max(12,window.innerWidth-r.right),Math.max(12,window.innerWidth-pop.offsetWidth-12))+'px'}
-  function close(restore){pop.classList.remove('on');pop.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');if(restore)btn.focus({preventScroll:true})}
-  function open(){mark();pop.classList.add('on');pop.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');position();var active=pop.querySelector('.skin-item.on');if(active){if(selected===fallback)pop.querySelector('.skin-scroll').scrollTop=0;else active.scrollIntoView({block:'nearest'});active.focus({preventScroll:true})}}
-  btn.addEventListener('click',e=>{e.stopPropagation();pop.classList.contains('on')?close(true):open()});
-  pop.querySelector('.skin-close').addEventListener('click',()=>close(true));
-  pop.addEventListener('click',e=>{var b=e.target.closest('.skin-item');if(b)apply(b.dataset.k,true);if(e.target.closest('.skin-reset')){apply(fallback,true);var first=pop.querySelector('.skin-item.on');first.scrollIntoView({block:'nearest'});first.focus({preventScroll:true})}});
-  document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)&&!btn.contains(e.target))close(false)});
-  pop.addEventListener('keydown',function(e){
-    if(!e.target.matches('.skin-item'))return;
-    var items=Array.from(pop.querySelectorAll('.skin-item')),target=null;
-    if(e.key==='Home')target=items[0];else if(e.key==='End')target=items[items.length-1];
-    else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
-      var r=e.target.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,vertical=e.key==='ArrowUp'||e.key==='ArrowDown',sign=e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:1;
-      var candidates=items.filter(function(el){if(el===e.target)return false;var z=el.getBoundingClientRect(),dx=z.x+z.width/2-x,dy=z.y+z.height/2-y;return vertical?dy*sign>8:dx*sign>8&&Math.abs(dy)<Math.min(r.height,z.height)/2}).map(function(el){var z=el.getBoundingClientRect(),dx=Math.abs(z.x+z.width/2-x),dy=Math.abs(z.y+z.height/2-y);return {el:el,score:vertical?dy*1000+dx:dx}}).sort(function(a,b){return a.score-b.score});
-      if(candidates[0])target=candidates[0].el;
-    }else return;
-    e.preventDefault();if(target)target.focus({preventScroll:false});
-  });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on')){e.preventDefault();close(true)}});
-  document.addEventListener('focusin',e=>{if(pop.classList.contains('on')&&!pop.contains(e.target)&&e.target!==btn)close(false)});
-  window.addEventListener('resize',position);
-  window.addEventListener('storage',e=>{if(e.key==='lp-theme'){apply(e.newValue||fallback,false)}});
-  window.LP_SKIN={apply:k=>apply(k,false),current:()=>selected};mark();
-})();
 </script><aside id="lpCallFloat" class="lp-call-float" aria-label="当前外呼" hidden></aside>
 <button id="lpCallPending" class="lp-call-pending" onclick="lpGoPending()" hidden aria-label="继续填写上一通外呼的 Follow"></button>
 <script id="lp-outbound-flow">
@@ -7984,14 +7624,14 @@ function lpBindingForm(value=''){
  const phone=value||'';LP_OUT.binding={phone};
  lpShowModal('绑定用友账号',`<div class="lp-account-intro">${ic('phone','s')}<span>当前员工：<strong>${v3E(V12_CALL.name)}</strong></span></div>
  <div class="form-row"><label class="lp-account-label" for="lpBindPhone">用友登录手机号</label><input id="lpBindPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="24" value="${v3E(phone)}" placeholder="请输入登录用友后台使用的手机号" aria-describedby="lpBindError lpBindNote" aria-invalid="false"><div class="lp-bind-error" id="lpBindError" role="alert"></div></div>
- <p class="lp-account-note" id="lpBindNote">只需填写登录用友后台使用的手机号，其他用友手机号由系统识别，无需录入。</p>${lpDemoInstructions()}`,
+ <p class="lp-account-note" id="lpBindNote">只需填写登录用友后台使用的手机号。</p>${lpDemoInstructions()}`,
  `<button class="btn" onclick="closeAll()">取消</button><button class="btn pri" id="lpBindSubmit" onclick="v12SaveCall()" ${phone.trim()?'':'disabled'}>确认绑定</button>`,'bind-input');
  $('lpBindPhone').addEventListener('input',()=>{LP_OUT.binding.phone=$('lpBindPhone').value;$('lpBindSubmit').disabled=!$('lpBindPhone').value.trim();$('lpBindError').textContent='';$('lpBindPhone').setAttribute('aria-invalid','false')});
  $('lpBindPhone').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lpBindSubmit').disabled){e.preventDefault();v12SaveCall()}});
 }
 function lpBoundInfo(){
  const next=LP_OUT.afterBind;
- lpShowModal('用友账号绑定信息',`<div class="lp-account-intro">${ic('phone','s')}<span>当前员工：<strong>${v3E(V12_CALL.name)}</strong></span><span class="tag g">已绑定</span></div><dl class="lp-account-kvs"><dt>用友登录手机号</dt><dd class="lp-phone">${v3E(V12_CALL.phone)}</dd></dl><p class="lp-account-note">外呼及通话数据将关联到当前员工。其他用友手机号由系统识别，无需维护。</p>`,
+ lpShowModal('用友账号绑定信息',`<div class="lp-account-intro">${ic('phone','s')}<span>当前员工：<strong>${v3E(V12_CALL.name)}</strong></span><span class="tag g">已绑定</span></div><dl class="lp-account-kvs"><dt>用友登录手机号</dt><dd class="lp-phone">${v3E(V12_CALL.phone)}</dd></dl>`,
  `<button class="btn ${next?'':'pri'}" onclick="closeAll()">关闭</button>${next?'<button class="btn pri" onclick="lpResumeCall()">继续外呼</button>':''}`,'bind-info');
 }
 function v12SaveCall(){
@@ -8145,7 +7785,7 @@ function lpResetStudentOrderFilters(){V3.studentOrderStatus='';V3.studentOrderTy
 function v3StudentOrders(){
  const mine=ORDERS.filter(o=>o.sid===curStu.id),list=mine.filter(o=>(!V3.studentOrderStatus||o.st===V3.studentOrderStatus)&&(!V3.studentOrderType||o.type===V3.studentOrderType)&&(!LP_STUDENT_ORDER_FILTER.delivery||o.delivery===LP_STUDENT_ORDER_FILTER.delivery)&&(!LP_STUDENT_ORDER_FILTER.hourType||o.hourType===LP_STUDENT_ORDER_FILTER.hourType));
  const filters=[['status','订单状态',LP_ORDER_STATUSES,V3.studentOrderStatus],['type','商品类型',LP_ORDER_TYPES,V3.studentOrderType],['delivery','发货状态',LP_DELIVERY_STATUSES,LP_STUDENT_ORDER_FILTER.delivery],['hourType','课时类型',LP_ORDER_HOUR_TYPES,LP_STUDENT_ORDER_FILTER.hourType]];
- return `<div class="v3-tabheading"><div><h3>学员订单</h3><p>SID ${v3E(curStu.id)} · 共 ${mine.length} 笔订单</p></div><button class="btn sm" onclick="v3AllStudentOrders()">在订单管理中查看 ${ic('right','xs')}</button></div><div class="lp-order-filters">${filters.map(([key,label,opts,current])=>`<label><span>${label}</span><select aria-label="学员${label}" onchange="lpSetStudentOrderFilter('${key}',this.value)">${lpOrderSelect(opts,current,'全部'+label)}</select></label>`).join('')}<button class="btn sm" onclick="lpResetStudentOrderFilters()">重置</button><span class="lp-order-filter-count">匹配 ${list.length} 笔</span></div>${v3Table(lpOrderHeads(false),orderRows(list,false),'lp-order-table v3-student-orders v3-compact')}`;
+ return `<div class="v3-tabheading"><div><h3>学员订单</h3></div><button class="btn sm" onclick="v3AllStudentOrders()">在订单管理中查看 ${ic('right','xs')}</button></div><div class="lp-order-filters">${filters.map(([key,label,opts,current])=>`<label><span>${label}</span><select aria-label="学员${label}" onchange="lpSetStudentOrderFilter('${key}',this.value)">${lpOrderSelect(opts,current,'全部'+label)}</select></label>`).join('')}<button class="btn sm" onclick="lpResetStudentOrderFilters()">重置</button><span class="lp-order-filter-count">匹配 ${list.length} 笔</span></div>${v3Table(lpOrderHeads(false),orderRows(list,false),'lp-order-table v3-student-orders v3-compact')}`;
 }
 function lpOrderNewest(a,b){return String(b.ct||'').localeCompare(String(a.ct||''))||String(b.id).localeCompare(String(a.id),undefined,{numeric:true})}
 function lpManageOrderFilters(){const filters={};document.querySelectorAll('#view-ordList .of').forEach(e=>filters[e.dataset.f]=e.value.trim());return filters}
@@ -8205,18 +7845,20 @@ const LP_BALANCE_FILTER={sid:'',value:''};
 const LP_COURSE_BOOKER_FILTER={sid:'',value:''};
 const LP_COURSE_STATES=[
  ['booked','已约待上','b','课程已预约，等待上课。'],
- ['live','上课中','y','课程正在进行。'],
  ['done','已完课','g','课程已完成授课。'],
- ['noshow','学生缺席','r','学生未出席已预约课程，与学生取消区分。'],
- ['teacher_noshow','外教缺席','r','外教未出席已预约课程，与外教取消区分。'],
- ['cancel','学生取消','gray','课程已由学生侧取消。'],
- ['teacher','外教取消','gray','课程已由外教侧取消。']
+ ['noshow','学生缺席','r','学生未出席已预约课程（STUDENT_NO_SHOW），课时照扣。'],
+ ['student_it','学生网络/设备问题','r','学生侧网络或设备问题（STUDENT_IT_PROBLEM），课时照扣。'],
+ ['teacher_noshow','外教缺席','r','外教未出席已预约课程（TEACHER_NO_SHOW），课时释放退还。'],
+ ['teacher_it','外教网络/设备问题','r','外教侧网络或设备问题（TEACHER_IT_PROBLEM），课时释放退还。'],
+ ['system','系统故障','r','平台或系统故障（SYSTEM_PROBLEM），课时释放退还。'],
+ ['cancel','学生取消','gray','课程已由学生侧取消（STUDENT_CANCEL）。'],
+ ['teacher','外教取消','gray','课程已由外教侧取消（TEACHER_CANCEL）。']
 ];
-function lpCourseStateKey(value){const key=String(value||'').toLowerCase().replace(/[ -]/g,'_');return({student_noshow:'noshow',student_no_show:'noshow',teacher_no_show:'teacher_noshow',student_cancel:'cancel',teacher_cancel:'teacher'})[key]||key}
+function lpCourseStateKey(value){const key=String(value||'').toLowerCase().replace(/[ -]/g,'_');return({student_noshow:'noshow',student_no_show:'noshow',teacher_no_show:'teacher_noshow',student_it_problem:'student_it',student_it:'student_it',teacher_it_problem:'teacher_it',teacher_it:'teacher_it',system_problem:'system',system:'system',student_cancel:'cancel',teacher_cancel:'teacher'})[key]||key}
 function lpCourseStatusTag(c){const state=ST[lpCourseStateKey(c.st)];return state?`<span class="tag lp-course-status ${state.tag}" title="${v3E(state.description||state.t)}">${v3E(state.t)}</span>`:'<span class="tag gray">未记录</span>'}
-function lpIsProblemCourse(c){return ['noshow','teacher_noshow','cancel','teacher'].includes(lpCourseStateKey(c.st))}
-LP_COURSE_STATES.forEach(([key,text,tag,description])=>{ST[key]={...(ST[key]||{}),c:ST[key]?.c||(key==='teacher_noshow'?'s-miss':'s-cancel'),t:text,tag,description}});
-WK_ST.teacher_noshow='r';
+function lpIsProblemCourse(c){return ['noshow','student_it','teacher_noshow','teacher_it','system','cancel','teacher'].includes(lpCourseStateKey(c.st))}
+LP_COURSE_STATES.forEach(([key,text,tag,description])=>{ST[key]={...(ST[key]||{}),c:ST[key]?.c||(['noshow','student_it','teacher_noshow','teacher_it','system'].includes(key)?'s-miss':'s-cancel'),t:text,tag,description}});
+['student_it','teacher_it','system'].forEach(k=>{if(!WK_ST[k])WK_ST[k]='r'});
 // Explicit prototype operation timestamps; unknown historical timestamps remain blank.
 const LP_BOOKING_TIMES={
  C90801:'2026-09-28 10:10:24',C90810:'2026-10-03 18:12:26',C90820:'2026-10-10 09:20:31',C90826:'2026-10-20 14:18:06',C90821:'2026-10-20 14:19:12',C90819:'2026-10-09 16:08:43',C90813:'2026-10-05 15:26:18',C90830:'2026-10-20 14:20:28',C90711:'2026-10-12 12:04:36',C90712:'2026-10-20 15:32:18',C90621:'2026-10-13 11:05:09',C90511:'2026-10-09 14:24:50',C90512:'2026-10-20 17:10:04',C90421:'2026-10-11 13:25:19',C90419:'2026-10-08 09:14:27',C90311:'2026-10-21 10:25:32',C90818T:'2026-10-11 15:24:09'
@@ -8225,6 +7867,10 @@ if(!COURSES_ALL.some(c=>c.cid==='C90818T'&&c.sid==='315014')){
  COURSES_ALL.push({cid:'C90818T',sid:'315014',sname:'Olivia',lv:'OW-L2-U2-LC3-1',te:'Marcus',tid:'T6118',time:'10-18 19:30 周日',st:'teacher_noshow',by:'家长',pre:1,book:1,word:0,rev:0,home:0});
  if(LESSONS['315014']&&!LESSONS['315014'].some(l=>l.cid==='C90818T'))LESSONS['315014'].push({d:18,t:'19:30',te:'Marcus',tid:'T6118',st:'teacher_noshow',lv:'OW-L2-U2-LC3-1',cid:'C90818T'});
 }
+[['C90818S','student_it','Estelle','T6033','10-16 19:30 周五','OW-L2-U2-LC4-1',16],['C90818I','teacher_it','Marcus','T6118','10-17 19:30 周六','OW-L2-U3-LC1-1',17],['C90818Y','system','Lily','T6255','10-19 19:30 周一','OW-L2-U3-LC2-1',19]].forEach(([cid,st,te,tid,time,lv,d])=>{
+ if(!COURSES_ALL.some(c=>c.cid===cid&&c.sid==='315014'))COURSES_ALL.push({cid,sid:'315014',sname:'Olivia',lv,te,tid,time,st,by:'系统',pre:1,book:1,word:0,rev:0,home:0});
+ if(LESSONS['315014']&&!LESSONS['315014'].some(l=>l.cid===cid))LESSONS['315014'].push({d,t:time.slice(6,11),te,tid,st,lv,cid});
+});
 COURSES_ALL.forEach(c=>{
  c.st=lpCourseStateKey(c.st);const student=STUDENTS.find(s=>s.id===c.sid)||{},oldBy=c.by;
  c.bookingMode=c.bookingMode||(oldBy==='系统'?'自动约课计划':'手动约课');
@@ -8235,13 +7881,23 @@ COURSES_ALL.forEach(c=>{
 });
 V3_PACKS.forEach(p=>{const order=p.oid?ORDERS.find(o=>o.id===p.oid):null;p.hourType=p.hourType==='1V1试听课时'||order?.hourType==='1V1试听课时'?'1V1试听课时':'1V1正式课时'});
 function lpBalanceType(value){LP_BALANCE_FILTER.sid=curStu.id;LP_BALANCE_FILTER.value=value;renderStuTab()}
+function lpBuckets(p){
+ const booked=Math.max(0,p.booked||0);
+ const occupy=Math.min(1,booked), pre=booked-occupy;
+ return {used:p.used||0,avail:v3Available(p),pre,occupy,frozen:p.frozen||0,expired:p.expired||0,voided:p.voided||0};
+}
 function v3Balances(){
  if(LP_BALANCE_FILTER.sid!==curStu.id){LP_BALANCE_FILTER.sid=curStu.id;LP_BALANCE_FILTER.value=''}
- const all=v3Packs(curStu.id),packs=all.filter(p=>!LP_BALANCE_FILTER.value||p.hourType===LP_BALANCE_FILTER.value),t=v3Totals(curStu.id);
- return `<div class="v3-summary-strip"><div class="v3-mini"><span>剩余课时</span><strong>${t.remain}<small>节</small></strong><div class="v3-balance-split"><span>付费剩余 <b>${t.paid} 节</b></span><span>赠送剩余 <b>${t.gift} 节</b></span></div></div><div class="v3-mini"><span>已约占用</span><strong>${t.booked}<small>节</small></strong></div><div class="v3-mini"><span>冻结</span><strong>${t.frozen}<small>节</small></strong></div><div class="v3-mini"><span>可预约课时</span><strong style="color:var(--brand-2)">${t.available}<small>节</small></strong></div></div>
- <div class="lp-balance-toolbar"><label>课时类型<select class="sel" aria-label="课包余额课时类型" onchange="lpBalanceType(this.value)"><option value="">全部课时类型</option>${LP_BALANCE_HOUR_TYPES.map(x=>`<option ${LP_BALANCE_FILTER.value===x?'selected':''}>${x}</option>`).join('')}</select></label><span class="v3-caption">${packs.length} 个商品包 · 课时单位：节 · 上方汇总为全部商品包</span></div>
- ${v3Table(['商品包/订单','课时类型','总课时','已消耗','剩余','已约占用','冻结','已过期','可预约','有效期'],packs.map(p=>`<tr><td class="lp-balance-name"><b>${v3E(p.name)}</b><small>${v3E(p.kind)}${p.oid?` · <button class="v3-link" onclick="v3OpenOrderId('${p.oid}')">订单 ${v3E(p.oid)}</button>`:' · 暂无关联订单'}</small></td><td class="lp-balance-type">${v3E(p.hourType)}</td><td class="lp-balance-num">${v3E(p.total)}</td><td class="lp-balance-num">${v3E(p.used)}</td><td class="lp-balance-num">${v3E(p.remain)}</td><td class="lp-balance-num">${v3E(p.booked)}</td><td class="lp-balance-num">${v3E(p.frozen)}</td><td class="lp-balance-num lp-balance-expired ${p.expired>0?'has-expired':''}">${v3E(p.expired??0)}</td><td class="lp-balance-num"><b>${v3Available(p)}</b></td><td>${v3E(p.valid)}</td></tr>`).join(''),'v3-compact lp-balance-table')}
- <p class="v3-credit-footer">剩余包含已约占用和冻结课时；可预约＝剩余－已约占用－冻结。已过期课时单独展示，不计入剩余及可预约课时。</p>`;
+ const all=v3Packs(curStu.id),packs=all.filter(p=>!LP_BALANCE_FILTER.value||p.hourType===LP_BALANCE_FILTER.value);
+ const b=packs.reduce((r,p)=>{const x=lpBuckets(p);Object.keys(x).forEach(k=>r[k]+=x[k]);r.total+=p.total||0;return r},{total:0,used:0,avail:0,pre:0,occupy:0,frozen:0,expired:0,voided:0});
+ const paidTotal=packs.filter(p=>p.kind==='付费').reduce((s,p)=>s+(p.total||0),0),giftTotal=packs.filter(p=>p.kind==='赠送').reduce((s,p)=>s+(p.total||0),0);
+ const occ=b.pre+b.occupy;
+ const head1=[{t:'商品包 / 订单',rs:2,c:'txt'},{t:'课时类型',rs:2,c:'txt'},{t:'总课时',rs:2},{t:'剩余可用',rs:2},{t:'占用中',cs:2,c:'occ'},{t:'已结束',cs:3,c:'end'},{t:'冻结课时',rs:2},{t:'有效期',rs:2,c:'txt'}];
+ const head2=[{t:'预锁定',c:'occ'},{t:'预约',c:'occ'},{t:'消耗',c:'end'},{t:'过期',c:'end'},{t:'减少',c:'end'}];
+ const table=`<div class="tbl-scroll"><table class="tbl v3-compact lp-balance-table"><colgroup>${['29%','11%','6.5%','8%','5.8%','5.2%','5.2%','5.2%','5.2%','8.5%','10.4%'].map(w=>`<col style="width:${w}">`).join('')}</colgroup><thead><tr>${head1.map(h=>`<th${h.c?` class="lg-${h.c}"`:''}${h.cs>1?` colspan="${h.cs}"`:''}${h.rs>1?` rowspan="${h.rs}"`:''}>${h.t}</th>`).join('')}</tr><tr>${head2.map(h=>`<th class="lg-${h.c}">${h.t}</th>`).join('')}</tr></thead><tbody>${packs.map(p=>{const x=lpBuckets(p);return `<tr><td class="lp-balance-name"><b>${v3E(p.name)}</b><small>${v3E(p.kind)}${p.oid?` · <button class="v3-link" onclick="v3OpenOrderId('${p.oid}')">订单 ${v3E(p.oid)}</button>`:' · 暂无关联订单'}</small></td><td class="lp-balance-type">${v3E(p.hourType)}</td><td class="lp-balance-num"><b>${v3E(p.total)}</b></td><td class="lp-balance-num">${x.avail}</td><td class="lp-balance-num lp-balance-occ lg-occ">${x.pre}</td><td class="lp-balance-num lp-balance-occ lg-occ">${x.occupy}</td><td class="lp-balance-num lg-end lg-grp-start">${x.used}</td><td class="lp-balance-num lp-balance-expired lg-end ${x.expired>0?'has-expired':''}">${x.expired}</td><td class="lp-balance-num lg-end">${x.voided}</td><td class="lp-balance-num">${x.frozen}</td><td>${v3E(p.valid)}</td></tr>`}).join('')}<tr style="background:var(--sunken)"><td colspan="2"><b>合计</b></td><td class="lp-balance-num"><b>${b.total}</b></td><td class="lp-balance-num"><b>${b.avail}</b></td><td class="lp-balance-num lp-balance-occ lg-occ"><b>${b.pre}</b></td><td class="lp-balance-num lp-balance-occ lg-occ"><b>${b.occupy}</b></td><td class="lp-balance-num lg-end lg-grp-start"><b>${b.used}</b></td><td class="lp-balance-num lg-end"><b>${b.expired}</b></td><td class="lp-balance-num lg-end"><b>${b.voided}</b></td><td class="lp-balance-num"><b>${b.frozen}</b></td><td></td></tr></tbody></table></div>`;
+ return `<div class="v3-summary-strip"><div class="v3-mini"><span>总课时</span><strong>${b.total}<small>节</small></strong><div class="v3-balance-split"><span>付费 <b>${paidTotal} 节</b></span><span>赠送 <b>${giftTotal} 节</b></span></div></div><div class="v3-mini"><span>剩余可用</span><strong style="color:var(--brand-2)">${b.avail}<small>节</small></strong></div><div class="v3-mini"><span>占用中</span><strong>${occ}<small>节</small></strong><div class="v3-balance-split"><span>预锁 ${b.pre} · 预约 ${b.occupy}</span></div></div><div class="v3-mini"><span>已消耗</span><strong>${b.used}<small>节</small></strong></div></div>
+ <div class="lp-balance-toolbar"><label>课时类型<select class="sel" aria-label="课包余额课时类型" onchange="lpBalanceType(this.value)"><option value="">全部课时类型</option>${LP_BALANCE_HOUR_TYPES.map(x=>`<option ${LP_BALANCE_FILTER.value===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+ ${table}`;
 }
 function lpCourseBookerFilter(value){LP_COURSE_BOOKER_FILTER.sid=curStu.id;LP_COURSE_BOOKER_FILTER.value=value;renderStuTab()}
 function v3Courses(){
@@ -8260,6 +7916,27 @@ function v3CourseDetail(cid,sid){
  $('v3ModalBody').querySelector('.v3-kvs')?.classList.add('lp-course-detail-kvs');
 }
 function lpCourseDate(c){const text=String(c.time||'');return /^\d{4}-/.test(text)?text.slice(0,10):CAL_TODAY.getFullYear()+'-'+text.slice(0,5)}
+function lpCourseStatSync(scoped,f){
+ const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=fmt(CAL_TODAY),weekStart=new Date(CAL_TODAY),weekEnd=new Date(CAL_TODAY);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekEnd.setTime(weekStart.getTime());weekEnd.setDate(weekEnd.getDate()+6);
+ const all=COURSES_ALL,dates=all.map(lpCourseDate),ws=fmt(weekStart),we=fmt(weekEnd),cutoff=fmt(new Date(CAL_TODAY.getFullYear(),CAL_TODAY.getMonth(),CAL_TODAY.getDate()-29));
+ const nums={today:dates.filter(d=>d===today).length,week:dates.filter(d=>d>=ws&&d<=we).length,booked:all.filter(c=>c.st==='booked').length,issue:all.filter(c=>lpIsProblemCourse(c)&&lpCourseDate(c)>=cutoff).length};
+ const ids={today:'lpStatToday',week:'lpStatWeek',booked:'lpStatBooked',issue:'lpStatIssue'};
+ const on={today:f.range==='today',week:f.range==='week',booked:couTab==='booked',issue:couTab==='issue'};
+ Object.keys(ids).forEach(k=>{const n=$(ids[k]);if(n)n.textContent=nums[k]});
+ document.querySelectorAll('#view-course .lp-course-stats [data-cs]').forEach(btn=>{const a=!!on[btn.dataset.cs];btn.classList.toggle('on',a);btn.setAttribute('aria-pressed',String(a))});
+}
+function lpCourseStatClick(type){
+ const range=document.querySelector('#view-course .cf[data-f="range"]');
+ const clearTime=()=>{if(range)range.value='';document.querySelectorAll('#view-course .cf[data-f="from"],#view-course .cf[data-f="to"]').forEach(el=>el.value='')};
+ if(type==='today'||type==='week'){
+  const active=range&&range.value===type;clearTime();if(!active)range.value=type;couTab='all';
+ }else{
+  couTab=couTab===type?'all':type;clearTime();
+ }
+ couPage=1;
+ document.querySelectorAll('#view-course .tabs button').forEach(x=>x.classList.toggle('on',x.dataset.ct===couTab));
+ renderCourses();
+}
 function renderCourses(){
  const f=lpListFilterValues('course','cf'),valid=!f.from||!f.to||f.from<=f.to;
  $('lpCourseFilterError').textContent=valid?'':'上课开始日期不能晚于结束日期，请调整日期范围。';
@@ -8274,7 +7951,7 @@ function renderCourses(){
  if(f.range==='today'&&date!==today)return false;if(f.range==='week'&&(date<format(weekStart)||date>format(weekEnd)))return false;
  if(f.range==='month'&&date.slice(0,7)!==today.slice(0,7))return false;return true;
  }).sort((a,b)=>lpCourseDate(b).localeCompare(lpCourseDate(a))||b.time.localeCompare(a.time)):[];
- document.querySelectorAll('#view-course .tabs [data-ct]').forEach(button=>{const key=button.dataset.ct,rows=key==='all'?scoped:key==='issue'?scoped.filter(lpIsProblemCourse):scoped.filter(c=>c.st===key),badge=button.querySelector('.badge');if(badge)badge.textContent=rows.length});
+ lpCourseStatSync(scoped,f);
  const rows=scoped.filter(c=>couTab==='all'||(couTab==='issue'?lpIsProblemCourse(c):c.st===couTab)),paged=couPaginate(rows,JSON.stringify(f)+'|'+couTab);
  $('couTbody').innerHTML=paged.length?courseRows(paged):`<tr><td colspan="9"><div class="empty">${valid?'没有符合条件的课程':'上课日期范围无效'}<div class="small">请调整或重置筛选条件。</div><button class="btn sm" onclick="resetCourseFilter()">重置筛选</button></div></td></tr>`;
  lpListChips('course','cf','lpCourseChips');
@@ -8320,9 +7997,9 @@ function lpFilterReports(kind){LP_REPORT_FILTER.sid=curStu.id;LP_REPORT_FILTER.k
 function v3Reports(){
  if(LP_REPORT_FILTER.sid!==curStu.id){LP_REPORT_FILTER.sid=curStu.id;LP_REPORT_FILTER.kind=''}
  const all=lpReportsFor(curStu.id),list=all.filter(r=>!LP_REPORT_FILTER.kind||r.kind===LP_REPORT_FILTER.kind);
- return `<div class="v3-tabheading"><div><h3>学习报告</h3><p>蓝思、CT、UA 报告统一查看。</p></div></div><div class="lp-report-toolbar"><label>报告类型<select class="sel" aria-label="学习报告类型" onchange="lpFilterReports(this.value)"><option value="">全部报告</option>${LP_REPORT_TYPES.map(([kind,label])=>`<option value="${kind}" ${LP_REPORT_FILTER.kind===kind?'selected':''}>${label}</option>`).join('')}</select></label><span class="v3-caption">${list.length} 份报告 · 按生成时间倒序 · 北京时间</span></div>
+ return `<div class="v3-tabheading"><div><h3>学习报告</h3></div></div><div class="lp-report-toolbar"><label>报告类型<select class="sel" aria-label="学习报告类型" onchange="lpFilterReports(this.value)"><option value="">全部报告</option>${LP_REPORT_TYPES.map(([kind,label])=>`<option value="${kind}" ${LP_REPORT_FILTER.kind===kind?'selected':''}>${label}</option>`).join('')}</select></label><span class="v3-caption">${list.length} 份报告 · 按生成时间倒序 · 北京时间</span></div>
  ${v3Table(['测评名称','课标','生成时间','得分','查看','分享'],list.map(r=>{const score=lpReportScore(r);return `<tr data-report-id="${v3E(r.id)}"><td><div class="lp-report-name"><span class="lp-report-symbol" aria-hidden="true">${ic('file','s')}</span>${v3E(r.name)}</div></td><td class="lp-report-level ${r.kind==='ua'?'':'lp-report-muted'}">${v3E(lpReportLevel(r))}</td><td class="lp-report-time">${r.generatedAt?`${v3E(v3Date(r.generatedAt))}<small>${v3E(r.generatedAt.slice(11))}</small>`:'<span class="lp-report-muted">—</span>'}</td><td>${score==null?'<span class="lp-report-muted">—</span>':`<span class="lp-report-score">${v3E(score)}<small>分</small></span>`}</td><td class="lp-report-actions"><button class="btn xs" title="查看${v3E(r.name)} · ${v3E(r.generatedAt||'生成时间未记录')}" onclick="v3ReportDetail('${r.id}','${r.sid}')">${ic('eye','xs')}查看</button></td><td class="lp-report-actions">${r.kind==='ua'?`<button class="btn xs" onclick="lpShareReport('${r.id}','${r.sid}')">${ic('share','xs')}分享</button>`:'<span class="lp-report-muted">—</span>'}</td></tr>`}).join(''),'v3-compact lp-report-table')}
- <p class="lp-report-caption">蓝思、CT 报告的课标与得分显示为「—」，测评时间可在报告详情中查看。</p>`;
+ `;
 }
 function lpReportBanner(r){const score=lpReportScore(r);return `<div class="lp-report-banner">${ic('file')}<div><h3>${v3E(r.name)}</h3><p>${v3E(r.type)}${r.kind==='ua'?' · '+v3E(lpReportLevel(r)):''}</p></div>${score==null?'':`<div class="lp-report-banner-score">${v3E(score)}<small>分</small></div>`}</div>`}
 function lpReportDetails(r){const student=STUDENTS.find(s=>s.id===r.sid)||{};return lpReportBanner(r)+v3KVs([['学员',student.en||student.name||'—'],['学员 SID',r.sid],...(r.kind==='ua'?[]:[['测评时间（北京时间）',r.assessedAt||'—']]),['生成时间（北京时间）',r.generatedAt||'—'],['课标',lpReportLevel(r)],['得分',lpReportScore(r)==null?'—':lpReportScore(r)+' 分']])}
@@ -8414,7 +8091,7 @@ function lpGrowthTime(v){return !v||v==='—'?'<span class="lp-growth-muted">—
 function lpGrowthPeriod(from,to){return !from&&!to?'<span class="lp-growth-muted">—</span>':`<div class="lp-growth-period" title="${v3E(lpGrowthValue(from)+' 至 '+lpGrowthValue(to))}">${v3E(from?from.slice(0,10):'—')}<small>至 ${v3E(to?to.slice(0,10):'—')}</small></div>`}
 function lpGrowthTag(v){if(!v)return '<span class="lp-growth-muted">—</span>';const k=['审核通过','审核完成','已完成'].includes(v)?'g':['审核失败','审核不通过'].includes(v)?'r':v==='进行中'?'b':'gray';return `<span class="tag ${k}">${v3E(v)}</span>`}
 function lpGrowthOptions(values,selected,all){return `<option value="">${all}</option>`+values.map(v=>`<option ${v===selected?'selected':''}>${v3E(v)}</option>`).join('')}
-function lpGrowthPrefix(title,pid){return `<div class="v3-tabheading lp-growth-heading"><div><h3>${title}</h3><p>家长 PID ${v3E(pid)} · 家长维度信息 · 北京时间</p></div><button class="btn sm" onclick="openParent('${pid}')">家长档案 ${ic('right','xs')}</button></div>`}
+function lpGrowthPrefix(title,pid){return `<div class="v3-tabheading lp-growth-heading"><div><h3>${title}</h3><p>家长 PID ${v3E(pid)}</p></div><button class="btn sm" onclick="openParent('${pid}')">家长档案 ${ic('right','xs')}</button></div>`}
 function lpReferralRows(pid){
  const parents=new Map();LP_REFERRALS.filter(r=>r.inviterPid===pid&&r.pid).forEach(r=>{
   let group=parents.get(r.pid);if(!group){group={pid:r.pid,registeredAt:r.registeredAt||'',lastLoginAt:r.lastLoginAt||'',paidCount:0,paidAt:'',trials:[]};parents.set(r.pid,group)}
@@ -8426,7 +8103,7 @@ function lpReferralRows(pid){
 function lpReferralSummary(pid){const rows=lpReferralRows(pid);return {registered:rows.length,tc:rows.filter(r=>r.trials.some(t=>t.state==='done')).length,paid:rows.filter(r=>r.paidCount>0).length}}
 function lpRenderReferrals(pid){
  const rows=lpReferralRows(pid),summary=lpReferralSummary(pid);
- return `<div class="lp-growth-summary" aria-label="转介绍汇总">${[['注册家长数',summary.registered,'被推荐家长按 PID 去重'],['TC完成家长数',summary.tc,'至少完成 1 节试听课'],['付费家长数',summary.paid,'已产生付费记录的家长']].map(([label,value,desc])=>`<div class="lp-growth-metric"><div class="label">${label}</div><strong>${value}<small>人</small></strong><p>${desc}</p></div>`).join('')}</div>${lpRecordTable(pid,'referrals',['被推荐家长 PID','注册时间','最近登录时间','试听时间','试听次数','付费次数','付费时间'],rows,r=>{const trial=r.trials[0];return `<tr><td class="lp-growth-id"><button class="v3-link" onclick="lpReferredParent('${r.pid}','${pid}')">${v3E(r.pid)}</button></td><td>${lpGrowthTime(r.registeredAt)}</td><td>${lpGrowthTime(r.lastLoginAt)}</td><td title="最近一次试听课的上课时间">${trial?lpGrowthTime(trial.time)+`<small class="lp-referral-trial-state">${trial.state==='done'?'试听已完成':'已预约试听'}</small>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-growth-num">${r.trials.length}</td><td class="lp-growth-num">${r.paidCount}</td><td>${lpGrowthTime(r.paidAt)}</td></tr>`},'v3-compact lp-growth-table lp-referral-table')}<p class="lp-growth-note">汇总按全部被推荐家长 PID 去重，不随当前表格筛选或翻页变化。试听时间展示最近一节试听课。</p>`;
+ return `<div class="lp-growth-summary" aria-label="转介绍汇总">${[['注册家长数',summary.registered,'被推荐家长按 PID 去重'],['TC完成家长数',summary.tc,'至少完成 1 节试听课'],['付费家长数',summary.paid,'已产生付费记录的家长']].map(([label,value,desc])=>`<div class="lp-growth-metric"><div class="label">${label}</div><strong>${value}<small>人</small></strong><p>${desc}</p></div>`).join('')}</div>${lpRecordTable(pid,'referrals',['被推荐家长 PID','注册时间','最近登录时间','试听时间','试听次数','付费次数','付费时间'],rows,r=>{const trial=r.trials[0];return `<tr><td class="lp-growth-id"><button class="v3-link" onclick="lpReferredParent('${r.pid}','${pid}')">${v3E(r.pid)}</button></td><td>${lpGrowthTime(r.registeredAt)}</td><td>${lpGrowthTime(r.lastLoginAt)}</td><td title="最近一次试听课的上课时间">${trial?lpGrowthTime(trial.time)+`<small class="lp-referral-trial-state">${trial.state==='done'?'试听已完成':'已预约试听'}</small>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-growth-num">${r.trials.length}</td><td class="lp-growth-num">${r.paidCount}</td><td>${lpGrowthTime(r.paidAt)}</td></tr>`},'v3-compact lp-growth-table lp-referral-table')}`;
 }
 function lpPosterImageUrl(record){try{if(!record.imageUrl)return '';const u=new URL(record.imageUrl);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
 function lpPosterImageCell(record){const url=lpPosterImageUrl(record);return url?`<div class="lp-growth-inline-actions"><a class="v3-link" href="${v3E(url)}" target="_blank" rel="noopener noreferrer" title="${v3E(url)}">图片链接</a><button class="v3-link" onclick="lpCopyPosterImage('${record.id}','${record.pid}')" title="复制图片地址">${ic('copy','xs')}</button></div>`:'<span class="lp-growth-muted">—</span>'}
@@ -8434,12 +8111,12 @@ function lpPosterRecords(pid){const state=lpGrowthState(pid);return LP_POSTER_RE
 function lpRenderPosterTasks(pid){
  const state=lpGrowthState(pid),view=lpRecordPanel(pid,'activity'),all=LP_POSTER_TASKS.filter(t=>t.pid===pid),tasks=all.filter(t=>!state.taskStatus||t.status===state.taskStatus).slice().sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt)),selected=all.find(t=>t.id===state.selectedTask),records=lpPosterRecords(pid);
  const body=view==='posterTasks'?`<section class="lp-record-section" aria-label="分享任务"><div class="lp-growth-toolbar"><label>任务状态<select aria-label="海报任务状态" onchange="lpGrowthFilter('taskStatus',this.value)">${lpGrowthOptions(LP_POSTER_TASK_STATES,state.taskStatus,'全部任务状态')}</select></label><span class="lp-growth-count">按获取时间倒序</span><button class="btn sm" onclick="lpSelectPosterTask('','${pid}')">全部分享记录 ${ic('right','xs')}</button></div>${lpRecordTable(pid,'posterTasks',['任务ID','任务名称','完成/总数','状态','有效期','获取时间','操作'],tasks,t=>`<tr data-task-id="${t.id}" data-selected="${state.selectedTask===t.id}"><td class="lp-growth-id"><button class="v3-link" onclick="lpPosterTaskDetail('${t.id}','${pid}')">${v3E(t.id)}</button></td><td class="lp-task-name">${v3E(t.name)}</td><td><span class="lp-task-progress">${t.completed}<small>/${t.total}</small></span></td><td>${lpGrowthTag(t.status)}</td><td>${lpGrowthPeriod(t.validFrom,t.validTo)}</td><td>${lpGrowthTime(t.receivedAt)}</td><td><button class="btn xs" onclick="lpSelectPosterTask('${t.id}','${pid}')">查看分享记录</button></td></tr>`,'v3-compact lp-growth-table lp-task-table')}</section>`:
- `<section class="lp-record-section" id="lpPosterRecordSection" aria-label="海报分享记录">${selected?`<div class="lp-record-context"><span>当前任务：${v3E(selected.name)} · ID ${v3E(selected.id)}</span><button class="btn xs" onclick="lpSelectPosterTask('','${pid}')">查看全部任务记录</button></div>`:''}<div class="lp-growth-toolbar"><label>任务<select aria-label="海报分享记录任务" onchange="lpSelectPosterTask(this.value,'${pid}')"><option value="">全部任务</option>${all.map(t=>`<option value="${v3E(t.id)}" ${state.selectedTask===t.id?'selected':''}>${v3E(t.name)} · ${v3E(t.id)}</option>`).join('')}</select></label><label>审核状态<select aria-label="海报记录审核状态" onchange="lpGrowthFilter('reviewStatus',this.value)">${lpGrowthOptions(LP_POSTER_REVIEW_STATES,state.reviewStatus,'全部审核状态')}</select></label><label>审核结果<select aria-label="海报记录审核结果" onchange="lpGrowthFilter('reviewResult',this.value)">${lpGrowthOptions(LP_POSTER_RESULTS,state.reviewResult,'全部审核结果')}</select></label></div>${lpRecordTable(pid,'posterRecords',['海报记录ID','上传截图时间','朋友圈发布时间','海报渠道码','审核状态','审核结果','失败原因','图片地址（链接）'],records,r=>`<tr data-poster-id="${r.id}"><td class="lp-poster-id"><button class="v3-link" onclick="lpPosterRecordDetail('${r.id}','${pid}')">${v3E(r.id)}</button><small><button class="v3-link" onclick="lpSelectPosterTask('${r.taskId}','${pid}')">任务 ${v3E(r.taskId)}</button></small></td><td>${lpGrowthTime(r.uploadedAt)}</td><td>${lpGrowthTime(r.publishedAt)}</td><td class="lp-poster-code">${v3E(r.channelCode)}</td><td>${lpGrowthTag(r.reviewStatus)}</td><td>${lpGrowthTag(r.reviewResult)}</td><td class="lp-poster-reason">${v3E(lpGrowthValue(r.failureReason))}</td><td class="lp-poster-image">${lpPosterImageCell(r)}</td></tr>`,'v3-compact lp-growth-table lp-poster-table')}<p class="lp-growth-note">审核状态、审核结果和失败原因分别保留；查询记录不会改变任务完成数。</p></section>`;
+ `<section class="lp-record-section" id="lpPosterRecordSection" aria-label="海报分享记录">${selected?`<div class="lp-record-context"><span>当前任务：${v3E(selected.name)} · ID ${v3E(selected.id)}</span><button class="btn xs" onclick="lpSelectPosterTask('','${pid}')">查看全部任务记录</button></div>`:''}<div class="lp-growth-toolbar"><label>任务<select aria-label="海报分享记录任务" onchange="lpSelectPosterTask(this.value,'${pid}')"><option value="">全部任务</option>${all.map(t=>`<option value="${v3E(t.id)}" ${state.selectedTask===t.id?'selected':''}>${v3E(t.name)} · ${v3E(t.id)}</option>`).join('')}</select></label><label>审核状态<select aria-label="海报记录审核状态" onchange="lpGrowthFilter('reviewStatus',this.value)">${lpGrowthOptions(LP_POSTER_REVIEW_STATES,state.reviewStatus,'全部审核状态')}</select></label><label>审核结果<select aria-label="海报记录审核结果" onchange="lpGrowthFilter('reviewResult',this.value)">${lpGrowthOptions(LP_POSTER_RESULTS,state.reviewResult,'全部审核结果')}</select></label></div>${lpRecordTable(pid,'posterRecords',['海报记录ID','上传截图时间','朋友圈发布时间','海报渠道码','审核状态','审核结果','失败原因','图片地址（链接）'],records,r=>`<tr data-poster-id="${r.id}"><td class="lp-poster-id"><button class="v3-link" onclick="lpPosterRecordDetail('${r.id}','${pid}')">${v3E(r.id)}</button><small><button class="v3-link" onclick="lpSelectPosterTask('${r.taskId}','${pid}')">任务 ${v3E(r.taskId)}</button></small></td><td>${lpGrowthTime(r.uploadedAt)}</td><td>${lpGrowthTime(r.publishedAt)}</td><td class="lp-poster-code">${v3E(r.channelCode)}</td><td>${lpGrowthTag(r.reviewStatus)}</td><td>${lpGrowthTag(r.reviewResult)}</td><td class="lp-poster-reason">${v3E(lpGrowthValue(r.failureReason))}</td><td class="lp-poster-image">${lpPosterImageCell(r)}</td></tr>`,'v3-compact lp-growth-table lp-poster-table')}</section>`;
  return lpRecordSwitch(pid,'activity')+body;
 }
 function lpRenderCoupons(pid){
  const state=lpGrowthState(pid),list=LP_COUPONS.filter(c=>c.pid===pid&&(!state.couponStatus||c.status===state.couponStatus)).slice().sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt));
- return `<div class="lp-growth-toolbar"><label>状态<select aria-label="优惠券状态" onchange="lpGrowthFilter('couponStatus',this.value)">${lpGrowthOptions(LP_COUPON_STATES,state.couponStatus,'全部状态')}</select></label></div>${lpRecordTable(pid,'coupons',['优惠券ID','优惠券名称','优惠券展示名称','状态','优惠券有效期','活动ID','活动名称','活动有效期','领取日期','使用日期','使用订单ID'],list,c=>`<tr data-coupon-id="${c.id}"><td class="lp-growth-id"><button class="v3-link" onclick="lpCouponDetail('${c.id}','${pid}')">${v3E(c.id)}</button></td><td class="lp-coupon-name">${v3E(c.name)}</td><td class="lp-coupon-name">${v3E(c.displayName)}</td><td>${lpGrowthTag(c.status)}</td><td>${lpGrowthPeriod(c.validFrom,c.validTo)}</td><td class="lp-growth-id">${c.activityId?`<button class="v3-link" onclick="lpCouponActivity('${c.id}','${pid}')">${v3E(c.activityId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-coupon-activity">${v3E(lpGrowthValue(c.activityName))}</td><td>${lpGrowthPeriod(c.activityFrom,c.activityTo)}</td><td>${lpGrowthTime(c.receivedAt)}</td><td>${lpGrowthTime(c.usedAt)}</td><td class="lp-growth-id">${c.usedOrderId?`<button class="v3-link" onclick="lpCouponOrder('${c.id}','${pid}')">${v3E(c.usedOrderId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-coupon-table')}<p class="lp-growth-note">缺失字段显示「—」，可横向滚动查看完整信息。</p>`;
+ return `<div class="lp-growth-toolbar"><label>状态<select aria-label="优惠券状态" onchange="lpGrowthFilter('couponStatus',this.value)">${lpGrowthOptions(LP_COUPON_STATES,state.couponStatus,'全部状态')}</select></label></div>${lpRecordTable(pid,'coupons',['优惠券ID','优惠券名称','优惠券展示名称','状态','优惠券有效期','活动ID','活动名称','活动有效期','领取日期','使用日期','使用订单ID'],list,c=>`<tr data-coupon-id="${c.id}"><td class="lp-growth-id"><button class="v3-link" onclick="lpCouponDetail('${c.id}','${pid}')">${v3E(c.id)}</button></td><td class="lp-coupon-name">${v3E(c.name)}</td><td class="lp-coupon-name">${v3E(c.displayName)}</td><td>${lpGrowthTag(c.status)}</td><td>${lpGrowthPeriod(c.validFrom,c.validTo)}</td><td class="lp-growth-id">${c.activityId?`<button class="v3-link" onclick="lpCouponActivity('${c.id}','${pid}')">${v3E(c.activityId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-coupon-activity">${v3E(lpGrowthValue(c.activityName))}</td><td>${lpGrowthPeriod(c.activityFrom,c.activityTo)}</td><td>${lpGrowthTime(c.receivedAt)}</td><td>${lpGrowthTime(c.usedAt)}</td><td class="lp-growth-id">${c.usedOrderId?`<button class="v3-link" onclick="lpCouponOrder('${c.id}','${pid}')">${v3E(c.usedOrderId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-coupon-table')}`;
 }
 function v3Activities(key){const pid=lpContextPID();return lpGrowthPrefix(key==='referral'?'转介绍':key==='coupons'?'优惠券':'海报分享',pid)+(key==='referral'?lpRenderReferrals(pid):key==='coupons'?lpRenderCoupons(pid):lpRenderPosterTasks(pid))}
 function lpGrowthFilter(field,value){const pid=lpContextPID(),state=lpGrowthState(pid);if(!['taskStatus','reviewStatus','reviewResult','couponStatus'].includes(field))return;state[field]=value;lpRecordResetPages(pid,field==='taskStatus'?['posterTasks','posterRecords']:field==='couponStatus'?['coupons']:['posterRecords']);if(field==='taskStatus'){const tasks=LP_POSTER_TASKS.filter(t=>t.pid===pid&&(!value||t.status===value));if(!tasks.some(t=>t.id===state.selectedTask))state.selectedTask=(tasks.find(t=>t.status==='进行中')||tasks[0])?.id||'';state.reviewStatus='';state.reviewResult=''}lpRefreshContext()}
@@ -8487,8 +8164,8 @@ function lpDiligenceResultRows(pid){const state=lpDiligenceState(pid);return LP_
 function lpDiligencePurchaseFields(r){return r.source==='手动添加'?{orderNo:'',packageName:'',packageId:'',purchasedAt:''}:r}
 function lpRenderDiligence(pid){
  const state=lpDiligenceState(pid),view=lpRecordPanel(pid,'diligence'),activities=lpDiligenceActivities(pid),entries=lpDiligenceEntryRows(pid),results=lpDiligenceResultRows(pid),months=[...new Set(LP_DILIGENCE_RESULTS.filter(r=>r.pid===pid).map(r=>r.month))].sort().reverse();
- const body=view==='diligenceEntries'?`<section class="lp-record-section" aria-label="勤学奖参与记录"><div class="lp-growth-toolbar"><label>来源<select aria-label="勤学奖参与来源" onchange="lpDiligenceFilter('source',this.value)">${lpGrowthOptions(LP_DILIGENCE_SOURCES,state.source,'全部来源')}</select></label><label>参与状态<select aria-label="勤学奖参与状态" onchange="lpDiligenceFilter('entryStatus',this.value)">${lpGrowthOptions(LP_DILIGENCE_ENTRY_STATES,state.entryStatus,'全部参与状态')}</select></label></div>${lpRecordTable(pid,'diligenceEntries',['PID','活动ID','活动名称','订单号','商品包','购课时间','来源','状态'],entries,r=>{const purchase=lpDiligencePurchaseFields(r);return `<tr data-diligence-entry="${r.id}"><td class="lp-growth-id"><button class="v3-link" onclick="openParent('${r.pid}')">${v3E(r.pid)}</button></td><td class="lp-growth-id"><button class="v3-link" onclick="lpDiligenceFilter('activity','${r.activityId}')" title="仅看此活动">${v3E(r.activityId)}</button></td><td class="lp-diligence-activity-name">${v3E(r.activityName)}</td><td class="lp-diligence-order">${purchase.orderNo?`<button class="v3-link" onclick="lpDiligencePurchaseOrder('${r.id}','${pid}')">${v3E(purchase.orderNo)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-diligence-package">${purchase.packageName?`<button class="v3-link" onclick="lpDiligencePurchasePackage('${r.id}','${pid}')">${v3E(purchase.packageName)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td>${lpGrowthTime(purchase.purchasedAt)}</td><td>${v3E(r.source)}</td><td>${lpDiligenceTag(r.status)}</td></tr>`},'v3-compact lp-growth-table lp-diligence-participation')}<p class="lp-growth-note">手动添加的参与记录，订单号、商品包和购课时间显示「—」。按购课时间筛选时，不包含没有购课时间的记录。</p></section>`:
- `<section class="lp-record-section" aria-label="勤学奖考核结果"><div class="lp-growth-toolbar"><label>达标状态<select aria-label="勤学奖达标状态" onchange="lpDiligenceFilter('achievement',this.value)">${lpGrowthOptions(LP_DILIGENCE_ACHIEVEMENTS,state.achievement,'全部达标状态')}</select></label><label>赠课状态<select aria-label="勤学奖赠课状态" onchange="lpDiligenceFilter('giftStatus',this.value)">${lpGrowthOptions(LP_DILIGENCE_GIFT_STATES,state.giftStatus,'全部赠课状态')}</select></label><span class="lp-growth-count">按考核月份倒序 · 课消单位：节</span></div>${lpRecordTable(pid,'diligenceResults',['活动ID','活动名称','考核月份','实际课消','达标课消','达标状态','奖励商品包','赠课状态','赠课订单ID'],results,r=>`<tr data-diligence-result="${r.id}"><td class="lp-growth-id"><button class="v3-link" onclick="lpDiligenceFilter('activity','${r.activityId}')" title="仅看此活动">${v3E(r.activityId)}</button></td><td class="lp-diligence-activity-name">${v3E(r.activityName)}</td><td class="lp-diligence-month">${v3E(r.month)}</td><td class="lp-diligence-num">${v3E(r.actual??'—')}</td><td class="lp-diligence-num">${v3E(r.required??'—')}</td><td>${lpDiligenceTag(r.achievement)}</td><td class="lp-diligence-package">${r.rewardPackage?`<button class="v3-link" onclick="lpDiligenceRewardPackage('${r.id}','${pid}')">${v3E(r.rewardPackage)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td>${lpDiligenceTag(r.giftStatus)}</td><td class="lp-diligence-gift-order">${r.giftOrderId?`<button class="v3-link" onclick="lpDiligenceGiftOrder('${r.id}','${pid}')">${v3E(r.giftOrderId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-diligence-results')}<p class="lp-growth-note">达标状态与赠课状态分别展示，缺失的赠课状态或订单ID显示「—」。</p></section>`;
+ const body=view==='diligenceEntries'?`<section class="lp-record-section" aria-label="勤学奖参与记录"><div class="lp-growth-toolbar"><label>来源<select aria-label="勤学奖参与来源" onchange="lpDiligenceFilter('source',this.value)">${lpGrowthOptions(LP_DILIGENCE_SOURCES,state.source,'全部来源')}</select></label><label>参与状态<select aria-label="勤学奖参与状态" onchange="lpDiligenceFilter('entryStatus',this.value)">${lpGrowthOptions(LP_DILIGENCE_ENTRY_STATES,state.entryStatus,'全部参与状态')}</select></label></div>${lpRecordTable(pid,'diligenceEntries',['PID','活动ID','活动名称','订单号','商品包','购课时间','来源','状态'],entries,r=>{const purchase=lpDiligencePurchaseFields(r);return `<tr data-diligence-entry="${r.id}"><td class="lp-growth-id"><button class="v3-link" onclick="openParent('${r.pid}')">${v3E(r.pid)}</button></td><td class="lp-growth-id"><button class="v3-link" onclick="lpDiligenceFilter('activity','${r.activityId}')" title="仅看此活动">${v3E(r.activityId)}</button></td><td class="lp-diligence-activity-name">${v3E(r.activityName)}</td><td class="lp-diligence-order">${purchase.orderNo?`<button class="v3-link" onclick="lpDiligencePurchaseOrder('${r.id}','${pid}')">${v3E(purchase.orderNo)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td class="lp-diligence-package">${purchase.packageName?`<button class="v3-link" onclick="lpDiligencePurchasePackage('${r.id}','${pid}')">${v3E(purchase.packageName)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td>${lpGrowthTime(purchase.purchasedAt)}</td><td>${v3E(r.source)}</td><td>${lpDiligenceTag(r.status)}</td></tr>`},'v3-compact lp-growth-table lp-diligence-participation')}</section>`:
+ `<section class="lp-record-section" aria-label="勤学奖考核结果"><div class="lp-growth-toolbar"><label>达标状态<select aria-label="勤学奖达标状态" onchange="lpDiligenceFilter('achievement',this.value)">${lpGrowthOptions(LP_DILIGENCE_ACHIEVEMENTS,state.achievement,'全部达标状态')}</select></label><label>赠课状态<select aria-label="勤学奖赠课状态" onchange="lpDiligenceFilter('giftStatus',this.value)">${lpGrowthOptions(LP_DILIGENCE_GIFT_STATES,state.giftStatus,'全部赠课状态')}</select></label><span class="lp-growth-count">按考核月份倒序 · 课消单位：节</span></div>${lpRecordTable(pid,'diligenceResults',['活动ID','活动名称','考核月份','实际课消','达标课消','达标状态','奖励商品包','赠课状态','赠课订单ID'],results,r=>`<tr data-diligence-result="${r.id}"><td class="lp-growth-id"><button class="v3-link" onclick="lpDiligenceFilter('activity','${r.activityId}')" title="仅看此活动">${v3E(r.activityId)}</button></td><td class="lp-diligence-activity-name">${v3E(r.activityName)}</td><td class="lp-diligence-month">${v3E(r.month)}</td><td class="lp-diligence-num">${v3E(r.actual??'—')}</td><td class="lp-diligence-num">${v3E(r.required??'—')}</td><td>${lpDiligenceTag(r.achievement)}</td><td class="lp-diligence-package">${r.rewardPackage?`<button class="v3-link" onclick="lpDiligenceRewardPackage('${r.id}','${pid}')">${v3E(r.rewardPackage)}</button>`:'<span class="lp-growth-muted">—</span>'}</td><td>${lpDiligenceTag(r.giftStatus)}</td><td class="lp-diligence-gift-order">${r.giftOrderId?`<button class="v3-link" onclick="lpDiligenceGiftOrder('${r.id}','${pid}')">${v3E(r.giftOrderId)}</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-diligence-results')}</section>`;
  return lpGrowthPrefix('勤学奖',pid)+`<div class="lp-diligence-activity-filter"><label>活动<select aria-label="勤学奖活动" onchange="lpDiligenceFilter('activity',this.value)"><option value="">全部活动</option>${activities.map(([id,name])=>`<option value="${v3E(id)}" ${state.activity===id?'selected':''}>${v3E(name)} · ${v3E(id)}</option>`).join('')}</select></label><button class="btn sm" onclick="lpDiligenceReset()">重置全部筛选</button></div>`+lpRecordSwitch(pid,'diligence')+body;
 }
 function lpDiligenceEntry(id,pid){return LP_DILIGENCE_ENTRIES.find(r=>r.id===id&&r.pid===(pid||lpContextPID()))}
@@ -8535,7 +8212,7 @@ function lpLotteryTag(value){if(!value)return '<span class="lp-growth-muted">—
 function lpRenderLottery(pid){
  const state=lpLotteryState(pid),view=lpRecordPanel(pid,'lottery'),chances=LP_LOTTERY_CHANCES.filter(r=>r.pid===pid&&(!state.chanceStatus||r.status===state.chanceStatus)).slice().sort((a,b)=>b.receivedAt.localeCompare(a.receivedAt)),prizes=LP_LOTTERY_PRIZES.filter(r=>r.pid===pid&&(!state.type||r.type===state.type)&&(!state.delivery||r.delivery===state.delivery)).slice().sort((a,b)=>b.drawnAt.localeCompare(a.drawnAt));
  const body=view==='lotteryChances'?`<section class="lp-record-section" aria-label="抽奖机会发放记录"><div class="lp-growth-toolbar"><label>状态<select aria-label="抽奖机会状态" onchange="lpLotteryFilter('chanceStatus',this.value)">${lpGrowthOptions(LP_LOTTERY_CHANCE_STATES,state.chanceStatus,'全部状态')}</select></label><span class="lp-growth-count">按获得时间倒序</span></div>${lpRecordTable(pid,'lotteryChances',['被推荐人PID','获得抽奖次数','获得时间','过期时间','状态'],chances,r=>`<tr data-lottery-chance="${r.id}"><td class="lp-growth-id">${v3E(r.referredPid)}</td><td class="lp-lottery-num">${v3E(r.count??'—')}</td><td>${lpGrowthTime(r.receivedAt)}</td><td>${lpGrowthTime(r.expiresAt)}</td><td>${lpLotteryTag(r.status)}</td></tr>`,'v3-compact lp-growth-table lp-lottery-chances')}</section>`:
- `<section class="lp-record-section" aria-label="中奖与发奖记录"><div class="lp-growth-toolbar"><label>类型<select aria-label="抽奖奖品类型" onchange="lpLotteryFilter('type',this.value)">${lpGrowthOptions(LP_LOTTERY_PRIZE_TYPES,state.type,'全部类型')}</select></label><label>发放状态<select aria-label="抽奖发放状态" onchange="lpLotteryFilter('delivery',this.value)">${lpGrowthOptions(LP_LOTTERY_DELIVERY_STATES,state.delivery,'全部发放状态')}</select></label><span class="lp-growth-count">按抽奖时间倒序</span></div>${lpRecordTable(pid,'lotteryPrizes',['奖品名称','类型','抽奖时间','发放状态','订单ID','操作'],prizes,r=>`<tr data-lottery-prize="${r.id}"><td class="lp-lottery-prize-name">${v3E(r.name)}</td><td>${lpLotteryTag(r.type)}</td><td>${lpGrowthTime(r.drawnAt)}</td><td>${lpLotteryTag(r.delivery)}</td><td class="lp-growth-id">${v3E(r.orderId||'—')}</td><td>${r.orderId?`<button class="btn xs" onclick="lpLotteryOrder('${r.id}','${pid}')" aria-label="查看订单详情 ${v3E(r.orderId)}">查看</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-lottery-prizes')}<p class="lp-growth-note">「谢谢参与」无需发放，没有关联订单时显示「—」。</p></section>`;
+ `<section class="lp-record-section" aria-label="中奖与发奖记录"><div class="lp-growth-toolbar"><label>类型<select aria-label="抽奖奖品类型" onchange="lpLotteryFilter('type',this.value)">${lpGrowthOptions(LP_LOTTERY_PRIZE_TYPES,state.type,'全部类型')}</select></label><label>发放状态<select aria-label="抽奖发放状态" onchange="lpLotteryFilter('delivery',this.value)">${lpGrowthOptions(LP_LOTTERY_DELIVERY_STATES,state.delivery,'全部发放状态')}</select></label><span class="lp-growth-count">按抽奖时间倒序</span></div>${lpRecordTable(pid,'lotteryPrizes',['奖品名称','类型','抽奖时间','发放状态','订单ID','操作'],prizes,r=>`<tr data-lottery-prize="${r.id}"><td class="lp-lottery-prize-name">${v3E(r.name)}</td><td>${lpLotteryTag(r.type)}</td><td>${lpGrowthTime(r.drawnAt)}</td><td>${lpLotteryTag(r.delivery)}</td><td class="lp-growth-id">${v3E(r.orderId||'—')}</td><td>${r.orderId?`<button class="btn xs" onclick="lpLotteryOrder('${r.id}','${pid}')" aria-label="查看订单详情 ${v3E(r.orderId)}">查看</button>`:'<span class="lp-growth-muted">—</span>'}</td></tr>`,'v3-compact lp-growth-table lp-lottery-prizes')}</section>`;
  return lpGrowthPrefix('抽奖',pid)+lpRecordSwitch(pid,'lottery')+body;
 }
 function lpLotteryOrder(id,pid){const row=LP_LOTTERY_PRIZES.find(r=>r.id===id&&r.pid===(pid||lpContextPID()));if(!row?.orderId)return;const order=ORDERS.find(o=>o.id===row.orderId&&lpOrderPID(o)===row.pid);if(!order){lpGrowthModal('订单暂不可用',v3KVs([['订单ID',row.orderId],['奖品名称',row.name],['发放状态',row.delivery]])+'<p class="lp-growth-note">暂未获取到此订单的详情。</p>');return}openOrder(order.no)}
