@@ -4088,6 +4088,9 @@ body .qact .qa.pri.lp-action-call{color:white}
 /* 隐藏外层容器旧边框，避免与表格四边形成双线 */
 #view-parList .tbl-wrap{border-color:transparent;box-shadow:none}
 
+/* 课程页 Tab 底边线不横跨卡片（与表头框线等宽），避免左右多出一截 */
+#view-course .tabs{border-bottom:0;position:relative;z-index:5}
+
 /* ---------- 全站统一：列表表格四边闭合线（与家长列表一致） ---------- */
 table.tbl thead tr:first-child th{border-top:1px solid var(--line-str)}
 table.tbl thead tr:first-child th:first-child{border-left:1px solid var(--line-str);border-top-left-radius:var(--r-s)}
@@ -4162,11 +4165,16 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 .dtr-quick button{height:36px;padding:0 13px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--text-2);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .dtr-quick button:hover{border-color:var(--action);color:var(--action)}
 .dtr-quick button.on{background:var(--action);border-color:var(--action);color:#fff;font-weight:600}
-.dtr-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:120;width:326px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 16px 40px rgba(15,23,42,.16);font-size:12.5px}
+.dtr-panel{position:fixed;left:0;top:0;z-index:1200;width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 16px 40px rgba(15,23,42,.16);font-size:12.5px}
 .dtr-panel[hidden]{display:none}
 .dtr-ptop{display:flex;gap:8px;margin-bottom:10px}
 .dtr-ptop input{height:36px;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:12.5px}
-.dtr-ptop .dtr-date{flex:1.1}.dtr-ptop .dtr-time{flex:1;text-align:center}
+.dtr-ptop .dtr-date{flex:1;min-width:0}
+.dtr-time-sel{display:inline-flex;align-items:center;gap:2px;flex:none}
+.dtr-time-sel select{width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:12.5px;text-align:center;text-align-last:center;cursor:pointer;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+.dtr-time-sel select:hover{border-color:var(--action)}
+.dtr-time-sel select:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 2px var(--brand-weak)}
+.dtr-time-sel i{font-style:normal;color:var(--muted);font-size:12.5px;line-height:1}
 .dtr-ptop input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 2px var(--brand-weak)}
 .dtr-pnav{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .dtr-pnav button{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
@@ -4174,7 +4182,7 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 .dtr-pnav .dtr-title{font-size:13px;font-weight:600;color:var(--text)}
 .dtr-week,.dtr-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .dtr-week i{font-style:normal;color:var(--muted);font-size:11px;padding:5px 0 6px}
-.dtr-grid .dtr-cell{height:34px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.dtr-grid .dtr-cell{width:34px;height:34px;justify-self:center;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
 .dtr-grid .dtr-cell:hover{background:var(--brand-weak)}
 .dtr-grid .dtr-cell.out{color:var(--muted);opacity:.5}
 .dtr-grid .dtr-cell.today{color:var(--action);font-weight:700}
@@ -4185,7 +4193,7 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 .dtr-now:hover{text-decoration:underline}
 .dtr-ok{height:32px;padding:0 18px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
 .dtr-ok:hover{border-color:var(--action);color:var(--action)}
-@media(max-width:1080px){.dtr-field{grid-column:1/-1}.dtr-panel{position:relative;top:0;width:100%;max-width:326px}}
+@media(max-width:1080px){.dtr-field{grid-column:1/-1}}
 </style>
 <style id="v26-service-nodes">
 /* ---------- 待办服务节点：最急一条 + 剩余节点数悬浮展开 ---------- */
@@ -4213,6 +4221,15 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 .sn-pop-ft{border-top:1px solid var(--line,#eef0f3);margin-top:4px;padding:5px 8px 3px}
 .sn-pop-link{border:0;background:transparent;color:var(--action,#1B4F8F);font:inherit;font-size:12px;cursor:pointer;padding:2px 0}
 .sn-pop-link:hover{text-decoration:underline}
+</style>
+<style id="v26-stu-jump">
+/* ---------- 学员列表：各列信息可点击，跳转学员详情对应位置 ---------- */
+#stuListTable tbody td[data-jump]{cursor:pointer}
+#stuListTable tbody td[data-jump]:hover{background:color-mix(in srgb,var(--brand) 7%,#fff)!important}
+#stuListTable tbody td[data-jump="follow"] .v3-follow-preview{cursor:pointer}
+#stuListTable tbody td[data-jump]:hover :is(.stu-name,.course-name,.course-standard,.stu-phone-value,.v3-follow-preview,.v12-ft .d,.v3-stu-remain-top strong,.v3-stu-remain-valid,.v3-caption,b){text-decoration:underline;text-underline-offset:2px}
+@keyframes v26JumpFlash{0%{outline:2px solid var(--brand);outline-offset:-2px}70%{outline:2px solid var(--brand);outline-offset:-2px}100%{outline:2px solid transparent;outline-offset:-2px}}
+.v26-jump-flash{animation:v26JumpFlash 1.7s ease-out}
 </style>
 
 </head>
@@ -4364,9 +4381,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 <section class="view on" id="view-dash">
   <div class="kpi-grid">
     <div class="kpi"><div class="label"><svg class="i s" aria-hidden="true"><use href="#i-wallet"/></svg>本月续费 GMV</div>
-      <div class="val">¥128,600</div></div>
+      <div class="val">$128,600</div></div>
     <div class="kpi"><div class="label"><svg class="i s" aria-hidden="true"><use href="#i-wallet"/></svg>本月续费净 GMV</div>
-      <div class="val">¥116,480</div></div>
+      <div class="val">$116,480</div></div>
     <div class="kpi"><div class="label"><svg class="i s" aria-hidden="true"><use href="#i-book"/></svg>本月人均课消</div>
       <div class="val">3.8<small>节/人</small></div></div>
     <div class="kpi"><div class="label"><svg class="i s" aria-hidden="true"><use href="#i-phone"/></svg>今日有效通时</div>
@@ -4403,10 +4420,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
       <div class="card-hd"><h2><svg class="i s" aria-hidden="true"><use href="#i-flag"/></svg>本月目标完成</h2></div>
       <div class="card-bd">
         <div class="v3-goal-row">
-          <div class="v3-goal-title"><b>续费 </b><span>本月目标 <strong>¥100,000</strong></span></div>
-          <div class="v3-goal-numbers"><strong>¥116,480</strong><span>净达成 · 116.5%</span></div>
+          <div class="v3-goal-title"><b>续费 </b><span>本月目标 <strong>$100,000</strong></span></div>
+          <div class="v3-goal-numbers"><strong>$116,480</strong><span>净达成 · 116.5%</span></div>
           <div class="v3-goal-track" role="progressbar" aria-label="续费净达成目标进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="净达成 116.5%"><i style="width:100%"></i></div>
-          <div class="v3-goal-foot"><span>净超额 ¥16,480</span><span>已扣退费 ¥12,120</span></div>
+          <div class="v3-goal-foot"><span>净超额 $16,480</span><span>已扣退费 $12,120</span></div>
           
         </div>
         <div class="v3-goal-row v12-consume">
@@ -4780,7 +4797,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
             <span class="dtr-dash">—</span>
             <button type="button" class="dtr-box dtr-end" data-side="to" aria-label="下单结束日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">结束时间</span></button>
             <div class="dtr-panel" hidden>
-              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><input class="dtr-time" type="text" value="00:00:00" aria-label="时间"></div>
+              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><span class="dtr-time-sel" role="group" aria-label="时间"><select class="dtr-h" aria-label="时"></select><i>:</i><select class="dtr-m" aria-label="分"></select><i>:</i><select class="dtr-s" aria-label="秒"></select></span></div>
               <div class="dtr-pnav"><button type="button" data-nav="py" aria-label="上一年">«</button><button type="button" data-nav="pm" aria-label="上一月">‹</button><b class="dtr-title"></b><button type="button" data-nav="nm" aria-label="下一月">›</button><button type="button" data-nav="ny" aria-label="下一年">»</button></div>
               <div class="dtr-week"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i></div>
               <div class="dtr-grid"></div>
@@ -4846,7 +4863,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
             <button type="button" class="dtr-box dtr-end" data-side="to" aria-label="上课结束日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">结束时间</span></button>
             <div class="dtr-quick"><button type="button" data-quick="cur">当前时段</button><button type="button" data-quick="prev">上个时段</button><button type="button" data-quick="next">下个时段</button></div>
             <div class="dtr-panel" hidden>
-              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><input class="dtr-time" type="text" value="00:00:00" aria-label="时间"></div>
+              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><span class="dtr-time-sel" role="group" aria-label="时间"><select class="dtr-h" aria-label="时"></select><i>:</i><select class="dtr-m" aria-label="分"></select><i>:</i><select class="dtr-s" aria-label="秒"></select></span></div>
               <div class="dtr-pnav"><button type="button" data-nav="py" aria-label="上一年">«</button><button type="button" data-nav="pm" aria-label="上一月">‹</button><b class="dtr-title"></b><button type="button" data-nav="nm" aria-label="下一月">›</button><button type="button" data-nav="ny" aria-label="下一年">»</button></div>
               <div class="dtr-week"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i></div>
               <div class="dtr-grid"></div>
@@ -5084,30 +5101,30 @@ const COURSES_ALL=[
  {lv:'OW-L2-U3-LC1-3',cid:'C90890',te:'Marcus',tid:'T6118',sid:'315014',sname:'Olivia',time:'10-26 11:00 周一',st:'booked',by:'LP',pre:0,book:0,word:0,rev:0,home:0,dur:50}];
 const ORDERS=[
  {id:'88201',no:'ORD20260630001',sid:'315014',hours:'48',hourType:'主修课',saleType:'正价',goods:'OW-48课时包',num:48,
-  src:'管台下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥1,280',p1:'¥1,180',paid:'¥1,180',payType:'微信支付',
+  src:'管台下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'$1,280',p1:'$1,180',paid:'$1,180',payType:'微信支付',
   pt:'2026-09-20 19:18:32',ct:'2026-09-20 19:17:00',remark:'老生续费 · 含赠课6节',org:'虎校·北京',type:'课时数量',main:'—'},
  {id:'88202',no:'ORD20260912002',sid:'315102',hours:'—',hourType:'权益',saleType:'正价',goods:'有效期延长 90 天',num:0,
-  src:'APP下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥99',p1:'¥99',paid:'¥99',payType:'支付宝',
+  src:'APP下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'$99',p1:'$99',paid:'$99',payType:'支付宝',
   pt:'2026-09-12 10:03:41',ct:'2026-09-12 10:02:00',remark:'家长自助购买',org:'虎校·北京',type:'课程有效期',main:'—'},
  {id:'88203',no:'ORD20260928003',sid:'315014',hours:'—',hourType:'实物',saleType:'正价',goods:'教材礼盒（Level 4）',num:1,
-  src:'活动下单',split:'主单',st:'待支付',rr:'',rn:'',p0:'¥49',p1:'¥49',paid:'—',payType:'—',
+  src:'活动下单',split:'主单',st:'待支付',rr:'',rn:'',p0:'$49',p1:'$49',paid:'—',payType:'—',
   pt:'—',ct:'2026-09-28 15:20:00',remark:'待支付 22 天，需催付',org:'虎校·北京',type:'实物商品',main:'—'},
  {id:'88204',no:'ORD20261005004',sid:'315287',hours:'5',hourType:'权益',saleType:'拼团',goods:'请假包 ×5',num:5,
-  src:'管台下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥39',p1:'¥29',paid:'¥29',payType:'微信支付',
-  pt:'2026-10-05 09:12:07',ct:'2026-10-05 09:11:00',remark:'拼团优惠 ¥10',org:'虎校·上海',type:'请假权益',main:'—'},
+  src:'管台下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'$39',p1:'$29',paid:'$29',payType:'微信支付',
+  pt:'2026-10-05 09:12:07',ct:'2026-10-05 09:11:00',remark:'拼团优惠 $10',org:'虎校·上海',type:'请假权益',main:'—'},
  {id:'88205',no:'ORD20261011005',sid:'315411',hours:'12',hourType:'主修课',saleType:'正价',goods:'OW-12课时补充包',num:12,
-  src:'APP下单',split:'子单 · 主 88201',st:'已退款',rr:'未开课申请退费',rn:'家长称孩子时间冲突，全退',p0:'¥320',p1:'¥320',paid:'¥320',payType:'信用卡',
+  src:'APP下单',split:'子单 · 主 88201',st:'已退款',rr:'未开课申请退费',rn:'家长称孩子时间冲突，全退',p0:'$320',p1:'$320',paid:'$320',payType:'信用卡',
   pt:'2026-10-11 20:45:19',ct:'2026-10-11 20:44:00',remark:'退款完成 2026-10-15',org:'虎校·北京',type:'课时数量',main:'88201'},
  {id:'88206',no:'ORD20261015006',sid:'315233',hours:'24',hourType:'主修课',saleType:'正价',goods:'OW-24课时包',num:24,
-  src:'管台下单',split:'主单',st:'退款中',rr:'教学质量问题',rn:'家长投诉外教频繁迟到，协商部分退款',p0:'¥640',p1:'¥640',paid:'¥640',payType:'对公转账',
+  src:'管台下单',split:'主单',st:'退款中',rr:'教学质量问题',rn:'家长投诉外教频繁迟到，协商部分退款',p0:'$640',p1:'$640',paid:'$640',payType:'对公转账',
   pt:'2026-10-15 14:22:09',ct:'2026-10-15 14:20:00',remark:'财务审核中',org:'虎校·华南',type:'课时数量',main:'—'},
  {id:'88207',no:'ORD20261018007',sid:'315088',hours:'—',hourType:'实物',saleType:'赠品',goods:'单词卡套装（Level 4）',num:1,
-  src:'APP下单',split:'主单',st:'关闭',rr:'',rn:'',p0:'¥19',p1:'¥0',paid:'—',payType:'—',
+  src:'APP下单',split:'主单',st:'关闭',rr:'',rn:'',p0:'$19',p1:'$0',paid:'—',payType:'—',
   pt:'—',ct:'2026-10-18 11:05:00',remark:'超时未支付自动取消',org:'虎校·北京',type:'实物商品',main:'—'},
  {id:'88208',no:'ORD20261020008',sid:'315466',hours:'48',hourType:'主修课',saleType:'正价',goods:'OW-48课时包',num:48,
-  src:'管台下单',split:'主单',st:'待支付',rr:'',rn:'',p0:'¥1,280',p1:'¥1,180',paid:'—',payType:'—',
+  src:'管台下单',split:'主单',st:'待支付',rr:'',rn:'',p0:'$1,280',p1:'$1,180',paid:'—',payType:'—',
   pt:'—',ct:'2026-10-20 10:30:00',remark:'新生首单，待支付',org:'虎校·上海',type:'课时数量',main:'—'}];
-ORDERS.push({id:'88209',no:'ORD20261022009',sid:'315088',hours:'48',hourType:'主修课',saleType:'正价',goods:'OW-48课时续费包',num:48,src:'管台下单',split:'主单',st:'已付定金',isSplit:true,rr:'',rn:'',p0:'¥1,280',p1:'¥1,180',paid:'¥100',payType:'微信支付',pt:'2026-10-22 18:00:00',ct:'2026-10-22 17:58:00',remark:'已付定金 ¥100，待付尾款 ¥1,080',org:'虎校·北京',type:'课时数量',main:'—'});
+ORDERS.push({id:'88209',no:'ORD20261022009',sid:'315088',hours:'48',hourType:'主修课',saleType:'正价',goods:'OW-48课时续费包',num:48,src:'管台下单',split:'主单',st:'已付定金',isSplit:true,rr:'',rn:'',p0:'$1,280',p1:'$1,180',paid:'$100',payType:'微信支付',pt:'2026-10-22 18:00:00',ct:'2026-10-22 17:58:00',remark:'已付定金 $100，待付尾款 $1,080',org:'虎校·北京',type:'课时数量',main:'—'});
 const TEACHERS=[
  {tid:'15212721',show:'Elizabeth KNCS',real:'Elizabeth Nicole Oberlin',sex:'女',cert:'BRC_ALL',country:'USA',years:1,stuBlack:0,gmark:'normal',ts:0,mark:'normal'},
  {tid:'48630514',show:'Julio E',real:'Julio Mario Manaig Gomez',sex:'男',cert:'GR1_ALL',country:'USA',years:1,stuBlack:0,gmark:'normal',ts:0,mark:'normal'},
@@ -5706,7 +5723,7 @@ function quickAction(action){
   closeQuickMenu();
   const actions={
     order:gotoOrder,
-    coupon:()=>toast('已向家长发放 1 张 200 元续费券'),
+    coupon:()=>toast('已向家长发放 1 张 $200 续费券'),
     level:()=>toast('定级调整需 CC 确认，已发起申请'),
     leave:()=>openModal('mLeave'),
     suspend:()=>openModal('mSuspend'),
@@ -6690,7 +6707,7 @@ function renderOrderDetail(o){
       <div class="info-grid" style="grid-template-columns:repeat(3,1fr);gap:14px">
         <div class="kv"><span class="k">原价</span><span class="v">${o.p0}</span></div>
         <div class="kv"><span class="k">成交价</span><span class="v" style="color:var(--danger)">${o.p1}</span></div>
-        <div class="kv"><span class="k">优惠</span><span class="v">${o.p0===o.p1?'—':'¥100'}</span></div>
+        <div class="kv"><span class="k">优惠</span><span class="v">${o.p0===o.p1?'—':'$100'}</span></div>
         <div class="kv"><span class="k">已付款金额</span><span class="v">${o.paid}</span></div>
         <div class="kv"><span class="k">支付方式</span><span class="v">${o.payType}</span></div>
         <div class="kv"><span class="k">支付时间</span><span class="v">${o.pt}</span></div>
@@ -6848,7 +6865,7 @@ const V3_LEDGER=[
 ].map(x=>({...x,type:(V3_LG_DEF[x.code]||{}).n||'未知',group:x.delta>0?V3_LG_GROUPS[0]:x.delta<0?V3_LG_GROUPS[1]:V3_LG_GROUPS[2]}));
 const v3E=v=>htmlSafe(v==null?'—':v);
 const v3Num=v=>{const x=Number(String(v==null?'':v).replace(/[^\d.-]/g,''));return Number.isFinite(x)?x:0};
-const v3Money=n=>'¥'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const v3Money=n=>'$'+Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const v3Date=t=>t&&t!=='—'?String(t).slice(0,10):'—';
 const v3Time=t=>t&&t!=='—'?String(t).slice(11,16):'';
 function lpOnParentDetail(){return !!document.querySelector('#view-parDetail.on')}
@@ -6866,7 +6883,7 @@ function v3OrderById(id){return ORDERS.find(o=>o.id===String(id))}
 function v3OpenOrderId(id){const o=v3OrderById(id);if(o)openOrder(o.no);else toast('未关联订单')}
 function v3Qty(o){return o.type==='课时数量'?`${o.num} 节`:/请假|休学/.test(o.type)?`${o.num} 次`:o.type==='实物商品'?`${o.num} 件`:o.type==='课程有效期'?(o.goods.match(/\d+\s*天/)||['—'])[0]:String(o.num||'—')}
 function v3OrderSummary(list){return `<div class="v3-mini"><span>匹配订单</span><strong>${list.length}<small>笔</small></strong></div><div class="v3-mini"><span>成交金额合计</span><strong>${v3Money(list.reduce((a,o)=>a+v3Num(o.p1),0))}</strong><em>含待支付、已取消订单</em></div><div class="v3-mini"><span>累计实付合计</span><strong>${v3Money(list.reduce((a,o)=>a+v3Num(o.paid),0))}</strong><em>未扣除退款，不作为净收入</em></div><div class="v3-mini"><span>待支付 / 退费中</span><strong>${list.filter(o=>o.st==='待支付').length}<small>/</small> ${list.filter(o=>o.st==='退款中').length}<small>笔</small></strong></div>`}
-function v3FilteredOrders(){const q=$('okw').value.trim().toLowerCase(),f={};document.querySelectorAll('#view-ordList .of').forEach(el=>f[el.dataset.f]=el.value);return ORDERS.filter(o=>{const st=STUDENTS.find(s=>s.id===o.sid)||{};return (!q||[o.no,o.id,o.sid,st.pid,st.name,o.goods].join(' ').toLowerCase().includes(q))&&['st','type','src','org','payType','saleType'].every(k=>!f[k]||o[k]===f[k])&&(!f.from||v3Date(o.ct)>=f.from)&&(!f.to||v3Date(o.ct)<=f.to)})}
+function v3FilteredOrders(){const q=$('okw').value.trim().toLowerCase(),f={};document.querySelectorAll('#view-ordList .of').forEach(el=>f[el.dataset.f]=el.value);return ORDERS.filter(o=>{const st=STUDENTS.find(s=>s.id===o.sid)||{};return (!q||[o.no,o.id,o.sid,st.pid,st.name,o.goods].join(' ').toLowerCase().includes(q))&&['st','type','src','org','payType','saleType'].every(k=>!f[k]||o[k]===f[k])&&(!f.from||(o.ct&&o.ct!=='—'&&String(o.ct).slice(0,19)>=lpBoundDT(f.from,false)))&&(!f.to||(o.ct&&o.ct!=='—'&&String(o.ct).slice(0,19)<=lpBoundDT(f.to,true)))})}
 function orderRows(list,withStudent=true){return list.map(o=>{const s=STUDENTS.find(x=>x.id===o.sid);return `<tr><td><div class="v3-cell"><button class="v3-link" onclick="openOrder('${o.no}')">${v3E(o.no)}</button><small>ID ${o.id}${o.main&&o.main!=='—'?` · 关联主单 ${o.main}`:''}</small></div></td>${withStudent?`<td><div class="v3-cell"><button class="v3-link" onclick="openStu('${o.sid}')">${v3E(s?s.name:o.sid)}</button><small>SID ${o.sid}</small></div></td>`:''}<td><div class="v3-cell"><span class="v3-product">${v3E(o.goods)}</span><div class="v3-pillrow"><span class="tag gray">${v3E(o.type)}</span><small>${v3Qty(o)}</small></div></div></td><td class="num"><div class="v3-cell"><span class="v3-amount">${v3E(o.p0)}</span><small>实付 ${v3E(o.paid)}</small></div></td><td>${v3Status(o.st)}</td><td><div class="v3-cell"><span>${v3E(o.payType)}</span><small>${v3Date(o.pt)}${v3Time(o.pt)?'<br>'+v3Time(o.pt):''}</small></div></td><td><div class="v3-cell"><span>${v3Date(o.ct)}</span><small>${v3Time(o.ct)}</small></div></td><td><button class="btn xs" onclick="openOrder('${o.no}')">详情</button></td></tr>`}).join('')}
 function renderOrderList(){if(typeof dtrSync==='function')dtrSync();const list=v3FilteredOrders(),max=Math.max(1,Math.ceil(list.length/V3.orderSize));V3.orderPage=Math.min(Math.max(1,V3.orderPage),max);const start=(V3.orderPage-1)*V3.orderSize;$('ordTbody').innerHTML=list.length?orderRows(list.slice(start,start+V3.orderSize)):`<tr><td colspan="8">${v3Empty('没有符合条件的订单','调整筛选条件，或点击重置。')}</td></tr>`;$('v3OrderPagination').innerHTML=`<span>共 ${list.length} 笔${list.length?` · 显示 ${start+1}–${Math.min(start+V3.orderSize,list.length)}`:''}</span><div class="row"><span>每页</span><select aria-label="每页订单数" onchange="V3.orderSize=Number(this.value);V3.orderPage=1;renderOrderList()">${[5,10,20].map(n=>`<option ${n===V3.orderSize?'selected':''}>${n}</option>`).join('')}</select><button class="btn" ${V3.orderPage===1?'disabled':''} onclick="V3.orderPage--;renderOrderList()">上一页</button><span style="padding:0 7px">${V3.orderPage} / ${max}</span><button class="btn" ${V3.orderPage===max?'disabled':''} onclick="V3.orderPage++;renderOrderList()">下一页</button></div>`;const chips=[...document.querySelectorAll('#view-ordList .of')].filter(e=>e.value);$('v3OrderChips').hidden=!chips.length;$('v3OrderChips').innerHTML=chips.map(e=>`<button class="filter-chip" onclick="v3ClearOrderFilter('${e.dataset.f}')">${v3E(e.closest('label')?.querySelector('span')?.textContent||e.getAttribute('aria-label'))}：${v3E(e.value)} ×</button>`).join('')}
 function v3ClearOrderFilter(k){const el=document.querySelector('#view-ordList .of[data-f="'+k+'"]');if(el)el.value='';V3.orderPage=1;renderOrderList()}
@@ -6903,7 +6920,7 @@ function renderStuTab(target){const box=target||$('stuTabBody');if(!box)return;c
  else if(active==='course'){nav=v3SubNav([['records','上课记录'],['plans','自动约课计划'],['teachers','外教偏好']],V3.sub.course);content=V3.sub.course==='plans'?v3Plans():V3.sub.course==='teachers'?v3Legacy('teacherPrefs'):v3Courses()}
  else if(active==='assets'){if(!['balance','ledger'].includes(V3.sub.assets))V3.sub.assets='balance';nav=v3SubNav([['balance','课包余额'],['ledger','课时变动']],V3.sub.assets);content=V3.sub.assets==='ledger'?v3Ledger():v3Balances()}
  else if(active==='service'){if(!['nodes','logs'].includes(V3.sub.service))V3.sub.service='nodes';nav=v3SubNav([['nodes','服务节点'],['logs','操作日志']],V3.sub.service);content=V3.sub.service==='logs'?v3Logs():v3Nodes()}
- else if(active==='report')content=v3Reports();
+ else if(active==='report'){if(!['tests','level'].includes(V3.sub.report))V3.sub.report='tests';nav=v3SubNav([['tests','测评报告'],['level','定级与调级']],V3.sub.report);content=V3.sub.report==='level'?lpLevelView():v3Reports();}
  else if(active==='logistics'){if(!['gift','address'].includes(V3.sub.logistics))V3.sub.logistics='gift';nav=v3SubNav([['gift','实物赠送记录'],['address','收货地址']],V3.sub.logistics);content=v11LogisticsHtml(curStu.pid,V3.sub.logistics)}
  else if(active==='history'){nav=v3SubNav([['activity','海报分享'],['referral','转介绍'],['coupons','优惠券'],['diligence','勤学奖'],['lottery','抽奖']],V3.sub.history);content=v3Activities(V3.sub.history)}
  box.innerHTML=`<div class="v3-tabcard">${nav}<div class="v3-tabpad">${content}</div></div>`;
@@ -7194,7 +7211,7 @@ function renderList(){
  const rows=getFilteredStudents().slice().sort((x,y)=>{const tx=v3LatestFollow(x.id)?.time||'',ty=v3LatestFollow(y.id)?.time||'';if(tx&&!ty)return -1;if(!tx&&ty)return 1;return ty.localeCompare(tx)}),pageCount=Math.max(1,Math.ceil(rows.length/stuPageSize));stuPage=Math.max(1,Math.min(stuPage,pageCount));
  const visibleRows=rows.slice((stuPage-1)*stuPageSize,stuPage*stuPageSize),columns=v3SyncListTable('students');
  renderFilterMeta('stu',rows.length,['nodeState','consumption','follow','booked']);
- $('stuTbody').innerHTML=visibleRows.length?visibleRows.map(s=>{const parent=PARENTS.find(p=>p.pid===s.pid)||{};return`<tr style="cursor:pointer" onclick="openStu('${s.id}')">${columns.map(c=>`<td data-column="${c.key}">${v3StudentColumnValue(s,parent,c.key)}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${Math.max(1,columns.length)}"><div class="empty"><svg class="i s"><use href="#i-inbox"/></svg>没有符合条件的学员<div class="small">可调整或清空筛选条件后再试</div><button class="btn sm" onclick="resetFilter()">重置筛选</button></div></td></tr>`;
+ $('stuTbody').innerHTML=visibleRows.length?visibleRows.map(s=>{const parent=PARENTS.find(p=>p.pid===s.pid)||{};return`<tr style="cursor:pointer" onclick="openStu('${s.id}')">${columns.map(c=>{const j=STU_CELL_JUMP[c.key];const jump=j?` data-jump="${j}" title="查看详情 · ${STU_JUMP_TIP[j]}" onclick="event.stopPropagation();openStuAt('${s.id}','${j}')"`:'';return `<td data-column="${c.key}"${jump}>${v3StudentColumnValue(s,parent,c.key)}</td>`}).join('')}</tr>`}).join(''):`<tr><td colspan="${Math.max(1,columns.length)}"><div class="empty"><svg class="i s"><use href="#i-inbox"/></svg>没有符合条件的学员<div class="small">可调整或清空筛选条件后再试</div><button class="btn sm" onclick="resetFilter()">重置筛选</button></div></td></tr>`;
  renderStuPagination(rows.length,pageCount);
 }
 function v3ParentIdCell(parent){const bound=parent.wxStatus==='已绑定',label=bound?'已绑定家长微信':'未绑定家长微信';return`<div class="par-id-cell"><button class="par-pid-link" title="查看家长详情" onclick="event.stopPropagation();openParent('${parent.pid}')">${v3E(parent.pid)}</button><div class="par-id-sub"><button class="v12-wx ${bound?'bound':'unbound'}" type="button" aria-label="${label}，打开${bound?'解绑微信':'绑定微信'}弹窗" title="点击${bound?'解绑微信':'绑定微信'}" onclick="event.stopPropagation();openWxBind('${parent.pid}')"><svg class="i" aria-hidden="true"><use href="#i-wechat"/></svg>${bound?'已绑定':'未绑定'}</button></div></div>`}
@@ -7242,7 +7259,7 @@ function addFollow(res,txt,ch,extra){const stamp=v3Now();const record={sid:curSt
 function v3DashOrders(status){
  go('ordList');$('okw').value='';document.querySelectorAll('#view-ordList .of').forEach(el=>el.value='');
  document.querySelector('#view-ordList .of[data-f="st"]').value=status==='deposit'?'已付定金':status==='refund'?'退款中':(status||'');
- const range=v11MonthRange();document.querySelector('#view-ordList [data-f="from"]').value=range.from;document.querySelector('#view-ordList [data-f="to"]').value=range.to;
+ const range=v11MonthRange();document.querySelector('#view-ordList [data-f="from"]').value=range.from+' 00:00:00';document.querySelector('#view-ordList [data-f="to"]').value=range.to+' 23:59:59';
  V3.orderPage=1;renderOrderList();
 }
 
@@ -7323,13 +7340,47 @@ function v3ClosePageTab(key){
  if(V3_PAGE_TABS.items.length){const next=V3_PAGE_TABS.items[Math.min(index,V3_PAGE_TABS.items.length-1)];v3ActivatePageTab(next.key,false,true)}else go('dash');
 }
 function openStu(id){v3RememberPageTab();curStu=STUDENTS.find(s=>s.id===id)||STUDENTS[0];V3_PAGE_TABS.skipCapture=true;go('stuDetail');V3_PAGE_TABS.skipCapture=false}
-function openStuNodeTab(id){
+/* 学员列表各列 → 学员详情对应位置 */
+const STU_CELL_JUMP={student:'top',parent:'parent',consumption:'consumption',remain:'balance',course:'course',moments:'poster',follow:'follow',followTime:'follow',task:'nodes'};
+const STU_JUMP_TIP={top:'学员档案',parent:'家长详情',consumption:'学情总览 · 本月课消',balance:'课时与权益 · 课包余额',course:'学员档案 · 课程与课标',poster:'活动与转介绍 · 海报分享',follow:'Follow 记录',nodes:'服务记录 · 服务节点'};
+function v26JumpFlash(el,ms){
+  if(!el)return;
+  el.classList.remove('v26-jump-flash');void el.offsetWidth;el.classList.add('v26-jump-flash');
+  setTimeout(()=>el.classList.remove('v26-jump-flash'),ms||1750);
+}
+function openStuAt(id,target){
+  const t=target||'top';
+  if(t==='parent'){const st=STUDENTS.find(x=>x.id===id);if(st)openParent(st.pid);return}
   v3RememberPageTab();curStu=STUDENTS.find(x=>x.id===id)||STUDENTS[0];
   V3_PAGE_TABS.skipCapture=true;go('stuDetail');V3_PAGE_TABS.skipCapture=false;
-  stuTab='service';V3.sub=V3.sub||{};V3.sub.service='nodes';V3.serviceState='active';
-  v3SyncTabState();renderStuTab();v3RememberPageTab();
-  window.scrollTo({top:0,behavior:'smooth'});
+  V3.sub=V3.sub||{};
+  let tab='';
+  if(t==='balance'){tab='assets';V3.sub.assets='balance'}
+  else if(t==='poster'){tab='history';V3.sub.history='activity'}
+  else if(t==='nodes'){tab='service';V3.sub.service='nodes';V3.serviceState='active'}
+  else if(t==='orders'){tab='order'}
+  if(tab){stuTab=tab;v3SyncTabState();renderStuTab()}
+  v3RememberPageTab();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const dl=document.querySelector('#view-stuDetail');if(!dl)return;
+    const vis=el=>!!el&&el.getClientRects().length>0;
+    const scrollTo=(el,off)=>{if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY-(off==null?84:off);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+    if(t==='top'){window.scrollTo({top:0,behavior:'smooth'});v26JumpFlash(dl.querySelector('.ncard'));return}
+    if(t==='course'){const card=dl.querySelector('.ncard'),el=dl.querySelector('#ncCourse');scrollTo(card||el,84);v26JumpFlash((el&&el.parentElement)||card);return}
+    if(t==='consumption'){
+      const k=dl.querySelector('#fsKpis');let el=null;
+      if(vis(k))el=k.querySelector('.lo-cons2');
+      if(!el){const f=[...dl.querySelectorAll('#overviewCard .fact')].find(x=>/本月课消/.test(x.textContent));if(vis(f))el=f;else if(vis(dl.querySelector('#overviewCard')))el=dl.querySelector('#overviewCard')}
+      if(!el)el=dl.querySelector('#fsKpis');
+      scrollTo(el,84);v26JumpFlash(el);return;
+    }
+    if(t==='follow'){const el=dl.querySelector('#fsFollow');scrollTo(el,84);v26JumpFlash(el);return}
+    const bar=dl.querySelector('#stuTabs');scrollTo(bar,72);
+    v26JumpFlash((dl.querySelector('#stuTabBody .v3-tabcard'))||dl.querySelector('#stuTabBody'));
+    const on=dl.querySelector('#stuTabs button.on');if(on)v26JumpFlash(on,1100);
+  }));
 }
+function openStuNodeTab(id){openStuAt(id,'nodes')}
 function openParent(pid){v3RememberPageTab();curPid=PARENTS.find(p=>p.pid===pid)?.pid||PARENTS[0].pid;V3_PAGE_TABS.skipCapture=true;go('parDetail');V3_PAGE_TABS.skipCapture=false}
 $('crumb')?.addEventListener('click',e=>{
  const close=e.target.closest('[data-close-page-tab]');if(close){e.preventDefault();e.stopPropagation();v3ClosePageTab(close.dataset.closePageTab);return}
@@ -7693,7 +7744,7 @@ function renderStuLayout(){
   v13ScheduleAlignment();
 }
 renderTasks();
-if(document.querySelector('#view-stuDetail.on'))renderStuLayout();
+if(document.querySelector('#view-stuDetail.on')){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>renderStuLayout(),{once:true});else renderStuLayout();}
 </script>
 <script id="lp-v12-refine-js">
 /* ============ LP 管台 · 本轮优化脚本 ============ */
@@ -7711,7 +7762,7 @@ function v12Copy(text,label){
 (function(){
   const ME='王娟';
   const RANK=[{n:'王娟',a:86400,d:9},{n:'李璐',a:72800,d:8},{n:'陈静',a:65200,d:7},{n:'赵琳',a:59600,d:6},{n:'林可',a:48200,d:5}];
-  const fmt=n=>'¥'+n.toLocaleString('en-US');
+  const fmt=n=>'$'+n.toLocaleString('en-US');
   const box=document.getElementById('v12Rank'),me=document.getElementById('v12RankMe');if(!box||!me)return;
   const top=RANK[0].a;
   box.innerHTML=RANK.map((r,i)=>{
@@ -7950,25 +8001,25 @@ const LP_ORDER_HOUR_TYPES=['1V1试听课时','1V1正式课时'];
 const LP_STUDENT_ORDER_FILTER={delivery:'',hourType:''};
 // Refresh the prototype's old rights-only order example to the supported exam product.
 const lpExamOrder=ORDERS.find(o=>o.id==='88204');
-if(lpExamOrder)Object.assign(lpExamOrder,{type:'考试报名',goods:'蓝思测评报名',hours:'—',num:1,hourType:'—',remark:'蓝思测评拼团优惠 ¥10'});
+if(lpExamOrder)Object.assign(lpExamOrder,{type:'考试报名',goods:'蓝思测评报名',hours:'—',num:1,hourType:'—',remark:'蓝思测评拼团优惠 $10'});
 V3.rights.filter(r=>r.oid==='88204').forEach(r=>{r.oid=null});
 const LP_ORDER_EXAMPLES=[
  {id:'88210',no:'ORD20261106010',sid:'315014',goods:'1V1试听课时',type:'课时数量',num:1,hours:'1',hourType:'1V1试听课时',saleType:'赠品',src:'系统赠单',st:'支付完成',p0:'$0.00',p1:'$0.00',paid:'$0.00',payType:'赠送',pt:'2026-11-06 11:59:42',ct:'2026-11-06 11:59:41',currency:'USD',localCurrency:'USD',localAmount:'0.00',delivery:'已发放',packId:'3982',productId:'3981',giftReason:'新生体验课赠送',remark:'系统发放 1 节试听课时'},
- {id:'88211',no:'ORD20261106011',sid:'315014',goods:'OW Level 4 教材礼盒',type:'实物商品',num:1,hours:'—',hourType:'—',saleType:'正价',src:'APP下单',st:'支付完成',p0:'¥49',p1:'¥49',paid:'¥49',payType:'微信支付',pt:'2026-11-04 10:12:05',ct:'2026-11-04 10:11:20',delivery:'已发货',packId:'5102',productId:'5101',client:'APP / iOS',address:{name:'王芳',phone:'137****9286',detail:'北京市海淀区中关村街道 12 号'},logistics:{carrier:'顺丰速运',number:'SF202611060011',sentAt:'2026-11-05 15:20:00'},remark:'教材已发货'},
- {id:'88212',no:'ORD20261106012',sid:'315014',goods:'蓝思测评报名',type:'考试报名',num:1,hours:'—',hourType:'—',saleType:'正价',src:'APP下单',st:'支付完成',p0:'¥29',p1:'¥29',paid:'¥29',payType:'支付宝',pt:'2026-11-06 09:21:00',ct:'2026-11-06 09:20:03',delivery:'发送失败',deliveryFailure:'报名信息发送失败，请联系管理员核查。',client:'APP / Android',remark:'报名信息待核查'},
- {id:'88213',no:'ORD20261106013',sid:'315014',goods:'课程有效期延长 30 天',type:'课程有效期',num:1,hours:'—',hourType:'—',saleType:'正价',src:'管台下单',st:'支付完成',p0:'¥39',p1:'¥39',paid:'¥39',payType:'微信支付',pt:'2026-11-06 10:32:00',ct:'2026-11-06 10:31:22',delivery:'发送中',remark:'有效期信息发送中'},
- {id:'88214',no:'ORD20261106014',sid:'315014',goods:'英语单词卡套装',type:'实物商品',num:1,hours:'—',hourType:'—',saleType:'赠品',src:'活动下单',st:'支付完成',p0:'¥19',p1:'¥0',paid:'¥0',payType:'赠送',pt:'2026-11-06 11:05:01',ct:'2026-11-06 11:05:00',delivery:'已填写物流信息',address:{name:'王芳',phone:'137****9286',detail:'北京市海淀区中关村街道 12 号'},logistics:{carrier:'京东物流',number:'JD202611060014',sentAt:''},activityId:'A2606',activityName:'勤学礼品活动',giftReason:'活动达标赠送',remark:'物流信息已填写，待发货'}
+ {id:'88211',no:'ORD20261106011',sid:'315014',goods:'OW Level 4 教材礼盒',type:'实物商品',num:1,hours:'—',hourType:'—',saleType:'正价',src:'APP下单',st:'支付完成',p0:'$49',p1:'$49',paid:'$49',payType:'微信支付',pt:'2026-11-04 10:12:05',ct:'2026-11-04 10:11:20',delivery:'已发货',packId:'5102',productId:'5101',client:'APP / iOS',address:{name:'王芳',phone:'137****9286',detail:'北京市海淀区中关村街道 12 号'},logistics:{carrier:'顺丰速运',number:'SF202611060011',sentAt:'2026-11-05 15:20:00'},remark:'教材已发货'},
+ {id:'88212',no:'ORD20261106012',sid:'315014',goods:'蓝思测评报名',type:'考试报名',num:1,hours:'—',hourType:'—',saleType:'正价',src:'APP下单',st:'支付完成',p0:'$29',p1:'$29',paid:'$29',payType:'支付宝',pt:'2026-11-06 09:21:00',ct:'2026-11-06 09:20:03',delivery:'发送失败',deliveryFailure:'报名信息发送失败，请联系管理员核查。',client:'APP / Android',remark:'报名信息待核查'},
+ {id:'88213',no:'ORD20261106013',sid:'315014',goods:'课程有效期延长 30 天',type:'课程有效期',num:1,hours:'—',hourType:'—',saleType:'正价',src:'管台下单',st:'支付完成',p0:'$39',p1:'$39',paid:'$39',payType:'微信支付',pt:'2026-11-06 10:32:00',ct:'2026-11-06 10:31:22',delivery:'发送中',remark:'有效期信息发送中'},
+ {id:'88214',no:'ORD20261106014',sid:'315014',goods:'英语单词卡套装',type:'实物商品',num:1,hours:'—',hourType:'—',saleType:'赠品',src:'活动下单',st:'支付完成',p0:'$19',p1:'$0',paid:'$0',payType:'赠送',pt:'2026-11-06 11:05:01',ct:'2026-11-06 11:05:00',delivery:'已填写物流信息',address:{name:'王芳',phone:'137****9286',detail:'北京市海淀区中关村街道 12 号'},logistics:{carrier:'京东物流',number:'JD202611060014',sentAt:''},activityId:'A2606',activityName:'勤学礼品活动',giftReason:'活动达标赠送',remark:'物流信息已填写，待发货'}
 ];
 LP_ORDER_EXAMPLES.forEach(o=>{if(!ORDERS.some(x=>x.id===o.id))ORDERS.push({...o,rr:'',rn:'',org:'虎校·北京',main:'—',split:'主单'})});
 const LP_OLD_DELIVERY={'88201':'已发放','88202':'发送成功','88203':'已购买','88204':'发送成功','88205':'作废订单','88206':'已发放','88207':'作废订单','88208':'未发送','88209':'已购买'};
 ORDERS.forEach((o,i)=>{
  if(o.type==='课时数量')o.hourType=o.hourType==='1V1试听课时'?'1V1试听课时':'1V1正式课时';else o.hourType='—';
- o.delivery=o.delivery||LP_OLD_DELIVERY[o.id]||'—';o.currency=o.currency||'CNY';o.localCurrency=o.localCurrency||o.currency;
+ o.delivery=o.delivery||LP_OLD_DELIVERY[o.id]||'—';o.currency=o.currency||'USD';o.localCurrency=o.localCurrency||o.currency;
  o.payStatus=o.payStatus||(o.pt&&o.pt!=='—'?(o.isSplit?'定金已支付':'支付完成'):o.st==='关闭'?'已取消':'待支付');
  o.userStatus=o.userStatus||'NORMAL';o.packId=o.packId||String(5200+i*2);o.productId=o.productId||String(5201+i*2);
  if(o.localAmount==null)o.localAmount=o.paid==='—'?'—':v3Num(o.paid).toFixed(2);
 });
-Object.assign(ORDERS.find(o=>o.id==='88201'),{couponId:'CP100',couponName:'老生续费优惠券',couponDisplayName:'续费立减100元',couponRule:'满1,280元减100元'});
+Object.assign(ORDERS.find(o=>o.id==='88201'),{couponId:'CP100',couponName:'老生续费优惠券',couponDisplayName:'续费立减$100',couponRule:'满$1,280减$100'});
 function lpOrderValue(v){return v==null||v===''?'—':String(v)}
 function lpOrderHours(o){return o.type==='课时数量'&&o.num!=null&&o.num!==''&&Number.isFinite(Number(o.num))?Number(o.num):null}
 function lpOrderAmount(o,field){const raw=o[field];return raw==null||raw===''||raw==='—'?'—':v3Num(raw).toFixed(2)}
@@ -7992,8 +8043,8 @@ function v3StudentOrders(){
 }
 function lpOrderNewest(a,b){return String(b.ct||'').localeCompare(String(a.ct||''))||String(b.id).localeCompare(String(a.id),undefined,{numeric:true})}
 function lpManageOrderFilters(){const filters={};document.querySelectorAll('#view-ordList .of').forEach(e=>filters[e.dataset.f]=e.value.trim());return filters}
-function lpManageOrderRangeValid(){const f=lpManageOrderFilters(),valid=!f.from||!f.to||f.from<=f.to;const error=$('lpManageFilterError');if(error)error.textContent=valid?'':'下单开始日期不能晚于结束日期，请调整日期范围。';return valid}
-function v3FilteredOrders(){const f=lpManageOrderFilters();if(!lpManageOrderRangeValid())return [];return ORDERS.filter(o=>{const student=STUDENTS.find(s=>s.id===o.sid)||{},pid=student.pid||o.pid,parent=PARENTS.find(p=>p.pid===pid);return (!f.no||o.no===f.no)&&(!f.id||String(o.id)===f.id)&&(!f.sid||String(o.sid)===f.sid)&&(!f.pid||String(pid)===f.pid)&&lpListPhoneMatch(parent,f.phone)&&(!f.goods||String(o.goods||'').toLocaleLowerCase().includes(f.goods.toLocaleLowerCase()))&&['st','type','src','payType','delivery','hourType'].every(key=>!f[key]||o[key]===f[key])&&(!f.depositOrder||(f.depositOrder==='定金单'?!!o.isSplit:!o.isSplit))&&(!f.from||v3Date(o.ct)>=f.from)&&(!f.to||v3Date(o.ct)<=f.to)}).sort(lpOrderNewest)}
+function lpManageOrderRangeValid(){const f=lpManageOrderFilters(),valid=!f.from||!f.to||lpBoundDT(f.from,false)<=lpBoundDT(f.to,true);const error=$('lpManageFilterError');if(error)error.textContent=valid?'':'下单开始日期不能晚于结束日期，请调整日期范围。';return valid}
+function v3FilteredOrders(){const f=lpManageOrderFilters();if(!lpManageOrderRangeValid())return [];return ORDERS.filter(o=>{const student=STUDENTS.find(s=>s.id===o.sid)||{},pid=student.pid||o.pid,parent=PARENTS.find(p=>p.pid===pid);return (!f.no||o.no===f.no)&&(!f.id||String(o.id)===f.id)&&(!f.sid||String(o.sid)===f.sid)&&(!f.pid||String(pid)===f.pid)&&lpListPhoneMatch(parent,f.phone)&&(!f.goods||String(o.goods||'').toLocaleLowerCase().includes(f.goods.toLocaleLowerCase()))&&['st','type','src','payType','delivery','hourType'].every(key=>!f[key]||o[key]===f[key])&&(!f.depositOrder||(f.depositOrder==='定金单'?!!o.isSplit:!o.isSplit))&&(!f.from||(o.ct&&o.ct!=='—'&&String(o.ct).slice(0,19)>=lpBoundDT(f.from,false)))&&(!f.to||(o.ct&&o.ct!=='—'&&String(o.ct).slice(0,19)<=lpBoundDT(f.to,true)))}).sort(lpOrderNewest)}
 function lpManagePageNumbers(page,max){if(max<=7)return Array.from({length:max},(_,i)=>i+1);const values=[1,...[page-1,page,page+1].filter(p=>p>1&&p<max),max];return [...new Set(values)].sort((a,b)=>a-b).flatMap((p,i,a)=>i&&p>a[i-1]+1?['…',p]:[p])}
 function lpManageOrderPage(page){const n=Number(page);if(!Number.isFinite(n))return;V3.orderPage=Math.max(1,Math.trunc(n));renderOrderList();document.querySelector('#v3OrderPagination [aria-current="page"]')?.focus({preventScroll:true})}
 function lpManageOrderJump(button){const input=button.closest('#v3OrderPagination').querySelector('input');if(!input.value||!input.reportValidity())return;lpManageOrderPage(input.value)}
@@ -8283,12 +8334,12 @@ const LP_POSTER_RECORDS=[
  {pid:'363454',taskId:'75',id:'PS20260408001',uploadedAt:'2026-04-08 20:22:16',publishedAt:'2026-04-08 19:45:10',channelCode:'SPRING_TRIAL_2026',reviewStatus:'审核完成',reviewResult:'审核通过',failureReason:'',imageUrl:''}
 ];
 const LP_COUPONS=[
- {pid:'363454',id:'CP100',name:'老生续费优惠券',displayName:'续费立减100元',status:'已使用',validFrom:'2026-09-01 00:00:00',validTo:'2026-09-30 23:59:59',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2026-09-10 10:20:30',usedAt:'2026-09-20 19:18:32',usedOrderId:'88201'},
+ {pid:'363454',id:'CP100',name:'老生续费优惠券',displayName:'续费立减$100',status:'已使用',validFrom:'2026-09-01 00:00:00',validTo:'2026-09-30 23:59:59',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2026-09-10 10:20:30',usedAt:'2026-09-20 19:18:32',usedOrderId:'88201'},
  {pid:'363454',id:'407',name:'新签优惠券-200美金',displayName:'新签优惠券-200美金',status:'已过期',validFrom:'2026-05-18 00:00:00',validTo:'2026-05-19 23:59:59',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2026-05-18 14:17:24',usedAt:'',usedOrderId:''},
  {pid:'363454',id:'400',name:'4月-201美金优惠券',displayName:'4月-201美金优惠券',status:'已过期',validFrom:'2026-04-01 00:00:00',validTo:'2026-04-02 23:59:59',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2026-04-01 19:29:01',usedAt:'',usedOrderId:''},
  {pid:'363454',id:'401',name:'4月-470美金优惠券',displayName:'4月-470美金优惠券',status:'已过期',validFrom:'2026-04-01 00:00:00',validTo:'2026-04-02 23:59:59',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2026-04-01 19:25:51',usedAt:'',usedOrderId:''},
- {pid:'363454',id:'369',name:'TEST-5元优惠券',displayName:'TEST-5元优惠券',status:'已使用',validFrom:'2025-08-18 00:00:00',validTo:'2026-08-31 00:00:00',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2025-08-19 13:45:41',usedAt:'2026-08-15 11:00:32',usedOrderId:'295837'},
- {pid:'363454',id:'510',name:'11月续费优惠券',displayName:'续费立减100元',status:'未使用',validFrom:'2026-11-01 00:00:00',validTo:'2026-11-30 23:59:59',activityId:'ACT20261101',activityName:'11月续费礼券活动',activityFrom:'2026-11-01 00:00:00',activityTo:'2026-11-30 23:59:59',receivedAt:'2026-11-05 18:31:22',usedAt:'',usedOrderId:''}
+ {pid:'363454',id:'369',name:'TEST-5美元优惠券',displayName:'TEST-5美元优惠券',status:'已使用',validFrom:'2025-08-18 00:00:00',validTo:'2026-08-31 00:00:00',activityId:'',activityName:'',activityFrom:'',activityTo:'',receivedAt:'2025-08-19 13:45:41',usedAt:'2026-08-15 11:00:32',usedOrderId:'295837'},
+ {pid:'363454',id:'510',name:'11月续费优惠券',displayName:'续费立减$100',status:'未使用',validFrom:'2026-11-01 00:00:00',validTo:'2026-11-30 23:59:59',activityId:'ACT20261101',activityName:'11月续费礼券活动',activityFrom:'2026-11-01 00:00:00',activityTo:'2026-11-30 23:59:59',receivedAt:'2026-11-05 18:31:22',usedAt:'',usedOrderId:''}
 ];
 function lpGrowthState(pid){if(!LP_GROWTH_FILTERS[pid]){const tasks=LP_POSTER_TASKS.filter(t=>t.pid===pid);LP_GROWTH_FILTERS[pid]={taskStatus:'',selectedTask:(tasks.find(t=>t.status==='进行中')||tasks[0])?.id||'',reviewStatus:'',reviewResult:'',couponStatus:''}}return LP_GROWTH_FILTERS[pid]}
 function lpGrowthValue(v){return v==null||v===''?'—':String(v)}
@@ -8358,7 +8409,7 @@ const LP_DILIGENCE_RESULTS=[
  {id:'DR004',pid:'363454',activityId:'QX202608',activityName:'老生勤学激励活动',month:'2026-09',actual:6,required:8,achievement:'未达标',rewardPackage:'勤学奖2节正式课时商品包',rewardPackageId:'5301',rewardHours:2,rewardHourType:'1V1正式课时',giftStatus:'',giftOrderId:''}
 ];
 // A zero-price issued-order example makes the gift-order link reviewable.
-if(!ORDERS.some(o=>o.id==='88215'))ORDERS.push({id:'88215',no:'ORD20261101015',sid:'315014',hours:'2',hourType:'1V1正式课时',saleType:'赠品',goods:'勤学奖2节正式课时商品包',num:2,src:'活动下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥0.00',p1:'¥0.00',paid:'¥0.00',payType:'赠送',pt:'2026-11-01 10:00:01',ct:'2026-11-01 10:00:00',remark:'2026年10月勤学奖达标赠课',org:'虎校·北京',type:'课时数量',main:'—',delivery:'已发放',currency:'CNY',localCurrency:'CNY',localAmount:'0.00',payStatus:'支付完成',userStatus:'NORMAL',packId:'5301',productId:'5302',client:'管台',activityId:'QX202609',activityName:'秋季48课包勤学奖',giftReason:'2026年10月勤学奖达标赠课'});
+if(!ORDERS.some(o=>o.id==='88215'))ORDERS.push({id:'88215',no:'ORD20261101015',sid:'315014',hours:'2',hourType:'1V1正式课时',saleType:'赠品',goods:'勤学奖2节正式课时商品包',num:2,src:'活动下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'$0.00',p1:'$0.00',paid:'$0.00',payType:'赠送',pt:'2026-11-01 10:00:01',ct:'2026-11-01 10:00:00',remark:'2026年10月勤学奖达标赠课',org:'虎校·北京',type:'课时数量',main:'—',delivery:'已发放',currency:'USD',localCurrency:'USD',localAmount:'0.00',payStatus:'支付完成',userStatus:'NORMAL',packId:'5301',productId:'5302',client:'管台',activityId:'QX202609',activityName:'秋季48课包勤学奖',giftReason:'2026年10月勤学奖达标赠课'});
 function lpDiligenceState(pid){return LP_DILIGENCE_FILTERS[pid]||(LP_DILIGENCE_FILTERS[pid]={activity:'',source:'',entryStatus:'',month:'',achievement:'',giftStatus:''})}
 function lpDiligenceTag(value){if(!value)return '<span class="lp-growth-muted">—</span>';const kind=['有效','已达标','已发放'].includes(value)?'g':value==='发放失败'?'r':value==='待发放'?'b':'gray';return `<span class="tag lp-diligence-status ${kind}">${v3E(value)}</span>`}
 function lpDiligenceActivities(pid){const activities=new Map();[...LP_DILIGENCE_ENTRIES,...LP_DILIGENCE_RESULTS].filter(r=>r.pid===pid).forEach(r=>activities.set(r.activityId,r.activityName));return [...activities].sort((a,b)=>b[0].localeCompare(a[0]))}
@@ -8409,7 +8460,7 @@ const LP_LOTTERY_ORDER_EXAMPLES=[
  {id:'88217',no:'ORD20261030017',goods:'英语单词卡套装',ct:'2026-10-30 19:15:08',delivery:'已购买',packId:'5402',productId:'5403',address:{name:'王芳',phone:'137****9286',detail:'北京市朝阳区望京街道 望京 SOHO T3 1208'}},
  {id:'88218',no:'ORD20260814018',goods:'学习文具礼盒',ct:'2026-08-14 20:05:16',delivery:'已发货',packId:'5404',productId:'5405',address:{name:'王芳',phone:'137****9286',detail:'北京市朝阳区望京街道 望京 SOHO T3 1208'},logistics:{carrier:'顺丰速运',number:'SF202608150018',sentAt:'2026-08-15 14:20:00'}}
 ];
-LP_LOTTERY_ORDER_EXAMPLES.forEach(o=>{if(!ORDERS.some(x=>x.id===o.id))ORDERS.push({sid:'315014',pid:'363454',hours:'—',hourType:'—',type:'实物商品',num:1,saleType:'赠品',src:'活动下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥0.00',p1:'¥0.00',paid:'¥0.00',payType:'赠送',org:'虎校·北京',main:'—',currency:'CNY',localCurrency:'CNY',localAmount:'0.00',payStatus:'支付完成',userStatus:'NORMAL',client:'APP',activityId:'LOT202610',activityName:'转介绍抽奖活动',giftReason:'转介绍抽奖中奖',remark:'转介绍抽奖实物奖品',...o,pt:o.ct})});
+LP_LOTTERY_ORDER_EXAMPLES.forEach(o=>{if(!ORDERS.some(x=>x.id===o.id))ORDERS.push({sid:'315014',pid:'363454',hours:'—',hourType:'—',type:'实物商品',num:1,saleType:'赠品',src:'活动下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'$0.00',p1:'$0.00',paid:'$0.00',payType:'赠送',org:'虎校·北京',main:'—',currency:'USD',localCurrency:'USD',localAmount:'0.00',payStatus:'支付完成',userStatus:'NORMAL',client:'APP',activityId:'LOT202610',activityName:'转介绍抽奖活动',giftReason:'转介绍抽奖中奖',remark:'转介绍抽奖实物奖品',...o,pt:o.ct})});
 function lpLotteryState(pid){return LP_LOTTERY_FILTERS[pid]||(LP_LOTTERY_FILTERS[pid]={chanceStatus:'',type:'',delivery:''})}
 function lpLotteryFilter(field,value){if(!['chanceStatus','type','delivery'].includes(field))return;lpLotteryState(lpContextPID())[field]=value;lpRecordResetPages(lpContextPID(),[field==='chanceStatus'?'lotteryChances':'lotteryPrizes']);lpRefreshContext()}
 function lpLotteryReset(){delete LP_LOTTERY_FILTERS[lpContextPID()];lpRecordResetPages(lpContextPID(),['lotteryChances','lotteryPrizes'],true);lpRefreshContext()}
@@ -8571,24 +8622,39 @@ renderCourses();if(document.querySelector('#view-stuDetail.on'))renderStuTab();i
     root.querySelector('.dtr-grid').innerHTML=html;
   }
   function closePanels(){document.querySelectorAll('.dtr-panel').forEach(p=>p.hidden=true);document.querySelectorAll('.dtr-box').forEach(b=>b.classList.remove('on'))}
+  function setTimeSel(root,t){const a=String(t||'00:00:00').split(':');['dtr-h','dtr-m','dtr-s'].forEach((c,i)=>{const el=root.querySelector('.'+c);if(el)el.value=pad(Math.max(0,Math.min(Number(a[i])||0,i===0?23:59)))})}
+  function getTimeSel(root){return ['dtr-h','dtr-m','dtr-s'].map(c=>root.querySelector('.'+c).value).join(':')}
+  function composeDT(root){const ds=root.querySelector('.dtr-date').value.trim();return parse(ds)?ds.slice(0,10)+' '+getTimeSel(root):''}
+  function positionPanel(box,panel){
+    const r=box.getBoundingClientRect(),pw=panel.offsetWidth,ph=panel.offsetHeight;
+    let left=Math.min(r.left,window.innerWidth-pw-12);if(left<12)left=12;
+    let top=r.bottom+8;if(top+ph>window.innerHeight-12)top=r.top-ph-8;if(top<12)top=Math.max(12,window.innerHeight-ph-12);
+    panel.style.left=Math.round(left)+'px';panel.style.top=Math.round(top)+'px';
+  }
   function openPanel(root,side){
     closePanels();root._side=side;
     const box=side==='from'?root.querySelector('.dtr-start'):root.querySelector('.dtr-end');box.classList.add('on');
     const val=root.querySelector('[data-f='+side+']').value;
-    root.querySelector('.dtr-date').value=val?val.slice(0,10):fmt(TODAY);
+    const parts=String(val||'').split(' ');
+    root.querySelector('.dtr-date').value=parts[0]||fmt(TODAY);
+    setTimeSel(root,parts[1]||(side==='to'?'23:59:59':'00:00:00'));
     const panel=root.querySelector('.dtr-panel');panel.hidden=false;
     const d=parse(val)||viewDate(root);renderCal(root,d.getFullYear(),d.getMonth());
+    positionPanel(box,panel);
   }
   function commit(root,val){
     const side=root._side||'from';root.querySelector('[data-f='+side+']').value=val;
     if(root.parentElement.classList.contains('dtr-with-quick'))root.querySelectorAll('.dtr-quick button').forEach(b=>b.classList.remove('on'));
+    if(root._y!=null)renderCal(root,root._y,root._m);
     dtrSync();
     const scope=root.parentElement.dataset.dtrScope;
     if(scope==='course'&&typeof renderCourses==='function')renderCourses();
     else if(scope==='order'&&typeof renderOrderList==='function')renderOrderList();
   }
-  function applyDateInput(root){const ds=root.querySelector('.dtr-date').value.trim();if(!parse(ds))return false;commit(root,ds);return true}
+  function applyDateInput(root){const v=composeDT(root);if(!v)return false;commit(root,v);return true}
   function init(root){
+    ['dtr-h','dtr-m','dtr-s'].forEach((c,i)=>{const el=root.querySelector('.'+c);if(el)el.innerHTML=Array.from({length:i===0?24:60},(_,k)=>'<option value="'+pad(k)+'">'+pad(k)+'</option>').join('')});
+    root.querySelectorAll('.dtr-time-sel select').forEach(el=>el.addEventListener('change',()=>{const v=composeDT(root);if(v)commit(root,v)}));
     root.querySelector('.dtr-start').addEventListener('click',e=>{e.stopPropagation();openPanel(root,'from')});
     root.querySelector('.dtr-end').addEventListener('click',e=>{e.stopPropagation();openPanel(root,'to')});
     root.querySelector('.dtr-panel').addEventListener('click',e=>e.stopPropagation());
@@ -8602,10 +8668,10 @@ renderCourses();if(document.querySelector('#view-stuDetail.on'))renderStuTab();i
     });
     root.querySelector('.dtr-grid').addEventListener('click',e=>{
       const c=e.target.closest('[data-date]');if(!c)return;
-      const ds=c.dataset.date;root.querySelector('.dtr-date').value=ds;commit(root,ds);
+      const ds=c.dataset.date;root.querySelector('.dtr-date').value=ds;commit(root,ds+' '+getTimeSel(root));
     });
     root.querySelector('.dtr-now').addEventListener('click',()=>{
-      const ds=fmt(TODAY);root.querySelector('.dtr-date').value=ds;root.querySelector('.dtr-time').value='00:00:00';commit(root,ds);
+      const ds=fmt(TODAY),n=new Date();root.querySelector('.dtr-date').value=ds;setTimeSel(root,pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds()));commit(root,composeDT(root));closePanels();
     });
     root.querySelector('.dtr-ok').addEventListener('click',()=>{if(applyDateInput(root))closePanels()});
     root.querySelector('.dtr-date').addEventListener('keydown',e=>{if(e.key==='Enter'){applyDateInput(root);closePanels()}});
@@ -8619,6 +8685,8 @@ renderCourses();if(document.querySelector('#view-stuDetail.on'))renderStuTab();i
   }
   document.querySelectorAll('.dtr').forEach(init);
   document.addEventListener('click',closePanels);
+  window.addEventListener('scroll',e=>{if(e.target&&e.target.closest&&e.target.closest('.dtr-panel'))return;closePanels()},true);
+  window.addEventListener('resize',closePanels);
   dtrSync();
 })();
 </script>
@@ -8650,6 +8718,124 @@ renderCourses();if(document.querySelector('#view-stuDetail.on'))renderStuTab();i
   var saved='tiger';try{saved=localStorage.getItem('lp-line')||'tiger'}catch(e){}
   applyLine(saved,false);
 })();
+</script>
+<style id="v26-level-css">
+/* ===== 学习报告 · 定级与调级 ===== */
+.lp-level-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 0 10px}
+.lp-level-sec:first-of-type{margin-top:4px}
+.lp-level-sec h4{font-size:13px;font-weight:600;margin:0;color:var(--text)}
+.lp-level-sec span{font-size:11px;color:var(--muted)}
+.lp-level-sec+.tbl-scroll{margin-top:0}
+.lp-level-table td{vertical-align:middle}
+.lp-level-time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text-2)}
+.lp-lv-cur,.lp-lv-new{font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.lp-lv-old{color:var(--muted);text-decoration:line-through;font-variant-numeric:tabular-nums}
+.lp-lv-arrow{color:var(--muted);margin:0 5px}
+.lp-lv-init{font-size:11px;color:var(--muted);margin-left:6px}
+.lp-level-note-cell{max-width:340px;white-space:normal;line-height:1.7;color:var(--text-2)}
+.lp-level-foot{display:none}
+.lp-lv-tabs{display:inline-flex;gap:2px;padding:3px;margin:0 0 14px;border-radius:9px;background:var(--chip)}
+.lp-lv-tab{height:28px;padding:0 14px;border:0;border-radius:7px;background:none;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lp-lv-tab:hover{color:var(--text)}
+.lp-lv-tab.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.10)}
+.lp-lv-tab span{font-size:10.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.lp-lv-pane{min-width:0}
+</style>
+<script id="v26-level-js">
+/* ===== 学习报告 · 定级与调级（定级清单 + 调级流水） ===== */
+const LP_LEVEL_WAYS={ADMIN_MANUAL:'管理员手动',SYSTEM:'系统初定',PROFILE:'测评推荐'};
+const LP_LEVEL_TYPES={MAJOR:'主修',LOW_MAJOR:'低阶主修',SPECIAL:'专项',SPEAKINGCOURSE:'口语',TRIAL:'试听'};
+const LP_LEVEL_DATA={
+'315014':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L2',way:'ADMIN_MANUAL',ct:'2026-09-12 10:20:00',ut:'2026-10-08 16:42:18'},
+  {c:'分级阅读（RAZ）',ty:'SPECIAL',lv:'RAZ-L2',way:'PROFILE',ct:'2026-09-15 14:05:11',ut:'2026-09-15 14:05:11',basis:'Oxford Placement Test · 2026-09-12 10:05 · 建议定级 RAZ-L2'}
+ ],changes:[
+  {t:'2026-10-08 16:42:18',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'OW-L1',to:'OW-L2',note:'L1 单元测评完成，阅读与听力达标，升入 L2',by:'王娟'},
+  {t:'2026-09-15 14:05:11',c:'分级阅读（RAZ）',ty:'SPECIAL',from:'',to:'RAZ-L2',note:'定级测评推荐 RAZ-L2，LP 确认生效',by:'系统'},
+  {t:'2026-09-12 10:20:00',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L1',note:'入学定级，按定级测评结果确定起始级别',by:'王娟'}
+ ]},
+'315088':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L3',way:'ADMIN_MANUAL',ct:'2026-05-20 09:40:12',ut:'2026-09-28 17:05:33'}
+ ],changes:[
+  {t:'2026-09-28 17:05:33',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'OW-L2',to:'OW-L3',note:'L2 阶段测评完成，升入 L3',by:'王娟'},
+  {t:'2026-05-20 09:40:12',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L2',note:'入学定级 OW-L2',by:'王娟'}
+ ]},
+'315102':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L1',way:'SYSTEM',ct:'2026-07-02 11:20:05',ut:'2026-07-02 11:20:05'}
+ ],changes:[
+  {t:'2026-07-02 11:20:05',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L1',note:'购课后系统按入学定级测评初定 OW-L1',by:'系统'}
+ ]},
+'315233':{levels:[
+  {c:'原版英语课（2-6）',ty:'MAJOR',lv:'OW-L5',way:'ADMIN_MANUAL',ct:'2025-09-05 10:12:30',ut:'2026-08-19 15:10:42'}
+ ],changes:[
+  {t:'2026-08-19 15:10:42',c:'原版英语课（2-6）',ty:'MAJOR',from:'OW-L4',to:'OW-L5',note:'L4 阶段测评达标，升入 L5',by:'王娟'},
+  {t:'2025-09-05 10:12:30',c:'原版英语课（2-6）',ty:'MAJOR',from:'',to:'OW-L4',note:'入学定级 OW-L4',by:'王娟'}
+ ]},
+'315287':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L2',way:'PROFILE',ct:'2026-08-20 19:35:00',ut:'2026-08-20 19:35:00',basis:'Oxford Placement Test · 2026-08-20 19:30 · 建议定级 OW-L2'}
+ ],changes:[
+  {t:'2026-08-20 19:35:00',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L2',note:'定级测评建议 OW-L2，系统自动生效',by:'系统'}
+ ]},
+'315340':{levels:[
+  {c:'原版英语课（2-6）',ty:'MAJOR',lv:'OW-L6',way:'ADMIN_MANUAL',ct:'2026-02-10 14:22:08',ut:'2026-07-15 11:08:51'}
+ ],changes:[
+  {t:'2026-07-15 11:08:51',c:'原版英语课（2-6）',ty:'MAJOR',from:'OW-L5',to:'OW-L6',note:'L5 阶段测评达标，升入 L6',by:'王娟'},
+  {t:'2026-02-10 14:22:08',c:'原版英语课（2-6）',ty:'MAJOR',from:'',to:'OW-L5',note:'入学定级 OW-L5',by:'王娟'}
+ ]},
+'315411':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L3',way:'ADMIN_MANUAL',ct:'2025-11-08 16:30:22',ut:'2026-09-02 10:15:40'}
+ ],changes:[
+  {t:'2026-09-02 10:15:40',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'OW-L2',to:'OW-L3',note:'暑期连续完课，测评达标升入 L3',by:'王娟'},
+  {t:'2025-11-08 16:30:22',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L2',note:'入学定级 OW-L2',by:'王娟'}
+ ]},
+'315466':{levels:[
+  {c:'原版英语课（0-4）',ty:'LOW_MAJOR',lv:'OW-L1',way:'SYSTEM',ct:'2026-09-28 20:05:16',ut:'2026-09-28 20:05:16'}
+ ],changes:[
+  {t:'2026-09-28 20:05:16',c:'原版英语课（0-4）',ty:'LOW_MAJOR',from:'',to:'OW-L1',note:'购课后系统初始定级 OW-L1',by:'系统'}
+ ]},
+'315502':{levels:[
+  {c:'原版英语课（2-6）',ty:'MAJOR',lv:'OW-L5',way:'PROFILE',ct:'2026-05-14 10:12:00',ut:'2026-05-14 10:12:00',basis:'Oxford Placement Test · 2026-05-14 10:00 · 建议定级 OW-L5'}
+ ],changes:[
+  {t:'2026-05-14 10:12:00',c:'原版英语课（2-6）',ty:'MAJOR',from:'',to:'OW-L5',note:'定级测评建议 OW-L5，系统自动生效',by:'系统'}
+ ]}
+};
+function lpLevelFor(sid){return LP_LEVEL_DATA[sid]||{levels:[],changes:[]}}
+function lpLevelWayTag(way){const cls=way==='PROFILE'?'g':way==='ADMIN_MANUAL'?'y':'gray';return `<span class="tag ${cls}">${v3E(LP_LEVEL_WAYS[way]||way||'—')}</span>`}
+function lpLevelTypeTag(ty){return `<span class="tag i">${v3E(LP_LEVEL_TYPES[ty]||ty||'—')}</span>`}
+let LP_LV_TAB='levels';
+function lpLevelTab(k){LP_LV_TAB=k;renderStuTab()}
+function lpLevelView(){
+ const sid=curStu.id,d=lpLevelFor(sid);
+ if(!d.levels.length&&!d.changes.length){
+  return `<div class="lp-lv-pane">${v3Empty('暂无定级记录')}</div>`;
+ }
+ const levels=d.levels.map((r,i)=>({r,i})).sort((a,b)=>String(b.r.ut).localeCompare(String(a.r.ut)));
+ const changes=d.changes.slice().sort((a,b)=>String(b.t).localeCompare(String(a.t)));
+ const lvRows=levels.map(({r,i})=>`<tr><td><b>${v3E(r.c)}</b></td><td>${lpLevelTypeTag(r.ty)}</td><td><span class="lp-lv-cur">${v3E(r.lv)}</span></td><td>${lpLevelWayTag(r.way)}</td><td class="lp-level-time">${v3E(r.ut||'—')}</td><td><button class="btn xs" onclick="lpLevelDetail('${v3E(sid)}',${i})">查看</button></td></tr>`).join('');
+ const chRows=changes.map(c=>`<tr><td class="lp-level-time">${v3E(c.t)}</td><td><b>${v3E(c.c)}</b></td><td>${lpLevelTypeTag(c.ty)}</td><td>${c.from?`<span class="lp-lv-old">${v3E(c.from)}</span><span class="lp-lv-arrow">→</span><span class="lp-lv-new">${v3E(c.to)}</span>`:`<span class="lp-lv-new">${v3E(c.to)}</span><span class="lp-lv-init">初始定级</span>`}</td><td class="lp-level-note-cell">${v3E(c.note||'—')}</td><td>${v3E(c.by||'—')}</td></tr>`).join('');
+ if(LP_LV_TAB!=='levels'&&LP_LV_TAB!=='changes')LP_LV_TAB='levels';
+ const pane=LP_LV_TAB==='levels'
+  ? `<div class="lp-lv-pane">${v3Table(['课程名称','课程类型','当前定级','定级方式','更新时间（北京时间）','操作'],lvRows,'v3-compact lp-level-table')}</div>`
+  : `<div class="lp-lv-pane">${d.changes.length?v3Table(['操作时间（北京时间）','课程名称','课程类型','调级','说明','操作人'],chRows,'v3-compact lp-level-table'):v3Empty('暂无调级记录')}</div>`;
+ const tab=(k,label,n)=>`<button class="lp-lv-tab${LP_LV_TAB===k?' on':''}" role="tab" aria-selected="${LP_LV_TAB===k}" onclick="lpLevelTab('${k}')">${label}<span>${n}</span></button>`;
+ return `<div class="lp-lv-tabs" role="tablist">${tab('levels','定级',d.levels.length)}${tab('changes','调级记录',d.changes.length)}</div>
+ ${pane}`;
+}
+function lpLevelDetail(sid,i){
+ const d=lpLevelFor(sid),r=d.levels[i];if(!r)return;
+ const last=d.changes.filter(c=>c.c===r.c).slice().sort((a,b)=>String(b.t).localeCompare(String(a.t)))[0];
+ const kvs=[['学员',(curStu.en||curStu.name)+' · '+curStu.id],['课程名称',r.c],['课程类型',(LP_LEVEL_TYPES[r.ty]||r.ty)+'（'+r.ty+'）'],['当前定级',r.lv],['定级方式',LP_LEVEL_WAYS[r.way]||r.way],['创建时间（北京时间）',r.ct||'—'],['更新时间（北京时间）',r.ut||'—']];
+ if(r.way==='PROFILE'&&r.basis)kvs.push(['定级依据',r.basis]);
+ if(last)kvs.push(['最近一次调级',`由 ${last.from||'—'} 调整为 ${last.to} · ${last.t} · ${last.by}${last.note?' · '+last.note:''}`]);
+ v3Modal('定级详情 · '+r.c,v3KVs(kvs),`<button class="btn" onclick="closeAll()">关闭</button>`);
+}
+/* 深链：#stuDetail-level 直接打开示例学员的「学习报告 → 定级与调级」 */
+if(location.hash.indexOf('#stuDetail-level')===0){
+  try{
+    openStu('315014');V3.sub.report='level';LP_LV_TAB='levels';switchStuTab('report');
+    setTimeout(()=>{const t=document.querySelector('#stuTabs');if(t)scrollTo(0,t.getBoundingClientRect().top+scrollY-90)},150);
+  }catch(e){}
+}
 </script>
 </body>
 </html>
