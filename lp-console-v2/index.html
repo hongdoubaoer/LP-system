@@ -284,7 +284,7 @@ table.tbl td .b1{font-weight:500;color:var(--text)}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* 学员列表：把学员、家长身份标识和可执行的课时信息分列展示 */
-.stu-list-table{min-width:1172px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.stu-list-table{min-width:1128px;table-layout:fixed;border-collapse:separate;border-spacing:0}
 .stu-list-table th,.stu-list-table td{padding:7px 10px}
 .stu-list-table :is(th,td)[data-column="consumption"],.stu-list-table :is(th,td)[data-column="moments"]{text-align:right}
 .stu-list-table :is(th,td)[data-column="remain"],.stu-list-table :is(th,td)[data-column="course"],
@@ -340,7 +340,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:740px){.stu-pagination{align-items:flex-start;flex-direction:column}.stu-page-tools{width:100%;flex-wrap:wrap}}
 
 /* 家长列表：按“身份—学员—联系—服务”顺序排布，保留紧凑行距与横向滚动定位 */
-.par-list-table{min-width:1190px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.par-list-table{min-width:1128px;table-layout:fixed;border-collapse:separate;border-spacing:0}
 .par-list-table th,.par-list-table td{padding:7px 9px;line-height:1.35}
 .par-list-table tbody tr:nth-child(odd) td{background:#fff}
 .par-list-table tbody tr:nth-child(even) td{background:var(--zebra)}
@@ -2464,6 +2464,7 @@ table.tbl tbody tr:hover>td{background:color-mix(in srgb,var(--info) 11%,#fff)!i
 .v12-stag{flex:none;display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:600;line-height:1}
 .v12-stag.end{background:var(--chip);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
 .v12-stag.refund{background:var(--no-weak);color:var(--no);box-shadow:inset 0 0 0 1px var(--no-line)}
+.v12-stag.unpaid{background:var(--amber-weak);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-line)}
 .stu-student-cell .stu-id-age{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .stu-student-cell .sep{color:var(--line-str)}
 .v12-sid-link{color:var(--brand-2);font-weight:600;font-variant-numeric:tabular-nums;text-decoration:none;border-radius:3px}
@@ -3235,11 +3236,12 @@ table.tbl tbody tr:hover>td{background:var(--hover-row)!important}
 :root[data-skin="index"][data-line] .sb-item.on:hover,
 :root[data-skin="index"][data-line] .lp-page-tab.active{background:var(--line-sel-bg);color:var(--line-sel-fg)}
 :root[data-skin="index"][data-line] .sb-item.on .i{color:var(--line-sel-fg)}
-/* SayABC 官方 logo（多色图形，不做色块底） */
+/* 业务线 logo 图片（SayABC 官方图形 / Tiger School 老虎头像，不做色块底） */
 .sb-logo .mark-img{width:34px;height:34px;flex:none;object-fit:contain;display:none;margin:0 -4px}
-:root[data-skin="index"][data-line="sayabc"] .sb-logo .mark{display:none}
-:root[data-skin="index"][data-line="sayabc"] .sb-logo .mark-img{display:block}
-:root[data-skin="index"][data-line="sayabc"] .sb-logo .lb{background:none}
+:root[data-skin="index"][data-line="tiger"] .sb-logo .mark-img{width:38px;height:38px;margin:0 -6px}
+:root[data-skin="index"][data-line] .sb-logo .mark{display:none}
+:root[data-skin="index"][data-line] .sb-logo .mark-img{display:block}
+:root[data-skin="index"][data-line] .sb-logo .lb{background:none}
 :root[data-skin="index"][data-line] .sb-item.on::before{background:var(--action)}
 /* 业务线切换（仅演示用） */
 .line-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;margin-left:auto;margin-right:14px;background:var(--section);border:1px solid var(--line);border-radius:8px;flex:none}
@@ -3737,7 +3739,8 @@ table.tbl tbody tr:hover>td{background:var(--hover-row)!important}
 .lp-course-stats .stat:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .lp-course-stats .stat.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .lp-course-stats .stat[data-cs="issue"].on{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
-#view-ordList .v3-ordercard>.tbl-scroll{max-height:min(54vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#view-ordList .v3-ordercard>.tbl-scroll{max-height:min(54vh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-left:18px;margin-right:18px}
+@media(max-width:640px){#view-ordList .v3-ordercard>.tbl-scroll{margin-left:14px;margin-right:14px}}
 #view-ordList table.lp-order-table{table-layout:fixed!important}
 #view-ordList table.lp-order-table th{position:sticky;top:0;z-index:2;min-width:0;width:auto;background:var(--section);border-bottom:1px solid var(--line);text-align:left}
 #view-ordList table.lp-order-table :is(th,td):nth-child(6){text-align:center}
@@ -3769,7 +3772,6 @@ table.v3-student-orders :is(th,td):nth-child(6){text-align:right}
 :is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced{background:transparent;border:0;border-top:0;border-radius:0;padding-left:0;padding-right:0;padding-bottom:0}
 :is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced[hidden]{display:none!important}
 #view-ordList .lp-manage-primary{grid-template-columns:repeat(4,minmax(0,1fr))}
-#view-course .lp-course-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #view-course .lp-manage-filter-error{font-size:11px;color:var(--danger);line-height:1.6}
 #view-course .lp-manage-filter-error:empty{display:none}
 :is(#view-teacher,#view-course) .tbl-scroll{max-height:min(56vh,600px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -3778,13 +3780,13 @@ table.v3-student-orders :is(th,td):nth-child(6){text-align:right}
 #view-course .tbl-cou .tcell .v3-link{display:block;text-align:left;max-width:100%;line-height:1.65}
 #view-course .lp-student-id{font-size:11px;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
 #view-course .lp-student-name{font-size:12px;font-weight:600}
-#view-teacher .tbl-tea{min-width:1180px;table-layout:fixed}
+#view-teacher .tbl-tea{min-width:1128px;table-layout:fixed}
 #view-teacher .tbl-tea :is(th,td):nth-child(4),#view-teacher .tbl-tea :is(th,td):nth-child(5),#view-teacher .tbl-tea :is(th,td):nth-child(8){text-align:center}
 #view-teacher .tbl-tea :is(th,td):nth-child(11){text-align:center}
 #view-teacher .tbl-tea :is(th,td):last-child{text-align:right}
 @media(max-width:1000px){:is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){:is(#view-ordList,#view-teacher,#view-course) .lp-search-grid,:is(#view-ordList,#view-teacher,#view-course) .lp-list-advanced{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){:is(#view-ordList,#view-teacher,#view-course) .lp-list-filters{padding:14px}#view-course .lp-course-selects{grid-template-columns:1fr 1fr}#view-course .lp-course-selects>label:last-child{grid-column:1/-1}}
+@media(max-width:580px){:is(#view-ordList,#view-teacher,#view-course) .lp-list-filters{padding:14px}}
 </style>
 <style id="lp-parent-course-unify-style">
 /* Parent filters and detail records follow the student information hierarchy. */
@@ -3830,8 +3832,8 @@ table.v3-student-orders :is(th,td):nth-child(6){text-align:right}
 .lp-detail-pager label{display:flex;gap:5px;align-items:center;font-size:11px}
 .lp-detail-pager select{height:28px;min-width:52px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-s);font:inherit}
 .lp-detail-pager [aria-current=page]{color:var(--action);border-color:var(--brand-line);background:var(--brand-weak)}
-table.lp-unified-courses{min-width:1032px!important;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
-table.lp-unified-courses.with-student{min-width:1142px!important}
+table.lp-unified-courses{min-width:1028px!important;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+table.lp-unified-courses.with-student{min-width:1128px!important}
 table.lp-unified-courses th{min-width:0!important;width:auto;padding:9px 12px;white-space:nowrap;font-size:11px;text-align:left}
 table.lp-unified-courses td{min-width:0;padding:10px 12px!important;vertical-align:middle!important;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 table.lp-unified-courses td:last-child{white-space:normal}
@@ -4118,9 +4120,101 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 @media(max-width:740px){.lp-pager{align-items:flex-start;flex-direction:column}}
 
 /* ---------- 全站统一：筛选区 ---------- */
-#view-course .lp-course-selects{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+/* 普通筛选项统一 1/4（4 列网格，见 #lp-list-filter-refine）；日期时间范围组件为特殊宽组件 */
+.lp-dur{color:var(--text-3,#8a93a3);font-size:11px}
 :is(#stuFilters,#parFilters) .lf-actions .btn{height:34px;padding:0 12px}
 </style>
+
+<!-- ===== V26 布局稳定性：月历卡片尺寸固定，不随所选内容/月份跳动 ===== -->
+<style id="v26-calendar-stable">
+ /* 卡片整体定高：内容多少都不改变外框尺寸 */
+ #calCard{height:420px!important;min-height:420px!important;max-height:420px!important;overflow:hidden}
+ #calCard>.card-bd{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ #calCard #calBar{flex:none}
+ #calCard #calGrid{flex:1;min-height:0;display:flex;flex-direction:column}
+ /* 月历与右侧详情：固定两列宽度，右栏定高且内部滚动 */
+ #calCard #calGrid>.mcal-wrap{height:100%;min-height:0;flex:1;align-items:start;overflow:hidden}
+ #calCard .mcal{width:100%;flex:none;align-self:start}
+ #calCard .mcal .mg{flex:none;grid-auto-rows:36px;row-gap:2px}
+ #calCard .mcal .d{height:36px;min-height:36px}
+ #calCard .cal-legend{flex:none}
+ /* 右侧详情面板：高度锁定为月历区高度，内容超出则内部滚动 */
+ #calCard .mside.day-pane{align-self:start;height:100%;max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ #calCard .day-pane-head{flex:none}
+ #calCard .course-detail-card{overflow:visible}
+ /* 覆盖此前 height:auto / min-height:404 的规则 */
+ @media(min-width:1301px){#calCard{height:420px!important;min-height:420px!important;max-height:420px!important}}
+ /* 窄屏单列时卡片随内容自然增高，不锁死 */
+ @media(max-width:1080px){#calCard{height:auto!important;min-height:0!important;max-height:none!important}#calCard .mside.day-pane{height:auto;max-height:none;overflow:visible}}
+</style>
+<!-- ===== V26 日期时间范围选择器（参考截图样式） ===== -->
+<style id="v26-datetime-range">
+.dtr-field{grid-column:span 3}
+.dtr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.dtr-box{display:inline-flex;align-items:center;gap:9px;height:40px;min-width:230px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.dtr-box:hover{border-color:var(--action)}
+.dtr-box.on{border-color:var(--action);box-shadow:0 0 0 2px var(--brand-weak)}
+.dtr-box .dtr-ico{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round}
+.dtr-box .dtr-text{color:var(--muted)}
+.dtr-box.filled .dtr-text{color:var(--text)}
+.dtr-dash{color:var(--muted);font-size:14px}
+.dtr-quick{display:inline-flex;gap:8px;margin-left:2px}
+.dtr-quick button{height:36px;padding:0 13px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--text-2);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.dtr-quick button:hover{border-color:var(--action);color:var(--action)}
+.dtr-quick button.on{background:var(--action);border-color:var(--action);color:#fff;font-weight:600}
+.dtr-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:120;width:326px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 16px 40px rgba(15,23,42,.16);font-size:12.5px}
+.dtr-panel[hidden]{display:none}
+.dtr-ptop{display:flex;gap:8px;margin-bottom:10px}
+.dtr-ptop input{height:36px;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:12.5px}
+.dtr-ptop .dtr-date{flex:1.1}.dtr-ptop .dtr-time{flex:1;text-align:center}
+.dtr-ptop input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 2px var(--brand-weak)}
+.dtr-pnav{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.dtr-pnav button{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;line-height:1}
+.dtr-pnav button:hover{background:var(--brand-weak);color:var(--action)}
+.dtr-pnav .dtr-title{font-size:13px;font-weight:600;color:var(--text)}
+.dtr-week,.dtr-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dtr-week i{font-style:normal;color:var(--muted);font-size:11px;padding:5px 0 6px}
+.dtr-grid .dtr-cell{height:34px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.dtr-grid .dtr-cell:hover{background:var(--brand-weak)}
+.dtr-grid .dtr-cell.out{color:var(--muted);opacity:.5}
+.dtr-grid .dtr-cell.today{color:var(--action);font-weight:700}
+.dtr-grid .dtr-cell.sel{background:var(--action);color:#fff;font-weight:700}
+.dtr-grid .dtr-cell.sel:hover{background:var(--action)}
+.dtr-pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.dtr-now{border:0;background:transparent;color:var(--action);font:inherit;font-size:12px;cursor:pointer;padding:4px 2px}
+.dtr-now:hover{text-decoration:underline}
+.dtr-ok{height:32px;padding:0 18px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.dtr-ok:hover{border-color:var(--action);color:var(--action)}
+@media(max-width:1080px){.dtr-field{grid-column:1/-1}.dtr-panel{position:relative;top:0;width:100%;max-width:326px}}
+</style>
+<style id="v26-service-nodes">
+/* ---------- 待办服务节点：最急一条 + 剩余节点数悬浮展开 ---------- */
+.sn-cell{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;cursor:pointer;line-height:1.35}
+#stuTbody td[data-column="task"]{padding-right:4px}
+.sn-pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;height:22px;padding:0 7px;border-radius:6px;background:var(--chip);min-width:0;flex:0 1 auto;box-sizing:border-box}
+.sn-pill.r{background:var(--no-weak)}
+.sn-name{font-size:11px;color:var(--text-2);font-weight:600;white-space:nowrap}
+.sn-pill.r .sn-name,.sn-pill.r .sn-cd{color:var(--no)}
+.sn-row{display:flex;align-items:center;gap:4px;min-width:0}
+.sn-tag{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;background:var(--chip);color:var(--text-2);font-size:11px;white-space:nowrap}
+.sn-tag.r{background:var(--no-weak);color:var(--no)}
+.sn-more{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:18px;padding:0 3px;border-radius:9px;background:var(--brand-weak);color:var(--brand-2);font-size:11px;font-weight:600;line-height:1;white-space:nowrap;flex:none}
+.sn-more:hover{background:var(--brand);color:#fff}
+.sn-cd{font-size:11px;color:var(--text-3,#8a93a3);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+.sn-cd.r{color:var(--no)}
+.sn-empty{color:var(--muted)}
+.sn-pop{position:fixed;z-index:3000;display:none;min-width:252px;max-width:330px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:10px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:6px}
+.sn-pop-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px 7px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line,#eef0f3);margin-bottom:4px}
+.sn-pop-n{font-size:11px;color:var(--muted)}
+.sn-pop-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:transparent;cursor:pointer;text-align:left;font:inherit}
+.sn-pop-item:hover{background:var(--chip,#f4f5f7)}
+.sn-pop-item .sn-cd{flex:1;font-size:11.5px}
+.sn-pop-go{margin-left:auto;color:var(--text-3,#8a93a3);font-size:12px}
+.sn-pop-ft{border-top:1px solid var(--line,#eef0f3);margin-top:4px;padding:5px 8px 3px}
+.sn-pop-link{border:0;background:transparent;color:var(--action,#1B4F8F);font:inherit;font-size:12px;cursor:pointer;padding:2px 0}
+.sn-pop-link:hover{text-decoration:underline}
+</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4185,7 +4279,7 @@ table.tbl tbody tr:last-child td:last-child{border-bottom-right-radius:var(--r-s
 </defs></svg>
 
 <aside class="sidebar" id="sidebar">
-  <div class="sb-logo" id="sbLogo" title="虎校 LP 管台"><span class="mark" id="sbLogoMark">虎</span><img class="mark-img" id="sbLogoImg" alt="SayABC" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAfYElEQVR4nO2deZxcVZn3v+fe2qt6Ty/pLensIRsGSVgkvMi+I4uAICLiguI4jIoC4og6OOOMoIivu/OCkRdZFJAdRSAJEgiQhCSdPel0et+7q7rWe5/5o253V3Xdqq4OHVEnv8+nP9197rnnnvM85z7bec65cARHcARHcARHcARH8L8R6r3uwN86RMQHLAVWAsuAuUAp4AGiQAfwNrAOWKuU6niv+/x3DxHRROQYEfmViDSKSEQmhiki7SLyLREJvNdj+LuEiOgicqqIPCsig3kQPRsjHhUR/b0ez98NRESJyBIReUJEwodI+FQMici8fJ7tOPzD+9uGNVNvAT4HVE1Rs26gJJ+K/6sZICK1wGPAMVPcdBjoyqfiX5UBIuIElgOnAIuBSutSN/AO8DqwGehSSslh7sspwMNA2WFovhNoPQztHhpEpEBEbheRpjzkZ1xEnheRc0Wk8DD15+o8LZskjJhIPDgZHbDmcPR70rAIf4eIdE6m9ynosO4vn6L+aCLypckpWlNky1ck+uyZk+n3s1PR33c72AYRefkQiG6HLhG5VUQ876I/SkS+MGkrp/9tkZdPlOEH68VoeSHfu17Lt1+HxRMWkTnAU0BeptgksBu4FXhksjpCRD4M/AIomLByIgShnRBuhrbHoX8j4c5uVKAe5/zrUYEGtJJF4M6qPjqBRUqp7okeNeUMEJECYK3lvh8uPA18SSnVmGef5gAvATV5tb7tFuh8bow8AuHObpAxnqtALZ5z14GyJaEJfFUp9Z8TPUrLq0OTw/cPM/EBzgE2iMg3LYZnhYgUAb/Mm/gANZeDoxiUk0jJqYhKd2qV7sK59KvZiI9F138SkWkTPWpKGSAiDcA1edaGRATCXTB0AIIHINwNRix5bWL4gNuBLSJyk4hkjMUquwNYNamBFB0NS38AzkLi/sUYrumjl5Tmwrnq/6HXXzBRK7XAA5bpnRVT7Qd8MXubAv27kLY1SPcWZLgd4oNprzUAmgu85aiyxWizL4ZA3UTPrAfuAj4jIj8H/hvoBZzADZaHO3kULATdjxIDRWKsXCn08pX5tnIa8BsRuUopFberMKU6QER2WuHadIQ7MTfehfRsATHzb1DpqNkXoc2/BrScEykVcaDdUrZFhzzGaDu8cQViGihzmHDHmA5wn/MiWuGcfFsS4AngI0qp4fEXp0wEich0oCGjvHsTxiufR7o3T474AGIgux/F3Pt4vmIJa+bXAcXvaoIZUXD4UaXHwvL7cJ/5NI66s1HuYojkFWUYgQIuBH4vIn67i1MCETkXeDKtcHAfxl9ugdhgju5pKKcHjARixOzruIvRV/0QPIcjapANAtFOcFekkEmQUDPKX3copBPg35VSt6YWTqUSXpj2nxHB3PKznMRXngK06fPRahejSqqztxzpR6L9U9jVfKDAXTmO0Arlrz/UeauA60QkzRqbSiU8O/Uf6dmK9G7O0hUNVVSFVlYL0TBm2w4kPJC79UR4Crv6nqEceB/QMlIwJQwQEQUcnVbW+nKmhQOg6WjlDahAGeZQF9LVBGJMRTf+HqCNp/lUiaCy8QxgcK9tRVVajwqUIcEepHNvfsTXNHAexmVWAYkakJikkTB5xFJnP1Mogk63sgRGIbGhjErKV4JWWA6JOGZPc96NK3dJ0vo4TIg+t4/4+jZwaTiPq8Z9ch1ohyVM9ra17jGKd80AEfEC/5xxQctsWhVMA6UwBzsgEc3/IWWLwV2Us4opggnoSk1KRSYae4j8fueolWscGISogfusDIv63UKAnyilIqmF74oBIuIGvgGsGH9N+aqQUFtKgQYub/LvWP4KVTl9qIYLbS2PYMLgpd5eXuntY+9wmIhp4td1qj0uDE3D49Cpc3s4qbiIowP2Iiy2tiXdxTCE6FN7ccwtQZ+d+62TuImxvZf4tm6UrnCfOxvlzUrStcCj4wsPmQEiUmUFuc62u66qTkC63k4pSJmZdsrZDpobtfB6VMmCtGJThOe6e7ht525aI5GsLpquKbxuNz9ubeWS8nJum1GPR0tReyIYBzKtL4kmiDy1F/+N78sqiox9A4Tv34LRGhodjwzH8V6z2K76IPBlpVSGXJ40A6xFkQ9ZUc+KbPVU+fvA6Yd4KFlgGhjtO1CaE4lleOSZ97tLUUtuQE0/Ma3cFOHu/U3cva+J+ASMNEwhFIliupz8trOTISPBXXPmjFkehiAxe8Wb2NqN0TSI3jBO9Bkm0eebiD61O+NeszerWP2Wtd6dgbytIBHxicjZwCvA6lzEB8Bfjbbw2vSyeBSJBicOSTgL0I6/M4P4AA+1dfBf44ivFOiahkPX0LT0IYkI4WiMhGHwTE8vT/X0jF3UVHZlK0JiS3rIQWIG4V9vI/LYLlvG6VU+u5aeBX6cbQFptLfWeqlTRFwi4hGREhGZLyIXicj3gQ1WqOHYfBmn6s5AzTh78p5jfAizYz2YibTi5kiU23btxkwhvtPpoMDrIeDz4Pd4KPN7KfB5cepjMXwBIrE4pggPdnSSGLlfU2iF7qzdiL3VgUSSfZCIQfhnm4m92pJVhDqOzpiT+4DPKKVC2Z7hsDIPvg2ckGJKOoCAFVEMHLK/oDnRFn0KU3ci+56cVDBOtv8aKVmAKlsyWvaTpmaCiTGmuJ0O3C4XmgZnl5Zy4bRpzHS72RuJcldzM5t6+4kbST/DMEziCYOtwyGaIlFme5ND1asDGPv6MV0RmpY/yVBFE1XbT6R89wrM9hDSH4USxfDPNzHUvIXepe9Q2rQU70A6sZXfiT4zTVwlgJuUUk25xukAvgp8Pm/KTBa6G+2oTyGOAObuh8G0DYtnQhJI469QK+4AVyFxEX7XMZZ4rCmF2+VEKfhYZSVfrqvDaYmfBq+XgK7xsXCYgVB49I2JJwzChsme8PAYA+YVw7qDtM1fy/ZTfwFAx4I1nPCLH+HvrcHoCJF4eg+xbW28/ulbGC5ppXLHCSx/5Otp3XWfMRPlSVOpP88ITtpAAy7PjyLvAkpDzb8qqRM0V963Sd8OpGM9AAfCYXrjY8xzOR0opSh06Hy2pmaU+CNYFgiw0O/HoY+VG6aJIUJzdExZOmaXoFw6Md+YgWI44pjOZJ3oY7uIvdYGCIYzGa1NuNKVrfLoOE9Mi7FtB76plJrQzXdMqEztEGlLRgrVZCSTQs36EJrDh7n5RyCJPO4Bc/uv0SuOpSeWrkdGlO2KggKKHZnGnEfTWOr381b/ACQsOoiACC3RsbC3Ns2LNt1P9ZYP0jV7A6Fp+6lqPBl/d3IlzmgJIgjRYIJ5997MwMxG6ptPTnuW6/SZ43XJvyql2vMZn2N8CGFCRNow1l0Kc29Gr79wUrcCqPrTUX2NyIHn83xeN9K1iR7POPvaEiuVruxK1KVlThABWmIpM1hTuI6rxnhokGMfvIO4N4hzuAglSYabIgSHhohGo7iGqihvq8JTWjJqwGsVPtynzUx9xF4rayMvaJNWsAcfhPgAicb/C2a+4QRJKuBEGLo3Zw3UZb374As0Daf7MIaZZEAih2JvjUUxjBQpoBSaUrRFY6Te5TyhBm2aF2U6cIWKU4hvMjgwQCQSQSyGO51OHCNvnFJ4r1g43vu9WykVzHds+TliA29D6yMQ6YChZCqO2b+d6PMXoPw16JUnoM+7Pu0W6XobaXkZhtshMZzMgDAiSGwQzCwrX1kgPe8QLO5AU2pUocYSCdwuB43Dw5g2s6g3kWDz0BCGMUZqh66hlKI/kSBhmqNviPI6cJ83h8jqrUg8WV9EGBwYJBYb66tSikAgwIhP71xZheOojFW6P05mbA4gYqV4ZEf4IHSvQcwYpqMUGAARzP5G6G9EOQvRkVF739z5ILLnoSTRpwJmnECkHadzGtFYUhGPOFhbVIi1/QOsKh4zARMi3H2gmT2DoTSfwWH5BiHDIJTCAADX8dWYncNEn9kLphAKhdKIj4JAIIDTmUwO0Mo8eC5dMN6RCwH7JzM0zUoNz42q82H2TSilGK5KT/txNFyCc+X3RokvkV5k1wPvnvhKQ/lLUW4/KMVR0ovb5URLSYaKJwyGwhFu3LGTRzq72DA0xOr2Ds7duIlfHmhOEz+6ruG0REfQMGiKjOufKRBNgCnEYjHC4ZSAoQK/z4/X67W6pvB9YhlaYYZFNzg+2jkRHMDjefkB0y+APXejxlkv+pyPQmrmWPtfMjzYQ4Fy+9Eq5yTD163beZ9L8CY0DLeL4Uh0NACXMEw6giFufGdrMiYhkhGcUwq8LtdoIpsAPzzYwk/nz8Nh3RP9436ifzqAIAwPD4/KfKUUPp8Pv38socH9obnoc2wjpV4R0ZRSeXucGnCvFa3LjXgvGCH8rT8Gx1hoVwZ2pFWT4TabmycLhSqsHCNoIorf6eaS8nIcDh2vx52RFSiWWLIjvs/tRtfTtcSrg4OsG0gOO/5aG5Hf70qKVdMknkiKOU3TcMwK0nj9d9i1ajWiBMe8UtxnZF0rKJrsNidNKbUT+LqVUJqDJjoULUPN/mf0U9fiPukX6BXHgT7OijXf/fqu8hej/MktVhLqgUQU5a/hK/V1zPP5cDp0/B4PTkf2jYhOTfGhqgpunzcXh009Q4Q7m5oY3tlD+IFtYCRZp2s6AX+AwsJCysrKOPDBR+iatYHdJ60mtKgN3w1H5wptjeQA5T9WxrYO/Qa4bDI328Hc+QCyY/Uh3q1QgVK08gbQdIiFMVobQfeir7oHvBUMJBLctHsPaweScXzDNEkkTEzTRBAUsLK4mK82zOD9hYUEDYOPNW7nnVBmPKwiDA89MYQ/mF1kti56ia3n3INvcDofLPgznnkTpkpuAZblK4ZS1kjEb+2Zsl1gyRfS8hLmW9+d9H3KE0AVTU/OfKUgEsLo3AXxKGrWRWhHXT/qeQvwQm8vawcG2RMOEzVNKl0u5vm8rCwsZEVhYZpZejAa5brtO9ifonjLdQff/mOQ5XuTynawcg+Np/8M93Axi575HM7w2O6ouCeI77i5+D6Sd9L3qUqpF/OpOOoHKKVCInIp8P+BCVN/s0GVLLT4OsGql8ONcvvA5UfzF4Hbn7zPNJCBLsy+FjATqKrj0eZfnRb2UMAZpaWcUVqaV59q3W5+t3gR6wYGaYlGqHS7ObFXUE1vjtZpX7iW3hmbAKjYeRzVW04ZveYpm47vMtuVrmy4WUReyuctSHPElFLDInKFtZPkykNKAfNVQkE9DOWIwupO9NrFoI88XiASxAz2IMEeMBLg8KLmXok29/JJxpzsEdB1ziwd27obfraRmDE2SSp2reTgsudxDRdRtn/ZaLlyaHg+PB+ck+rDycClwEMTVbQlsLXs+HPgqkNKgmxdi/nmnbkrOVwolxeMOBKLjuUHKQ1Vvhxt6Y3gnXycMF+Ef7mZ2Pp0i000A0ShUrYauM+cieeS+YfyiC3ACqVUzgyErMS10k0et3J+JgnB3Ph9pPmF/G9RClW6BDX/alTZpF73nOiNDbArtJ+2SBdD8SBKaZQ4C5ix10/tfX3k2mkWm+uj4/oKWmKd9MT7iZsJPLqbWk8lDf46pnsqcs1OAe5RSmWm7KQg5+y2ttj80TqmZUIIQlukk7Xdb/Fyx585vm8fF0bC+LIEzBJK0eFwU1h+LMVzr4TCmRl1ImaUjkg3TeFW9oda6Iz1EDGieDQX5e4yZvhqmOOvp9pTgaY0BGFfqIXX+t7mhc51tEW7MG2er5uKj7y1lHMa5+Mwxq0jA7vKe/juaWsYcNs7tgrFNHcJiwvmcWr5cRxTvBhdZZi7Q8D1SqmsomhC8SIiJ1krOzk3TQeNYZ5o+xO/bXmasBEZbbzaNDg2FmVhPEZABAMY0DQO6E7edjrZ73BS5aniEzMv4/iSo9EseT+YCPJG/zs81f4S24Z22xJxBG7NxaLCOZxVsYp9wwf5fdsLRIyJI7WaKJY3V3PZpsXU9xXjMBURZ5ytVZ3c+4H1BN35BQ0ViqMKZnNFzXmsKF02nqj7gVOUUrYxonwY4AA2Aouy1WmJdPDvO3/KjuC+rO04lANd6USzhLB1pXN2xSquqjuffcOt/GTfAxwI/3V2+zsNnVm9JZSGvLQVBtlf2ndI7WhK49Ty4/lcw9X40h3U54CL7XbI5MOAeuBNwHbH365QE7du/R4Dicxc0BHM8FZzVd0F1Hun82DL07zUvT5r3RpvJW3hLswJHHMAt+Zkpq+OCncprZFOBuNBBhNDRPNddz5MWBCYzdfm30DF2D5iAX4EfGG8aZoPAz4J/Mzu2sFwOzdtuZOBeHbiLyyYzTcWfJ4SZzJcHDVjrG5+nN+25L1oZItydyk3NlzNcSVHo5RKLhuaMdoiXfyp8y882fEiw0Z+gcmA7qPaW4FHc9Ma6aQ7Nrk3wBd3UjLspds/TNSR9Kpn+Gr4t4U3pTIhBnxdKfUfqfdOpIQ9ViLWseOvDcSH+Jct36E5nD34Vu+t5ruLbqbUlZ5dFjVj/Hz/QzzR/qdJDXQEVe5y7lpyK9Nc2XM3dweb+LedP6YlkvsIt+VFR/GJmZcxxz8DhWIgEeTJ9hdZ3fwERh6p87O7S/nCKydQEfTTXhDkJyesZ3tlMsI/LzCDO4/6MoWO0UjqkJUn9MBIwUTexfutHR0ZeLDlqZzEd2kuPtNwRQbxsZTmx+ovYn5g1oQDHI8Ch587Fv5TTuIDzAnM4Oa51+PKsbtyRclSvrHwC8z1zxxd5SpyBLiy5jwurT4zr/5c/eYypg8G0E1FzUAB176xfPTaruABfrj3/rTuA/8lIqPnE03EgGvsli27or0Tzt4PlC7nmKLs9nyBI8CNs67CaZPGng0KxVW159Pgq00rN8QkasYZH4yeF2jgrIqTbNsqd5fyxTnX4bFJk9GUxlW1F7CoMHPH7XgUhdOjwaUhH5q1piwIr/dtZn3fptQq04HvjmzgzsoA6+S/k+2uvdC1jniORRddaVxZdz4q+1Z+AOYGGji70vYRtqj1VnHh9NNG/zfF5Kn2l/jK1v/knzZ/i69v/wHr+8b2pelK5/hS2xeY6+ovHdVLdvDobi6vOReHlvvsvVdm7Ucsb06U8PKcfZgp3l3YiPDblqcx0s3oVVaUIeei/FHAjPGFhhg82f7nnJ06qexYZnhz7Hq0oKG4pu4i1nVvoCeee5OeQnFt/YfSnJ01PRu4Z+/9ozN/33Azb/Zt5QdLbmNuIOnUlbkyj26r9lSwqixDrWVgZclS5vhmsD2YPYvjicU7aC0aYnF7BY2VXWyob8mos3VwF6/3bUqdDA7gdhF5OJcImmcdPpeGlnDHhFbCxdVn2JbbvTWFjgCX1EwcAZ/mKuGE0uVpZcHEcIbYSUiCvcNj259iNibp8aXvy0v0KRSz/Lnj/6Zm8vqMg/xq5Vv8ZWYzcS3TfBaENT0bxhfPAk7PxQBbDdkcyb3kWO+rZq4vM6TQFx/kuU77k7zOrTyZKnfug0VWlh6d4eqfVnE8J5W9f5SYmtJYWDArTewcCGfOyIUFszPKsiEfjzofbBxsJJjI8MOuzDUNbEORrZHOnA+6rPosdJuMtE0DjTzc+gwnli3PkL1e3cPltefyo32rSWRZ0jy+9OiMMrfm5rZ5N9Ae7aY10kmJs4g6b9Wo5RMz4zzelm4sOJROZfaDlkZhismrvW/zRv87E9bNB72xAfYON7O0MC2yuiIXA2ztvGA8++4Wl+5iZYl93O61vo0MR9rY3LmWk2vOzbh+ZsVJvNrzlu2A/Q4vM732x/1oSqPaU0G1J3O+PNL6LLtC6esSDs0xPkyQBlNMtg3t5uHWZ9nQv4X4FHnVppi0RjrGM2BaLgbYvnu5rIJzKlZR7MyM2Q3GQ+wI7ufTiS5m7r6PxPTTcYwz/xxK5+P1l7A72ERfIj1Jo9JVTpFz4pPGRmAiPHjwSR44+AfbIF62CLQpJv994FEebXuexBSk1oxHbyzD0PDk0gG2R4LYWRVY+TMXVJ1qe83sfIbb1CAnS5DK7rcx3/waxq77MvKH5gRm8OHas0cjoiOo8JTiUPZzJWEmCI2TrRqKQkfAlohxM85Qwn7DSn9iiGc71hwW4mNFAMZBz8UA253U9VnMy2VFC6jxVNpcEYoT/cwObkc5SsCIY+x5EHNot+1S43mVp2SYsEWOgrSMOIBhI8JP9z3I9Ru/xqc23s43d9xLY3DP6PXTyk+0VbaGmLSE7cMTxY4Car35pfVoCF9JHKDYJs2+rq+IBZ3l6Gb6+Gx2MJu5GLDT2maThjmBelv3/rzKU7I4XgrqPw4FCzHcSQ9WK16AWvxFWwa4dXeGjT6e+AD37LmPR9ueozXSQVesl7U9b3LbtrvoivYC4NFdWZ28Df1bbMWQpjQ+PfNyaj1VaGgoFG7NRZmrZFS0KmClOchnE6180Ozns0Yrp5j9OK0WT9xXz7efOY1/ffYUPrE+3WwucGQcFxTNpQM2WMcvpk1Hj+ZmedEiXuvbmNbwiuIldm0QMsIoM4ov1o1LLyBWtoyuvh009W/hxIoP2N7jGackg4nkNqNURmwN7s64L5gYZsPAFs6uSB4RN91TnpIyPIZNA9sZSgxR6MjUKwsKZvPDZbfTEe1BQ+HTvVZ/TB44+CS/a32eE8wBTneVoKKD/B+znxLivKolLbuVTXX4YskJuritEoepkbB8g2nujCyOUNY3QCnVB2yyu3bB9HRZv7RofgbRRvCHthf5SuMPeLr8XP5QcR7fqljJd8qX8EzXq7YKMmxEeHncesHBcBsxSZefywoXMB4KxWx/fVqJncrtiw/wbMda2/4C+HUfs3x1zPTVUuEuo9Dhp9BRwMfrL8GpOfmpo4awsxRTS475Z1o1UYvN6xqaRgn+Zm0rhhWW0JVOtTvjAODWidzBx6xF+bR6xxQvYlHhXLYO7gJLRtuhO9bL050v0R7pZkcwZUXOGcA9tIeD4Q7qfWMnEiYkwW8OPpHh+h8It9Ee6Wamb8wU/fSMy1FovN67kaA5TImziGvqLmKOb4wBLeEOO7kLwJPtL3JW5arUUPGEcGsuSpyFxCIddIW2s1or4gPKHBU/AK/Xt/DV85/HF3Oyv7R/NE5U66200y+bJ1oP8FrLkRkn4G4e3MGt275HzIxT5CjgO4u+yGx/PQpFwjTYMrSTn+7/LXtC2fODFhfO49sLb8Kne+iPD3Lv3tWs6XnDVj5fUXse19VfklFuiEHMjOPR3WnENsXk5m3fZfO45OFUXDT9dG5ouDIrk+zw0be+REekJ4+a4+6ru4iP1mWkjX46nxWxO4Cv2UVOVzc/zv3Nj4H1spe6SnBqDgbig4TzdOGrPZXM9texcaAxq3mIpSBvnnM9J09biZ5HotYf2l7k3n2rM2JFqXBrLu5acgtz/Zmhk/EQhB1De/nS1v+wjS/lglM5+MHSrzHHnxbbNIEl+TCgwFoTtg2O37P3/gmjo1OJImeAaa5Svjz3k8waty4wgqc7X+bHex+ws7szUOEu4+7Ft1KeqSDB8jPeGNjCb5qfYGeOpINcOKdyFV+Yfe34N60dmJ3XuyciH7FORsnQtILw4MGnuP/AYxi8u9R0hco5Y1Ph1JycWfEBVhQvpdZbRUIMdgztZV3vW6zv25R3OwClzmI+N+sqVpYsw6U5EYTmcDvret/kmfZXaI9O6pjKNBQ6Aty15BY7/2m1Uuqj+TJAWfmi12Wrs75vEz/ccz+dsd5Jd1KhWFGylI/XX8xvDj7J2p4NkyLgVKHIEaDKU0EoMUxrtDNnLlI+cCgHn591tZ0/IsBZSqnn89Y+1gfNXrbWiW0RNmM83vo8T3a8RGd0YkU1ktB0Wc3ZHGclZZkiPN+5hl8eeCRntsXfOhSKi6vP4JMzPpwRWrHOjVuglApOKvFWRIqBF3IxAcsyebt/GxsHGtkfbuFguJ2wEUEpjWJnAXWeKhr8dawsWcYsf52tFdIfH+QP7X/muc5X6IxO/FbVeCs5u2IVtd7pPNTyDNuGdk1maFMKheKcypP5TMOVuO2PZrhDKfUNDinzObmR437g4kndZ4mUyZ3oBgkx2DK4k21Du2kJt9MT7ydqxnBrLqa5SpnuKWdRwVyWFM4bXbAxxGT70B5e7nmdTQPbaQ63kxgXs/HpXuYHGlhWtJA/da2jOZzXyQITQqG4uu4Crqg5L9uqWw9w0si3Dw7paEDrWPhrgXuA/D2Z9wjDRoTBeJCoGUNXCp/DR5GjYNScDSWG+UXTwzzbuSavXKBsmOYu4V9mXcf7S7JmgwjweaXUj0YK3tXZjCIyC7jNYsbh+BjEXxV7Qge4v/n3vN73zqQYUegIcHnNOZxfdSoePedpMH8ELkzNEZ2SwzFFZJl1Vv8n/hE+Dtce6WZ93ybW9LzBztD+jHVhhaLCXcbRRQs4sewYjilehFNNeLz+XuA0pVSaMzHV3w+Ybu0vu8RKZzz08/v/RpAwDQYSQwwbYQwxcGkuSl3FuDXnZPTZa8C1SqmMuMjh+oqSAmYCxwFnWhs8Zv4jMGSSiFhH13xGKWXrzf1ViGGl4dUC860P/Cy2PvZQZW38CFg5SP8on4ANWkHMO4Hncu2WfM9mo/WWuC0GVFrMmGalw1RZWRkjhwZ6rbqulN+6pfhVyg/j/h75X0up60j50a0vbjht2sl7KNZnU3qtZdxXgfuATflsU/27EgcW08bDjgGpv7WUnxGCu1KY6beO6/FYjE5luM/625XShmFljIStMzZ6gQPWEZU9h/sjpEdwBEdwBEdwBEdwBP8Y+B/H/rRn2oZScQAAAABJRU5ErkJggg=="><span class="lb" id="sbLogoName">虎校 LP 管台</span></div>
+  <div class="sb-logo" id="sbLogo" title="Tiger School管台"><span class="mark" id="sbLogoMark">虎</span><img class="mark-img" id="sbLogoImg" alt="Tiger School" src="data:image/png;base64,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"><span class="lb" id="sbLogoName">Tiger School管台</span></div>
   <nav class="sb-nav" id="nav">
     <button class="sb-item on" data-go="dash" data-tip="工作台" aria-label="工作台"><svg class="i" aria-hidden="true"><use href="#i-dash"/></svg><span class="lb">工作台</span></button>
     <button class="sb-item" data-go="stuList" data-tip="学生管理" aria-label="学生管理"><svg class="i" aria-hidden="true"><use href="#i-stu"/></svg><span class="lb">学生管理</span></button>
@@ -4352,7 +4446,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
         <div class="stu-facet-row">
         <div class="lf-row lf-selects">
           <label class="filter-field"><span>学员类型</span><select class="f" id="v11StudentType" data-f="studentType" data-label="学员类型">
-            <option value="">全部学员</option><option value="在读学生" selected>在读学生</option><option value="结课学生">结课学生</option><option value="退费学生">退费学生</option>
+            <option value="">全部学员</option><option value="在读学生" selected>在读学生</option><option value="未付费学员">未付费学员</option><option value="结课学生">结课学生</option><option value="退费学生">退费学生</option>
           </select></label>
           <div class="filter-field"><span id="purchaseLabel">最近一次购课月份</span><div class="purchase-picker" id="purchasePicker"><input type="hidden" class="f" id="stuPurchaseMonth" data-f="purchaseMonth" data-label="最近一次购课月份"><button type="button" class="purchase-trigger" id="purchaseTrigger" aria-labelledby="purchaseLabel purchaseDisplay" aria-expanded="false" aria-controls="purchasePanel"><span id="purchaseDisplay">不限</span><span aria-hidden="true">⌄</span></button><div class="purchase-panel" id="purchasePanel" hidden><div class="purchase-year"><button type="button" aria-label="上一年" onclick="purchaseChangeYear(-1)">‹</button><strong id="purchaseYear"></strong><button type="button" aria-label="下一年" onclick="purchaseChangeYear(1)">›</button></div><div class="purchase-months" id="purchaseMonths"></div><button type="button" class="purchase-clear" onclick="purchaseSelect('')">不限</button></div></div></div>
           <label class="filter-field"><span>服务节点</span><select class="f" data-f="node" data-label="服务节点" aria-label="按服务节点筛选">
@@ -4680,14 +4774,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
         <label class="filter-field"><span>支付方式</span><select class="of" data-f="payType"><option value="">全部支付方式</option><option>赠送</option><option>微信支付</option><option>支付宝</option><option>银行卡</option><option>线下支付</option></select></label>
         <label class="filter-field"><span>订单来源</span><select class="of" data-f="src"><option value="">全部订单来源</option><option>系统赠单</option><option>服务赠送</option><option>活动赠送</option><option>用户自行下单</option><option>客服下单</option><option>Leads代下单</option><option>线下收款</option><option>抖音</option><option>腾讯视频号</option><option>京东商城</option><option>小红书</option></select></label>
         <label class="filter-field"><span>定金单 / 整单</span><select class="of" data-f="depositOrder"><option value="">全部</option><option>定金单</option><option>整单</option></select></label>
-        <label class="filter-field"><span>下单开始日期</span><input class="of" data-f="from" type="date" aria-label="下单开始日期"></label>
-        <label class="filter-field"><span>下单结束日期</span><input class="of" data-f="to" type="date" aria-label="下单结束日期"></label>
+        <div class="lp-list-field dtr-field" data-dtr-scope="order"><span>下单时间 <em>(Beijing)</em></span>
+          <div class="dtr">
+            <button type="button" class="dtr-box dtr-start" data-side="from" aria-label="下单开始日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">开始时间</span></button>
+            <span class="dtr-dash">—</span>
+            <button type="button" class="dtr-box dtr-end" data-side="to" aria-label="下单结束日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">结束时间</span></button>
+            <div class="dtr-panel" hidden>
+              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><input class="dtr-time" type="text" value="00:00:00" aria-label="时间"></div>
+              <div class="dtr-pnav"><button type="button" data-nav="py" aria-label="上一年">«</button><button type="button" data-nav="pm" aria-label="上一月">‹</button><b class="dtr-title"></b><button type="button" data-nav="nm" aria-label="下一月">›</button><button type="button" data-nav="ny" aria-label="下一年">»</button></div>
+              <div class="dtr-week"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i></div>
+              <div class="dtr-grid"></div>
+              <div class="dtr-pfoot"><button type="button" class="dtr-now">此刻</button><button type="button" class="dtr-ok">确定</button></div>
+            </div>
+            <input type="hidden" class="of" data-f="from" aria-label="下单开始日期">
+            <input type="hidden" class="of" data-f="to" aria-label="下单结束日期">
+          </div>
+        </div>
       </div>
       <div class="lp-list-actions"><button class="btn pri" onclick="renderOrderList()"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>查询</button><button class="btn" id="v3OrderMore" aria-controls="v3OrderAdvanced" aria-expanded="false" onclick="toggleFilterPanel('v3OrderAdvanced',this)"><svg class="i s" aria-hidden="true"><use href="#i-filter"/></svg>更多筛选</button><button class="btn lp-list-reset" onclick="resetOrdFilter()"><svg class="i s" aria-hidden="true"><use href="#i-reset"/></svg>重置</button></div>
       <div class="lp-manage-filter-error" id="lpManageFilterError" role="alert"></div>
       <div id="v3OrderChips" class="filter-chips" hidden></div>
     </div>
-    <div class="tbl-scroll"><table class="tbl v3-orders"><colgroup><col style="width:148px"><col style="width:98px"><col style="width:150px"><col style="width:90px"><col style="width:94px"><col style="width:62px"><col style="width:92px"><col style="width:88px"><col style="width:116px"><col style="width:104px"><col style="width:100px"></colgroup><thead><tr><th>订单</th><th>学员</th><th>商品与数量</th><th class="num">原价 / 实付</th><th>订单状态</th><th>支付信息</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="ordTbody"></tbody></table></div>
+    <div class="tbl-scroll"><table class="tbl v3-orders"><colgroup><col style="width:146px"><col style="width:96px"><col style="width:148px"><col style="width:88px"><col style="width:92px"><col style="width:61px"><col style="width:90px"><col style="width:86px"><col style="width:114px"><col style="width:103px"><col style="width:104px"></colgroup><thead><tr><th>订单</th><th>学员</th><th>商品与数量</th><th class="num">原价 / 实付</th><th>订单状态</th><th>支付信息</th><th>下单时间</th><th>操作</th></tr></thead><tbody id="ordTbody"></tbody></table></div>
     <div class="lp-pager" id="v3OrderPagination"></div>
   </div>
 </section>
@@ -4704,13 +4812,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
     <div class="filter-chips" id="lpTeacherChips" hidden></div>
   </div>
   <div style="padding:0 18px 18px">
-    <div class="tbl-scroll"><table class="tbl tbl-tea"><colgroup><col style="width:110px"><col style="width:135px"><col style="width:190px"><col style="width:60px"><col style="width:50px"><col style="width:115px"><col style="width:95px"><col style="width:70px"><col style="width:100px"><col style="width:105px"><col style="width:88px"><col style="width:70px"></colgroup>
+    <div class="tbl-scroll"><table class="tbl tbl-tea"><colgroup><col style="width:104px"><col style="width:128px"><col style="width:180px"><col style="width:57px"><col style="width:47px"><col style="width:109px"><col style="width:90px"><col style="width:66px"><col style="width:95px"><col style="width:100px"><col style="width:84px"><col style="width:66px"></colgroup>
       <thead><tr>
-        <th style="width:96px">外教ID</th><th style="width:122px">展示名称</th><th style="width:168px">真实姓名</th>
-        <th style="width:76px">头像</th><th style="width:56px">性别</th><th style="width:118px">证书级别</th>
-        <th style="width:104px">国家</th><th style="width:66px" title="教龄：平台在册教学年限">教龄</th>
-        <th style="width:96px" title="学生黑名单：被该学生家长拉黑的次数">学生黑名单</th><th style="width:110px" title="全局黑/灰名单：平台级标记">全局黑/灰名单</th>
-        <th class="num" style="width:84px" title="名下未关闭的学生投诉工单数">投诉工单</th><th style="width:92px">操作</th>
+        <th style="width:104px">外教ID</th><th style="width:128px">展示名称</th><th style="width:180px">真实姓名</th>
+        <th style="width:57px">头像</th><th style="width:47px">性别</th><th style="width:109px">证书级别</th>
+        <th style="width:90px">国家</th><th style="width:66px" title="教龄：平台在册教学年限">教龄</th>
+        <th style="width:95px" title="学生黑名单：被该学生家长拉黑的次数">学生黑名单</th><th style="width:100px" title="全局黑/灰名单：平台级标记">全局黑/灰名单</th>
+        <th class="num" style="width:84px" title="名下未关闭的学生投诉工单数">投诉工单</th><th style="width:66px">操作</th>
       </tr></thead>
       <tbody id="teaTbody"></tbody>
     </table></div>
@@ -4730,9 +4838,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
   <div class="card">
     <div class="card-bd tight">
       <div class="filters lp-list-filters" id="lpCourseFilters">
-        <div class="lp-search-grid"><label class="lp-list-field"><span>课程ID</span><input class="cf" data-f="cid" id="ckw" type="search" placeholder="输入完整课程ID" aria-label="课程ID"></label><label class="lp-list-field"><span>学员 SID</span><input class="cf" data-f="sid" id="csid" type="search" placeholder="输入完整 SID" aria-label="学员 SID"></label><label class="lp-list-field"><span>家长 PID</span><input class="cf" data-f="pid" id="cpid" type="search" placeholder="输入完整 PID" aria-label="家长 PID"></label><label class="lp-list-field"><span>家长手机号</span><input class="cf" data-f="phone" id="cphone" type="search" placeholder="输入完整手机号" aria-label="家长手机号" inputmode="tel" autocomplete="off"></label></div>
-        <div class="lp-course-selects"><label class="lp-list-field"><span>上课时间</span><select class="cf" data-f="range" aria-label="上课时间"><option value="">全部时间</option><option value="today">今日</option><option value="week">本周</option><option value="month">本月</option></select></label><label class="lp-list-field"><span>课程状态</span><select class="cf" data-f="status" aria-label="课程状态"><option value="">全部课程状态</option></select></label><label class="lp-list-field"><span>约课人</span><select class="cf" data-f="by" aria-label="约课人"><option value="">全部约课人</option></select></label></div>
-        <div class="lp-list-advanced" id="lpCourseAdvanced" hidden><label class="lp-list-field"><span>外教ID</span><input class="cf" data-f="tid" type="search" placeholder="输入完整外教ID" aria-label="外教ID"></label><label class="lp-list-field"><span>外教姓名</span><input class="cf" data-f="teacher" type="search" placeholder="支持关键词" aria-label="外教姓名"></label><label class="lp-list-field"><span>学员姓名</span><input class="cf" data-f="student" type="search" placeholder="中文名或英文名" aria-label="学员姓名"></label><label class="lp-list-field"><span>课标</span><input class="cf" data-f="level" type="search" placeholder="支持关键词" aria-label="课标"></label><label class="lp-list-field"><span>上课开始日期</span><input class="cf" data-f="from" type="date" placeholder="" aria-label="上课开始日期"></label><label class="lp-list-field"><span>上课结束日期</span><input class="cf" data-f="to" type="date" placeholder="" aria-label="上课结束日期"></label></div>
+        <div class="lp-search-grid"><label class="lp-list-field"><span>课程ID</span><input class="cf" data-f="cid" id="ckw" type="search" placeholder="输入完整课程ID" aria-label="课程ID"></label><label class="lp-list-field"><span>学员 SID</span><input class="cf" data-f="sid" id="csid" type="search" placeholder="输入完整 SID" aria-label="学员 SID"></label><label class="lp-list-field"><span>家长 PID</span><input class="cf" data-f="pid" id="cpid" type="search" placeholder="输入完整 PID" aria-label="家长 PID"></label><label class="lp-list-field"><span>家长手机号</span><input class="cf" data-f="phone" id="cphone" type="search" placeholder="输入完整手机号" aria-label="家长手机号" inputmode="tel" autocomplete="off"></label><select class="cf" data-f="range" aria-label="上课时间" style="display:none"><option value="">全部时间</option><option value="today">今日</option><option value="week">本周</option><option value="month">本月</option></select></div>
+        <div class="lp-list-advanced" id="lpCourseAdvanced" hidden><label class="lp-list-field"><span>外教ID</span><input class="cf" data-f="tid" type="search" placeholder="输入完整外教ID" aria-label="外教ID"></label><label class="lp-list-field"><span>外教姓名</span><input class="cf" data-f="teacher" type="search" placeholder="支持关键词" aria-label="外教姓名"></label><label class="lp-list-field"><span>学员姓名</span><input class="cf" data-f="student" type="search" placeholder="中文名或英文名" aria-label="学员姓名"></label><label class="lp-list-field"><span>课标</span><input class="cf" data-f="level" type="search" placeholder="支持关键词" aria-label="课标"></label><label class="lp-list-field"><span>课程状态</span><select class="cf" data-f="status" aria-label="课程状态"><option value="">全部课程状态</option></select></label><div class="lp-list-field dtr-field dtr-with-quick" data-dtr-scope="course"><span>上课时间 <em>(Beijing)</em></span>
+          <div class="dtr">
+            <button type="button" class="dtr-box dtr-start" data-side="from" aria-label="上课开始日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">开始时间</span></button>
+            <span class="dtr-dash">—</span>
+            <button type="button" class="dtr-box dtr-end" data-side="to" aria-label="上课结束日期"><svg class="dtr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dtr-text">结束时间</span></button>
+            <div class="dtr-quick"><button type="button" data-quick="cur">当前时段</button><button type="button" data-quick="prev">上个时段</button><button type="button" data-quick="next">下个时段</button></div>
+            <div class="dtr-panel" hidden>
+              <div class="dtr-ptop"><input class="dtr-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" aria-label="日期"><input class="dtr-time" type="text" value="00:00:00" aria-label="时间"></div>
+              <div class="dtr-pnav"><button type="button" data-nav="py" aria-label="上一年">«</button><button type="button" data-nav="pm" aria-label="上一月">‹</button><b class="dtr-title"></b><button type="button" data-nav="nm" aria-label="下一月">›</button><button type="button" data-nav="ny" aria-label="下一年">»</button></div>
+              <div class="dtr-week"><i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i></div>
+              <div class="dtr-grid"></div>
+              <div class="dtr-pfoot"><button type="button" class="dtr-now">此刻</button><button type="button" class="dtr-ok">确定</button></div>
+            </div>
+            <input type="hidden" class="cf" data-f="from" aria-label="上课开始日期">
+            <input type="hidden" class="cf" data-f="to" aria-label="上课结束日期">
+          </div>
+        </div></div>
         <div class="lp-list-actions"><button class="btn pri" onclick="renderCourses()"><svg class="i s" aria-hidden="true"><use href="#i-search"/></svg>查询</button><button class="btn" id="lpCourseMore" aria-controls="lpCourseAdvanced" aria-expanded="false" onclick="toggleFilterPanel('lpCourseAdvanced',this)"><svg class="i s" aria-hidden="true"><use href="#i-filter"/></svg>更多筛选</button><button class="btn lp-list-reset" onclick="resetCourseFilter()"><svg class="i s" aria-hidden="true"><use href="#i-reset"/></svg>重置</button></div>
         <div id="lpCourseFilterError" class="lp-manage-filter-error" role="alert"></div>
         <div class="filter-chips" id="lpCourseChips" hidden></div>
@@ -4869,7 +4992,15 @@ const STUDENTS = [
  {id:'315502',name:'Elsa',en:'Elsa',birthday:'2016-01-14',age:'10岁',gender:'女',grade:'四年级',school:'中关村三小',lexile:'690L',
   lp:'王娟',cc:'刘岩',course:'原版英语课（2-6）',next:'OW-L5-U1-LC2-1',pid:'364133',pname:'Elsa妈妈',
   remain:19,paid:15,gift:4,bookedTo:'—',bookedPending:0,cover:11,mDone:3,mShould:12,last:'10-05',
-  weeks:'1·0·0·1',miss:'0·1·0·0',freq:'2.2节/月',total:96,learned:77,valid:'2027-01-31',task:'待首课',taskState:'进行中'}
+  weeks:'1·0·0·1',miss:'0·1·0·0',freq:'2.2节/月',total:96,learned:77,valid:'2027-01-31',task:'待首课',taskState:'进行中'},
+ {id:'315601',name:'Lucas',en:'Lucas',birthday:'2017-11-03',age:'9岁',gender:'男',grade:'三年级',school:'海淀外国语',lexile:'—',
+  lp:'王娟',cc:'温晓旭',course:'试听已完成 · 未购课',next:'—',pid:'364201',pname:'Lucas妈妈',
+  remain:0,paid:0,gift:0,bookedTo:'—',bookedPending:0,cover:0,mDone:0,mShould:0,last:'10-16',
+  weeks:'—',miss:'—',freq:'—',total:0,learned:0,valid:'—',task:'',taskState:'',enrollmentStatus:'未付费学员'},
+ {id:'315622',name:'Amy',en:'Amy',birthday:'2019-05-22',age:'7岁',gender:'女',grade:'一年级',school:'北大附小',lexile:'—',
+  lp:'王娟',cc:'刘岩',course:'注册建档 · 未购课',next:'—',pid:'364202',pname:'Amy妈妈',
+  remain:0,paid:0,gift:0,bookedTo:'—',bookedPending:0,cover:0,mDone:0,mShould:0,last:'10-12',
+  weeks:'—',miss:'—',freq:'—',total:0,learned:0,valid:'—',task:'',taskState:'',enrollmentStatus:'未付费学员'}
 ];
 const PARENTS = [
  {pid:'363454',name:'王芳',nick:'Olivia妈妈',note:'59810644 Olivia Mom',phone:'86-137****9286',remain:32,pay:'2026-09-20',login:'2026-09-28 21:35',channel:'BD-分销',src:'APP-华为-官方',ref:2,kids:['315014'],memo:'',registered:'2025-06-03',lexileRemaining:2,loginEmail:'olivia.parent@example.com',tags:'高频续费 · 活跃'},
@@ -4880,7 +5011,9 @@ const PARENTS = [
  {pid:'363902',name:'刘女士',nick:'Henry妈妈',note:'59810649 henry',phone:'86-133****9042',remain:8,pay:'2026-03-11',login:'2026-10-06 19:22',channel:'转介绍',src:'APP-小米-官方',ref:1,kids:['315340'],memo:'外婆 135****7720',registered:'2024-10-05',tags:'低课时 · 续费跟进'},
  {pid:'364015',name:'孙女士',nick:'Tina妈妈',note:'59810650 tina',phone:'86-188****5577',remain:30,pay:'2026-07-07',login:'2026-10-18 21:14',channel:'自然流量',src:'小程序-微信',ref:0,kids:['315411'],memo:'',registered:'2025-07-29'},
  {pid:'364088',name:'张女士',nick:'Mason妈妈',note:'59810651 mason',phone:'86-186****3321',remain:46,pay:'2026-09-28',login:'2026-10-20 10:02',channel:'BD-分销',src:'APP-华为-官方',ref:0,kids:['315466'],memo:'',registered:'2026-02-17'},
- {pid:'364133',name:'黄女士',nick:'Elsa妈妈',note:'59810652 elsa',phone:'86-159****8802',remain:19,pay:'2026-02-14',login:'2026-10-05 16:48',channel:'活动裂变',src:'H5-开学季',ref:1,kids:['315502'],memo:'',registered:'2024-09-11'}
+ {pid:'364133',name:'黄女士',nick:'Elsa妈妈',note:'59810652 elsa',phone:'86-159****8802',remain:19,pay:'2026-02-14',login:'2026-10-05 16:48',channel:'活动裂变',src:'H5-开学季',ref:1,kids:['315502'],memo:'',registered:'2024-09-11'},
+  {pid:'364201',name:'吴女士',nick:'Lucas妈妈',note:'59810653 lucas',phone:'86-152****4418',remain:0,pay:'—',login:'2026-10-16 19:08',channel:'转介绍',src:'小程序-微信',ref:1,kids:['315601'],memo:'试听已完成，未购课',registered:'2026-10-09',wxStatus:'未绑定',tags:'试听未转化'},
+  {pid:'364202',name:'郑女士',nick:'Amy妈妈',note:'59810654 amy',phone:'86-131****7620',remain:0,pay:'—',login:'2026-10-12 11:26',channel:'自然流量',src:'APP-苹果-官方',ref:0,kids:['315622'],memo:'注册未购课',registered:'2026-10-12',wxStatus:'未绑定',tags:'注册未购课'}
 ];
 PARENTS.forEach(p=>{
   p.name=p.name||'未填写';
@@ -4914,10 +5047,19 @@ const ST = {
   cancel:{c:'s-cancel',t:'学生取消',tag:'gray'}, teacher:{c:'s-cancel',t:'老师取消',tag:'gray'}
 };
 const WEEK=['一','二','三','四','五','六','日'];
+/* 服务节点倒计时基准：页面打开这一刻；dueIn 为相对基准的毫秒偏移（负数=已超时） */
+const SN_BASE_TS=Date.now();
 const TASKS=[
- {type:'待首通',title:'首次联系家长，确认课程与服务安排',state:'已超时',time:'已超时 4 天',trig:'09-24 10:12 节点触发',prio:true,guide:'首通话术',ops:['外呼','查看指南']},
- {type:'问题课程',title:'学生缺席，需安抚家长并重新约课',state:'进行中',time:'剩余 8 小时',trig:'10-19 21:30 节点触发',prio:false,guide:'问题课程话术',ops:['外呼','重新约课']},
- {type:'月度回访',title:'本周期月度回访尚未完成，需联系家长了解学习进展',state:'进行中',time:'剩余 2 天',trig:'10-18 09:00 节点触发',prio:false,guide:'月度回访话术',ops:['外呼','留 Follow']}];
+ {type:'待首通',title:'首次联系家长，确认课程与服务安排',state:'已超时',time:'已超时 4 天',dueIn:-4*86400000,trig:'09-24 10:12 节点触发',prio:true,guide:'首通话术',ops:['外呼','查看指南']},
+ {type:'问题课程',title:'学生缺席，需安抚家长并重新约课',state:'进行中',time:'剩余 8 小时',dueIn:8*3600000,trig:'10-19 21:30 节点触发',prio:false,guide:'问题课程话术',ops:['外呼','重新约课']},
+ {type:'月度回访',title:'本周期月度回访尚未完成，需联系家长了解学习进展',state:'进行中',time:'剩余 2 天',dueIn:2*86400000,trig:'10-18 09:00 节点触发',prio:false,guide:'月度回访话术',ops:['外呼','留 Follow']}];
+/* 多节点示例学员：同一学员身上并存多个服务节点（如「课包到期 + 首单元」），按到期先后排列 */
+const SN_EXTRA={
+ '315411':[
+  {type:'首单元',state:'进行中',urgent:false,dueIn:(2*3600+53*60+5)*1000},
+  {type:'课包到期',state:'进行中',urgent:false,dueIn:(5*86400+2*3600+55*60+35)*1000}
+ ]
+};
 const TASKS_DONE=[
  {type:'首课',title:'首次正常完课后 24 小时内做首课回访',state:'已完成',time:'10-05 21:10 完成',trig:'10-05 20:30 节点触发',prio:false,guide:'—',ops:['查看记录']},
  {type:'CF03',title:'累计完课 3 节，确认课频与老师是否合适',state:'已完成',time:'09-28 15:40 完成',trig:'09-27 09:00 节点触发',prio:false,guide:'—',ops:['查看记录']},
@@ -4938,7 +5080,8 @@ const COURSES_ALL=[
  {lv:'OW-L5-U2-LC4-1',cid:'C90512',te:'Ryan',tid:'T6510',sid:'315233',sname:'Kevin',time:'10-29 20:30 周四',st:'booked',by:'系统',pre:0,book:0,word:0,rev:0,home:0},
  {lv:'OW-L2-U4-LC2-1',cid:'C90421',te:'Marcus',tid:'T6118',sid:'315287',sname:'Nora',time:'10-18 19:00 周日',st:'noshow',by:'家长',pre:1,book:0,word:0,rev:0,home:0},
  {lv:'OW-L2-U4-LC1-2',cid:'C90419',te:'Nathan',tid:'T6402',sid:'315287',sname:'Nora',time:'10-15 19:00 周四',st:'done',by:'系统',pre:1,book:1,word:1,rev:0,home:1},
- {lv:'OW-L6-U1-LC1-1',cid:'C90311',te:'Estelle',tid:'T6033',sid:'315340',sname:'Henry',time:'10-29 20:00 周四',st:'booked',by:'LP',pre:0,book:0,word:0,rev:0,home:0}];
+ {lv:'OW-L6-U1-LC1-1',cid:'C90311',te:'Estelle',tid:'T6033',sid:'315340',sname:'Henry',time:'10-29 20:00 周四',st:'booked',by:'LP',pre:0,book:0,word:0,rev:0,home:0},
+ {lv:'OW-L2-U3-LC1-3',cid:'C90890',te:'Marcus',tid:'T6118',sid:'315014',sname:'Olivia',time:'10-26 11:00 周一',st:'booked',by:'LP',pre:0,book:0,word:0,rev:0,home:0,dur:50}];
 const ORDERS=[
  {id:'88201',no:'ORD20260630001',sid:'315014',hours:'48',hourType:'主修课',saleType:'正价',goods:'OW-48课时包',num:48,
   src:'管台下单',split:'主单',st:'支付完成',rr:'',rn:'',p0:'¥1,280',p1:'¥1,180',paid:'¥1,180',payType:'微信支付',
@@ -4996,11 +5139,61 @@ let curStu=STUDENTS[0], curPid='363454', curOrder=ORDERS[0];
 const $=id=>document.getElementById(id);
 
 /* ==================== 学生管理 · 列表 ==================== */
-function taskTag(s){
-  /* 颜色只表达风险，不表达类别：超时 = 红，其余中性 */
-  const over=s.taskState==='已超时';
-  return `<span class="tag${over?' r':''}">${serviceNodeName(s.task)}${over?' · 超时':''}</span>`;
+/* ---------- 待办服务节点：列表只展示最急一条 + 剩余节点数悬浮展开 ---------- */
+function snParts(ms){
+  const neg=ms<0;let sec=Math.floor(Math.abs(ms)/1000);
+  const d=Math.floor(sec/86400);sec-=d*86400;
+  const h=Math.floor(sec/3600);sec-=h*3600;
+  const m=Math.floor(sec/60);sec-=m*60;
+  return {neg,d,h,m,s:sec};
 }
+function snFmtRemain(ms){const p=snParts(ms);if(p.neg)return '已超时';const z=n=>String(n).padStart(2,'0');return (p.d>0?p.d+'天':'')+z(p.h)+':'+z(p.m)+':'+z(p.s)}
+function snNodes(s){return buildTodo(s).filter(n=>typeof n.dueTs==='number').sort((a,b)=>a.dueTs-b.dueTs)}
+function snCdHTML(n){const ts=n.dueTs,c=n.urgent||ts<Date.now()?' r':'';
+  return `<span class="sn-cd${c}" data-due-ts="${ts}">${v3E(snFmtRemain(ts-Date.now()))}</span>`;
+}
+function snActiveFilter(){const el=document.querySelector('#stuFilters .f[data-f="node"]');return el?el.value:''}
+function taskTag(s,applyNodeFilter){
+  /* 颜色只表达风险，不表达类别：超时 = 红，其余中性 */
+  const all=snNodes(s);
+  if(!all.length)return '<span class="sn-empty">—</span>';
+  const sel=applyNodeFilter?snActiveFilter():'';
+  const pick=sel?all.find(n=>n.type===sel):null;
+  const primary=pick||all[0],extra=all.length-1;
+  const hover=extra>0?` onmouseenter="snPopShow(event,'${s.id}')" onmouseleave="snPopHide()"`:'';
+  const over=primary.urgent||primary.dueTs<Date.now();
+  return `<div class="sn-cell"${hover} onclick="event.stopPropagation();openStuNodeTab('${s.id}')" title="查看 ${v3E(s.name)} 的服务节点">
+    <span class="sn-pill${over?' r':''}"><span class="sn-name">${v3E(primary.type)}</span>${snCdHTML(primary)}</span>
+    ${extra>0?`<span class="sn-more" title="另有 ${extra} 个服务节点">+${extra}</span>`:''}
+  </div>`;
+}
+let snPopTimer=null;
+function snPopHide(){clearTimeout(snPopTimer);snPopTimer=setTimeout(()=>{const p=document.getElementById('snPop');if(p)p.style.display='none'},150)}
+function snPopHideNow(){clearTimeout(snPopTimer);const p=document.getElementById('snPop');if(p)p.style.display='none'}
+function snPopShow(e,sid){
+  clearTimeout(snPopTimer);
+  const s=STUDENTS.find(x=>x.id===sid);if(!s)return;
+  const nodes=snNodes(s);
+  let pop=document.getElementById('snPop');
+  if(!pop){
+    pop=document.createElement('div');pop.id='snPop';pop.className='sn-pop';
+    pop.addEventListener('mouseenter',()=>clearTimeout(snPopTimer));
+    pop.addEventListener('mouseleave',snPopHide);
+    document.body.appendChild(pop);
+  }
+  pop.innerHTML=`<div class="sn-pop-hd"><span>待办服务节点</span><span class="sn-pop-n">${nodes.length} 个 · 按到期先后</span></div>`+
+    nodes.map(n=>`<button type="button" class="sn-pop-item" onclick="snPopHideNow();openStuNodeTab('${v3E(sid)}')"><span class="sn-tag${n.urgent||n.dueTs<Date.now()?' r':''}">${v3E(n.type)}</span>${snCdHTML(n,true)}<span class="sn-pop-go">→</span></button>`).join('')+
+    `<div class="sn-pop-ft"><button type="button" class="sn-pop-link" onclick="snPopHideNow();openStuNodeTab('${v3E(sid)}')">查看该学员服务节点</button></div>`;
+  pop.style.display='block';
+  const r=e.currentTarget.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  let left=r.left,top=r.bottom+8;
+  if(left+w>window.innerWidth-12)left=window.innerWidth-w-12;
+  if(left<12)left=12;
+  if(top+h>window.innerHeight-12)top=Math.max(12,r.top-h-8);
+  pop.style.left=left+'px';pop.style.top=top+'px';
+}
+function snTick(){document.querySelectorAll('[data-due-ts]').forEach(el=>{const ts=Number(el.getAttribute('data-due-ts'));if(!isFinite(ts))return;const ms=ts-Date.now();el.textContent=snFmtRemain(ms);el.classList.toggle('r',ms<0)})}
+setInterval(snTick,1000);
 function serviceNodeName(value){return ({'待首通':'首通','待首课':'首课'})[value]||value||'—'}
 function toggleFilterPanel(id,btn){
   const panel=$(id);if(!panel)return;
@@ -5147,12 +5340,12 @@ function getFilteredStudents(){
     if(f.phone){const q=f.phone.replace(/\D/g,'');if(!q||!phoneText.split(/\s+/).some(x=>x.replace(/\D/g,'').includes(q)))return false;}
     if(f.studentType&&v11StudentType(s)!==f.studentType)return false;
     if(purchaseMonths&&(purchaseMonths.get(s.id)||'none')!==f.purchaseMonth)return false;
-    if(f.node&&serviceNodeName(s.task)!==f.node)return false;
+    if(f.node&&!snNodes(s).some(n=>n.type===f.node))return false;
     if(f.remain==='low'&&s.remain>15)return false;
     if(f.remain==='mid'&&(s.remain<=15||s.remain>=30))return false;
     if(f.remain==='30to60'&&(s.remain<30||s.remain>60))return false;
     if(f.remain==='high'&&s.remain<=60)return false;
-    if(f.nodeState&&s.taskState!==f.nodeState)return false;
+    if(f.nodeState&&!snNodes(s).some(n=>f.nodeState==='已超时'?n.state==='已超时':n.state!=='已超时'))return false;
     if(f.consumption==='low'&&s.mDone/s.mShould>=0.5)return false;
     if(f.consumption==='normal'&&s.mDone/s.mShould<0.5)return false;
     if(f.follow==='stale'&&s.cover<7)return false;
@@ -5208,7 +5401,7 @@ function downloadCsv(filename,headers,rows){
 function exportStudentList(){
   const rows=getFilteredStudents();
   downloadCsv('学员列表.csv',['SID','学生英文名','年龄','PID','家长手机号','课程','下次课标','总课时','剩余课时','有效期','已约待上','本月课消','最近跟进距今','服务节点'],
-    rows.map(s=>{const p=PARENTS.find(x=>x.pid===s.pid)||{};return [s.id,s.en||s.name,s.age,s.pid,p.phone||'',s.course,s.next,s.total,s.remain,s.valid,s.bookedPending,`${s.mDone}/${s.mShould}`,`${s.cover} 天`,serviceNodeName(s.task)]}));
+    rows.map(s=>{const p=PARENTS.find(x=>x.pid===s.pid)||{};return [s.id,s.en||s.name,s.age,s.pid,p.phone||'',s.course,s.next,s.total,s.remain,s.valid,s.bookedPending,`${s.mDone}/${s.mShould}`,`${s.cover} 天`,snNodes(s).map(n=>n.type).join('/')||'—']}));
   toast(`已导出 ${rows.length} 位学员`);
 }
 function resetFilter(){document.querySelectorAll('#stuFilters .f').forEach(s=>s.value='');$('v11StudentType').value='在读学生';stuPage=1;renderList()}
@@ -5633,22 +5826,25 @@ const TASK_DEF={
 /* 每个节点都带全：类型 / 标题 / 状态 / 截止或超时 / 触发时间 / 操作指南 / 操作 */
 function buildTodo(s){
   const out=[];
-  const add=(type,title,state,due,trig,guide,ops,urgent)=>{
+  const add=(type,title,state,due,trig,guide,ops,urgent,dueTs)=>{
     const def=TASK_DEF[type]||TASK_DEF['月度回访'];
     const nodeType=def.type;
     out.push({key:s.id+'|'+nodeType,type:nodeType,title:title||def.title,
-      state:state||'进行中',due:due||'—',trig:trig||def.trig,
+      state:state||'进行中',due:due||'—',dueTs:typeof dueTs==='number'?dueTs:null,trig:trig||def.trig,
       guide:guide||def.guide,ops:ops||def.ops,urgent:!!urgent});
   };
   /* 当前示例学员的服务节点明细；其他学员按其当前节点数据展示。 */
   if(s.id==='315014'){
-    TASKS.forEach(t=>add(t.type,t.title,t.state,t.time,t.trig,t.guide,t.ops,t.prio));
-  }else{
+    TASKS.forEach(t=>add(t.type,t.title,t.state,t.time,t.trig,t.guide,t.ops,t.prio,SN_BASE_TS+(t.dueIn||0)));
+  }else if(SN_EXTRA[s.id]){
+    SN_EXTRA[s.id].forEach(t=>add(t.type,t.title,t.state,'',t.trig,t.guide,t.ops,t.urgent,SN_BASE_TS+(t.dueIn||0)));
+  }else if(s.task){
     const d=TASK_DEF[s.task]||TASK_DEF['月度回访'];
     const over=s.taskState==='已超时';
+    const days=over?-Math.max(1,s.cover):Math.max(1,7-s.cover);
     add(s.task,d.title,over?'已超时':'进行中',
       over?`已超时 ${Math.max(1,s.cover)} 天`:`剩余 ${Math.max(1,7-s.cover)} 天`,
-      d.trig,d.guide,d.ops,over);
+      d.trig,d.guide,d.ops,over,SN_BASE_TS+days*86400000);
   }
   return out.filter(t=>!TASK_DONE[t.key]);
 }
@@ -6451,7 +6647,7 @@ function orderRows(list){
     <td style="text-align:right;white-space:nowrap"><button class="btn xs" onclick="openOrder('${o.no}')">详情</button>
       <button class="btn xs" onclick="toast('发起退款')"><svg class="i s" aria-hidden="true"><use href="#i-refund"/></svg>退款</button></td></tr>`).join('');
 }
-function renderOrderList(){
+function renderOrderList(){if(typeof dtrSync==='function')dtrSync();
   const kw=($('okw').value||'').trim().toLowerCase();
   const f={};document.querySelectorAll('.of').forEach(s=>f[s.dataset.f]=s.value);
   const rows=ORDERS.filter(o=>{
@@ -6586,7 +6782,7 @@ function couPaginate(rows,sig){
 }
 function couGo(p){couPage=p;renderCourses()}
 function couSize(v){couPageSize=Number(v)||10;couPage=1;renderCourses()}
-function renderCourses(){
+function renderCourses(){if(typeof dtrSync==='function')dtrSync();
   const kw=($('ckw').value||'').trim().toLowerCase();
   const f={};document.querySelectorAll('.cf').forEach(s=>f[s.dataset.f]=s.value);
   let rows=COURSES_ALL.filter(c=>{
@@ -6672,7 +6868,7 @@ function v3Qty(o){return o.type==='课时数量'?`${o.num} 节`:/请假|休学/.
 function v3OrderSummary(list){return `<div class="v3-mini"><span>匹配订单</span><strong>${list.length}<small>笔</small></strong></div><div class="v3-mini"><span>成交金额合计</span><strong>${v3Money(list.reduce((a,o)=>a+v3Num(o.p1),0))}</strong><em>含待支付、已取消订单</em></div><div class="v3-mini"><span>累计实付合计</span><strong>${v3Money(list.reduce((a,o)=>a+v3Num(o.paid),0))}</strong><em>未扣除退款，不作为净收入</em></div><div class="v3-mini"><span>待支付 / 退费中</span><strong>${list.filter(o=>o.st==='待支付').length}<small>/</small> ${list.filter(o=>o.st==='退款中').length}<small>笔</small></strong></div>`}
 function v3FilteredOrders(){const q=$('okw').value.trim().toLowerCase(),f={};document.querySelectorAll('#view-ordList .of').forEach(el=>f[el.dataset.f]=el.value);return ORDERS.filter(o=>{const st=STUDENTS.find(s=>s.id===o.sid)||{};return (!q||[o.no,o.id,o.sid,st.pid,st.name,o.goods].join(' ').toLowerCase().includes(q))&&['st','type','src','org','payType','saleType'].every(k=>!f[k]||o[k]===f[k])&&(!f.from||v3Date(o.ct)>=f.from)&&(!f.to||v3Date(o.ct)<=f.to)})}
 function orderRows(list,withStudent=true){return list.map(o=>{const s=STUDENTS.find(x=>x.id===o.sid);return `<tr><td><div class="v3-cell"><button class="v3-link" onclick="openOrder('${o.no}')">${v3E(o.no)}</button><small>ID ${o.id}${o.main&&o.main!=='—'?` · 关联主单 ${o.main}`:''}</small></div></td>${withStudent?`<td><div class="v3-cell"><button class="v3-link" onclick="openStu('${o.sid}')">${v3E(s?s.name:o.sid)}</button><small>SID ${o.sid}</small></div></td>`:''}<td><div class="v3-cell"><span class="v3-product">${v3E(o.goods)}</span><div class="v3-pillrow"><span class="tag gray">${v3E(o.type)}</span><small>${v3Qty(o)}</small></div></div></td><td class="num"><div class="v3-cell"><span class="v3-amount">${v3E(o.p0)}</span><small>实付 ${v3E(o.paid)}</small></div></td><td>${v3Status(o.st)}</td><td><div class="v3-cell"><span>${v3E(o.payType)}</span><small>${v3Date(o.pt)}${v3Time(o.pt)?'<br>'+v3Time(o.pt):''}</small></div></td><td><div class="v3-cell"><span>${v3Date(o.ct)}</span><small>${v3Time(o.ct)}</small></div></td><td><button class="btn xs" onclick="openOrder('${o.no}')">详情</button></td></tr>`}).join('')}
-function renderOrderList(){const list=v3FilteredOrders(),max=Math.max(1,Math.ceil(list.length/V3.orderSize));V3.orderPage=Math.min(Math.max(1,V3.orderPage),max);const start=(V3.orderPage-1)*V3.orderSize;$('ordTbody').innerHTML=list.length?orderRows(list.slice(start,start+V3.orderSize)):`<tr><td colspan="8">${v3Empty('没有符合条件的订单','调整筛选条件，或点击重置。')}</td></tr>`;$('v3OrderPagination').innerHTML=`<span>共 ${list.length} 笔${list.length?` · 显示 ${start+1}–${Math.min(start+V3.orderSize,list.length)}`:''}</span><div class="row"><span>每页</span><select aria-label="每页订单数" onchange="V3.orderSize=Number(this.value);V3.orderPage=1;renderOrderList()">${[5,10,20].map(n=>`<option ${n===V3.orderSize?'selected':''}>${n}</option>`).join('')}</select><button class="btn" ${V3.orderPage===1?'disabled':''} onclick="V3.orderPage--;renderOrderList()">上一页</button><span style="padding:0 7px">${V3.orderPage} / ${max}</span><button class="btn" ${V3.orderPage===max?'disabled':''} onclick="V3.orderPage++;renderOrderList()">下一页</button></div>`;const chips=[...document.querySelectorAll('#view-ordList .of')].filter(e=>e.value);$('v3OrderChips').hidden=!chips.length;$('v3OrderChips').innerHTML=chips.map(e=>`<button class="filter-chip" onclick="v3ClearOrderFilter('${e.dataset.f}')">${v3E(e.closest('label')?.querySelector('span')?.textContent||e.getAttribute('aria-label'))}：${v3E(e.value)} ×</button>`).join('')}
+function renderOrderList(){if(typeof dtrSync==='function')dtrSync();const list=v3FilteredOrders(),max=Math.max(1,Math.ceil(list.length/V3.orderSize));V3.orderPage=Math.min(Math.max(1,V3.orderPage),max);const start=(V3.orderPage-1)*V3.orderSize;$('ordTbody').innerHTML=list.length?orderRows(list.slice(start,start+V3.orderSize)):`<tr><td colspan="8">${v3Empty('没有符合条件的订单','调整筛选条件，或点击重置。')}</td></tr>`;$('v3OrderPagination').innerHTML=`<span>共 ${list.length} 笔${list.length?` · 显示 ${start+1}–${Math.min(start+V3.orderSize,list.length)}`:''}</span><div class="row"><span>每页</span><select aria-label="每页订单数" onchange="V3.orderSize=Number(this.value);V3.orderPage=1;renderOrderList()">${[5,10,20].map(n=>`<option ${n===V3.orderSize?'selected':''}>${n}</option>`).join('')}</select><button class="btn" ${V3.orderPage===1?'disabled':''} onclick="V3.orderPage--;renderOrderList()">上一页</button><span style="padding:0 7px">${V3.orderPage} / ${max}</span><button class="btn" ${V3.orderPage===max?'disabled':''} onclick="V3.orderPage++;renderOrderList()">下一页</button></div>`;const chips=[...document.querySelectorAll('#view-ordList .of')].filter(e=>e.value);$('v3OrderChips').hidden=!chips.length;$('v3OrderChips').innerHTML=chips.map(e=>`<button class="filter-chip" onclick="v3ClearOrderFilter('${e.dataset.f}')">${v3E(e.closest('label')?.querySelector('span')?.textContent||e.getAttribute('aria-label'))}：${v3E(e.value)} ×</button>`).join('')}
 function v3ClearOrderFilter(k){const el=document.querySelector('#view-ordList .of[data-f="'+k+'"]');if(el)el.value='';V3.orderPage=1;renderOrderList()}
 function resetOrdFilter(){document.querySelectorAll('#view-ordList .of').forEach(s=>s.value='');V3.orderPage=1;renderOrderList()}
 function v3ExportOrders(){const rows=v3FilteredOrders();if(!rows.length){toast('当前没有可导出的订单');return}downloadCsv('订单查询结果.csv',['订单ID','订单号','SID','商品','商品类别','数量','成交价','实付金额','订单状态','支付方式','支付时间','下单时间','主单ID'],rows.map(o=>[o.id,o.no,o.sid,o.goods,o.type,v3Qty(o),o.p1,o.paid,o.st,o.payType,o.pt,o.ct,o.main]));toast('已导出 '+rows.length+' 笔订单')}
@@ -6788,7 +6984,7 @@ return `<div class="fr-item">
 </div>`}).join('')}
 function gotoFollow(type){V3.pendingNode=type&&buildTodo(curStu).some(n=>n.type===type)?type:'';gotoDetail('follow');setTimeout(()=>{$('qIn')?.focus({preventScroll:true})},120)}
 function finishTask(type,followId){const task=buildTodo(curStu).find(x=>x.type===type);if(!task)return;TASK_DONE[task.key]={...task,completedAt:v3Now(),completedBy:'王娟',wasOverdue:task.state==='已超时',followId:followId||'',sub:'已处理并确认完成'};renderTasks();renderFacts(curStu)}
-function v3Nodes(){const active=buildTodo(curStu),session=Object.keys(TASK_DONE).filter(k=>k.startsWith(curStu.id+'|')).map(k=>TASK_DONE[k]),historic=curStu.id==='315014'?TASKS_DONE:[],done=[...session,...historic];const current=V3.serviceState==='active',list=current?active:done;return `<div class="v3-toolbar"><div class="seg"><button class="${current?'on':''}" onclick="V3.serviceState='active';renderStuTab()">待处理 ${active.length}</button><button class="${!current?'on':''}" onclick="V3.serviceState='done';renderStuTab()">已完成 ${done.length}</button></div></div>${v3Table(['节点','事项','状态','触发时间',current?'截止 / 超时':'完成时间','操作'],list.map(n=>`<tr><td><span class="tag">${v3E(n.type)}</span></td><td style="max-width:300px">${v3E(n.title)}</td><td>${v3Status(current?n.state:'已完成')}${!current&&n.wasOverdue?'<small class="v3-bad">逾期完成</small>':''}</td><td>${v3E(n.trig||'—')}</td><td>${v3E(current?n.due:n.completedAt||n.time)}</td><td>${current?`<button class="btn xs pri" onclick="gotoFollow('${n.type}')">处理并记录</button>`:`<button class="btn xs" onclick="v3NodeDetail('${n.key||n.type}')">查看记录</button>`}</td></tr>`).join(''))}`}
+function v3Nodes(){const active=buildTodo(curStu),session=Object.keys(TASK_DONE).filter(k=>k.startsWith(curStu.id+'|')).map(k=>TASK_DONE[k]),historic=curStu.id==='315014'?TASKS_DONE:[],done=[...session,...historic];const current=V3.serviceState==='active',list=current?active:done;return `<div class="v3-toolbar"><div class="seg"><button class="${current?'on':''}" onclick="V3.serviceState='active';renderStuTab()">待处理 ${active.length}</button><button class="${!current?'on':''}" onclick="V3.serviceState='done';renderStuTab()">已完成 ${done.length}</button></div></div>${v3Table(['节点','事项','状态','触发时间',current?'截止 / 超时':'完成时间','操作'],list.map(n=>`<tr><td><span class="tag">${v3E(n.type)}</span></td><td style="max-width:300px">${v3E(n.title)}</td><td>${v3Status(current?n.state:'已完成')}${!current&&n.wasOverdue?'<small class="v3-bad">逾期完成</small>':''}</td><td>${v3E(n.trig||'—')}</td><td>${current?(typeof n.dueTs==='number'?`<span class="sn-cd${n.urgent||n.dueTs<Date.now()?' r':''}" data-due-ts="${n.dueTs}">${v3E(snFmtRemain(n.dueTs-Date.now()))}</span>`:v3E(n.due||'—')):v3E(n.completedAt||n.time)}</td><td>${current?`<button class="btn xs pri" onclick="gotoFollow('${n.type}')">处理并记录</button>`:`<button class="btn xs" onclick="v3NodeDetail('${n.key||n.type}')">查看记录</button>`}</td></tr>`).join(''))}`}
 function v3NodeDetail(key){const n=TASK_DONE[key]||(curStu.id==='315014'?TASKS_DONE.find(x=>x.type===key):null);if(!n)return;const f=FOLLOWS.find(x=>x.id===n.followId);v3Modal('服务节点记录',v3KVs([['节点',n.type],['事项',n.title],['触发时间',n.trig],['完成时间',n.completedAt||n.time],['完成方式',n.completedBy?'LP 确认':'历史记录'],['完成时效',n.wasOverdue===true?'逾期完成':n.wasOverdue===false?'时限内完成':'未记录']])+`${f?`<div class="v3-note"><b>关联 Follow</b><br>${v3E(f.txt)}</div>`:''}`)}
 function taskOp(op,type){if(op==='外呼'||op==='立即外呼'){V3.pendingNode=type||'';return openCall()}if(op==='重新约课'||op==='约课')return gotoBook();if(op==='留 Follow')return gotoFollow(type);if(op==='查看记录')return gotoDetail('tasklist');if(op==='订单'||op==='催付')return gotoDetail('order');if(op==='查看指南'){const task=buildTodo(curStu).find(x=>x.type===type);v3Modal((type||'服务')+' · 处理要点',`<p>${v3E(task?.title||'确认家长诉求并记录处理结果。')}</p><ol style="line-height:2;padding-left:18px"><li>核对关联课程、订单与当前安排。</li><li>联系家长，记录反馈及本次处理结果。</li><li>明确后续动作；完成事项后确认对应节点。</li></ol>`,`<button class="btn" onclick="closeAll()">关闭</button><button class="btn pri" onclick="closeAll();gotoFollow('${type||''}')">记录 Follow</button>`);return}toast(op)}
 function v3Logs(){const list=V3.logs.filter(l=>l.sid===curStu.id);return `<div class="v3-tabheading"><div><h3>操作日志</h3></div></div>${v3Table(['时间','操作人','操作','变更详情','关联订单'],list.map(l=>`<tr><td>${l.t}</td><td>${v3E(l.who)}</td><td>${v3E(l.action)}</td><td style="max-width:420px;white-space:normal">${v3E(l.detail)}</td><td>${l.oid?`<button class="v3-link" onclick="v3OpenOrderId('${l.oid}')">${l.oid}</button>`:'—'}</td></tr>`).join(''))}`}
@@ -6862,9 +7058,9 @@ const V11_MONTHLY_CONSUMPTION={
  '315411':{last:6,before:8},'315466':{last:2,before:0},'315502':{last:4,before:6}
 };
 function v11Consumption(s){const value=V11_MONTHLY_CONSUMPTION[s.id]||{};const m=offset=>{const d=new Date(CAL_TODAY.getFullYear(),CAL_TODAY.getMonth()-offset,1);return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`};return {last:value.last??'—',before:value.before??'—',lastLabel:m(1),beforeLabel:m(2)}}
-function v11StudentType(s){return s.enrollmentStatus||'在读学生'}
+function v11StudentType(s){return s.enrollmentStatus||(Number(s.paid)===0&&Number(s.total)===0?'未付费学员':'在读学生')}
 function v11SetStudentType(type){$('v11StudentType').value=type;stuPage=1;renderList()}
-function v11RenderStudentTypes(){const box=$('v11StudentTypes');if(!box)return;const current=$('v11StudentType').value;box.innerHTML=[['','全部学员'],['在读学生','在读学生量'],['结课学生','结课学生'],['退费学生','退费学生']].map(([type,label])=>`<button class="${current===type?'on':''}" role="tab" aria-selected="${current===type}" onclick="v11SetStudentType('${type}')">${label}<b>${STUDENTS.filter(s=>!type||v11StudentType(s)===type).length}</b></button>`).join('')}
+function v11RenderStudentTypes(){const box=$('v11StudentTypes');if(!box)return;const current=$('v11StudentType').value;box.innerHTML=[['','全部学员'],['在读学生','在读学生量'],['未付费学员','未付费学员'],['结课学生','结课学生'],['退费学生','退费学生']].map(([type,label])=>`<button class="${current===type?'on':''}" role="tab" aria-selected="${current===type}" onclick="v11SetStudentType('${type}')">${label}<b>${STUDENTS.filter(s=>!type||v11StudentType(s)===type).length}</b></button>`).join('')}
 function v11MonthRange(){const y=CAL_TODAY.getFullYear(),m=CAL_TODAY.getMonth();return {from:`${y}-${String(m+1).padStart(2,'0')}-01`,to:`${y}-${String(m+1).padStart(2,'0')}-${new Date(y,m+1,0).getDate()}`}}
 function v11RenderDashOrders(){const range=v11MonthRange(),list=ORDERS.filter(o=>v3Date(o.ct)>=range.from&&v3Date(o.ct)<=range.to);$('v11OrderTotal').textContent=list.length;const states=[['已支付','paid',o=>o.st==='支付完成','支付完成'],['待支付','wait',o=>o.st==='待支付','待支付'],['付定金','deposit',o=>o.st==='已付定金','deposit'],['退费单','refund',o=>o.st==='退款中'||o.st==='已退款','refund']];$('v11OrderStates').innerHTML=states.map(([label,k,match,drill])=>{const count=list.filter(match).length;return `<button type="button" class="s-${k}" onclick="v3DashOrders('${drill}')" title="查看本月${label==='退费单'?'退费':label}订单"><i class="dot"></i><span>${label==='退费单'?'退费单数':label}</span><b>${count}</b></button>`}).join('')}
 const V11_TASKS=[['预习视频','pre','play'],['单词星球','word','book'],['课前预习','book','file'],['复习手册','rev','book'],['课后作业','home','edit']];
@@ -6890,25 +7086,25 @@ function v11LogisticsHtml(pid,key='gift'){return typeof lpRenderFulfillment==='f
 
 const V3_COLUMN_DEFAULTS={
  students:[
-  {key:'student',label:'学员',width:130,visible:true},
-  {key:'parent',label:'PID',width:170,visible:true},
-  {key:'consumption',label:'本月课消',width:85,visible:true},
-  {key:'remain',label:'剩余课时',width:128,visible:true},
-  {key:'course',label:'课程与课标',width:150,visible:true},
-  {key:'moments',label:'本月发圈',width:90,visible:true},
-  {key:'follow',label:'跟进情况',width:170,visible:true},
-  {key:'followTime',label:'跟进时间',width:125,visible:true},
-  {key:'task',label:'待办服务节点',width:145,visible:true},
+  {key:'student',label:'学员',width:123,visible:true},
+  {key:'parent',label:'PID',width:161,visible:true},
+  {key:'consumption',label:'本月课消',width:80,visible:true},
+  {key:'remain',label:'剩余课时',width:121,visible:true},
+  {key:'course',label:'课程与课标',width:142,visible:true},
+  {key:'moments',label:'本月发圈',width:85,visible:true},
+  {key:'follow',label:'跟进情况',width:161,visible:true},
+  {key:'followTime',label:'跟进时间',width:118,visible:true},
+  {key:'task',label:'待办服务节点',width:137,visible:true},
  ],
  parents:[
-  {key:'pid',label:'家长 PID',width:126,visible:true},
-  {key:'phone',label:'手机号',width:170,visible:true},
-  {key:'children',label:'关联学员 / SID',width:165,visible:true},
-  {key:'remain',label:'剩余主修课时',width:150,visible:true},
-  {key:'payment',label:'最近支付',width:110,visible:true},
-  {key:'follow',label:'跟进情况',width:220,visible:true},
-  {key:'followTime',label:'跟进时间',width:125,visible:true},
-  {key:'owner',label:'归属 LP / CC',width:130,visible:true}
+  {key:'pid',label:'家长 PID',width:119,visible:true},
+  {key:'phone',label:'手机号',width:160,visible:true},
+  {key:'children',label:'关联学员 / SID',width:156,visible:true},
+  {key:'remain',label:'剩余主修课时',width:141,visible:true},
+  {key:'payment',label:'最近支付',width:104,visible:true},
+  {key:'follow',label:'跟进情况',width:207,visible:true},
+  {key:'followTime',label:'跟进时间',width:118,visible:true},
+  {key:'owner',label:'归属 LP / CC',width:123,visible:true}
  ]
 };
 function v3CloneColumns(list){return list.map(x=>({...x}))}
@@ -6976,7 +7172,7 @@ function v3FollowPreview(text){const value=String(text||'暂无 Follow').trim();
 function v3FollowCell(f){const full=f?.txt||'暂无 Follow';return `<span class="v3-follow-preview" data-full="${v3E(full)}" title="">${v3E(v3FollowPreview(full))}</span>`}
 function v3FollowTimeCell(f){if(!f?.time)return'<span class="v3-follow-time">—</span>';const iso=f.time.replace(' ','T');return`<time class="v3-follow-time v12-ft" datetime="${v3E(iso)}"><span class="d">${v3E(f.time.slice(0,10))}</span><span class="t">${v3E(f.time.slice(11,16))}</span></time>`}
 function v3ParentRemaining(parent){return parent.kids.map(id=>STUDENTS.find(s=>s.id===id)).filter(Boolean).reduce((sum,s)=>{const totals=v3Totals(s.id);sum.paid+=totals.paid;sum.gift+=totals.gift;return sum},{paid:0,gift:0})}
-function v3StudentCell(s){const st=(typeof v11StudentType==='function')?v11StudentType(s):'在读学生';const tag=st==='结课学生'?'<span class="v12-stag end">已结课</span>':st==='退费学生'?'<span class="v12-stag refund">已退费</span>':'';return`<div class="stu-student-cell"><div class="stu-name-line"><span class="stu-name">${v3E(s.name)}</span>${tag}</div><div class="stu-id-age"><a class="v12-sid-link" href="javascript:void(0)" title="打开学员详情页" aria-label="打开 SID ${v3E(s.id)} 的学员详情" onclick="event.stopPropagation();openStu('${s.id}')">${v3E(s.id)}</a><span class="sep">·</span><span>${v3E(s.age||'年龄未填写')}</span></div></div>`}
+function v3StudentCell(s){const st=(typeof v11StudentType==='function')?v11StudentType(s):'在读学生';const tag=st==='未付费学员'?'<span class="v12-stag unpaid">未付费</span>':st==='结课学生'?'<span class="v12-stag end">已结课</span>':st==='退费学生'?'<span class="v12-stag refund">已退费</span>':'';return`<div class="stu-student-cell"><div class="stu-name-line"><span class="stu-name">${v3E(s.name)}</span>${tag}</div><div class="stu-id-age"><a class="v12-sid-link" href="javascript:void(0)" title="打开学员详情页" aria-label="打开 SID ${v3E(s.id)} 的学员详情" onclick="event.stopPropagation();openStu('${s.id}')">${v3E(s.id)}</a><span class="sep">·</span><span>${v3E(s.age||'年龄未填写')}</span></div></div>`}
 function v3StudentParentCell(s,parent){return`<div class="stu-parent-cell"><button type="button" class="stu-pid-link" title="查看家长详情" onclick="event.stopPropagation();openParent('${s.pid}')">${v3E(s.pid)}</button><div class="stu-phone-row"><span class="stu-phone-value">${v3E(parent.phone||'未填写')}</span><button class="lp-action-decrypt icon-btn stu-phone-action" title="解密手机号" aria-label="解密 PID ${v3E(s.pid)} 的手机号" onclick="event.stopPropagation();decrypt(this)" ${parent.phone?'':'disabled'}><svg aria-hidden="true" class="i s"><use href="#i-unlock"/></svg></button><button class="lp-action-call icon-btn stu-phone-action" title="外呼家长" aria-label="外呼 PID ${v3E(s.pid)} 的家长" onclick="event.stopPropagation();openStudentParentCall('${s.id}')" ${parent.phone?'':'disabled'}><svg aria-hidden="true" class="i s"><use href="#i-call-out"/></svg></button></div></div>`}
 function v3StudentColumnValue(s,parent,key){
  const totals=v3Totals(s.id),follow=v3LatestFollow(s.id),moments=V11_MOMENTS[s.id]||{tasks:0,posted:0};
@@ -6989,7 +7185,7 @@ function v3StudentColumnValue(s,parent,key){
  if(key==='moments')return `<span class="${moments.tasks&&moments.posted/moments.tasks<.5?'v3-bad':''}"><b>${moments.posted}</b><span class="v3-caption"> / ${moments.tasks}</span></span>`;
  if(key==='follow')return v3FollowCell(follow);
  if(key==='followTime')return v3FollowTimeCell(follow);
- if(key==='task')return taskTag(s);
+ if(key==='task')return taskTag(s,true);
  return'—';
 }
 function renderList(){
@@ -7127,6 +7323,13 @@ function v3ClosePageTab(key){
  if(V3_PAGE_TABS.items.length){const next=V3_PAGE_TABS.items[Math.min(index,V3_PAGE_TABS.items.length-1)];v3ActivatePageTab(next.key,false,true)}else go('dash');
 }
 function openStu(id){v3RememberPageTab();curStu=STUDENTS.find(s=>s.id===id)||STUDENTS[0];V3_PAGE_TABS.skipCapture=true;go('stuDetail');V3_PAGE_TABS.skipCapture=false}
+function openStuNodeTab(id){
+  v3RememberPageTab();curStu=STUDENTS.find(x=>x.id===id)||STUDENTS[0];
+  V3_PAGE_TABS.skipCapture=true;go('stuDetail');V3_PAGE_TABS.skipCapture=false;
+  stuTab='service';V3.sub=V3.sub||{};V3.sub.service='nodes';V3.serviceState='active';
+  v3SyncTabState();renderStuTab();v3RememberPageTab();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 function openParent(pid){v3RememberPageTab();curPid=PARENTS.find(p=>p.pid===pid)?.pid||PARENTS[0].pid;V3_PAGE_TABS.skipCapture=true;go('parDetail');V3_PAGE_TABS.skipCapture=false}
 $('crumb')?.addEventListener('click',e=>{
  const close=e.target.closest('[data-close-page-tab]');if(close){e.preventDefault();e.stopPropagation();v3ClosePageTab(close.dataset.closePageTab);return}
@@ -7331,7 +7534,7 @@ function renderFsKpis(){
  const maximum=Math.max(1,Number(history.before)||0,Number(history.last)||0,s.mDone,s.mShould);
  const months=[{name:'上上月课消',date:history.beforeLabel,n:history.before},{name:'上月课消',date:history.lastLabel,n:history.last},{name:'本月课消',date:period,n:s.mDone,current:true}];
  const planLeft=Math.max(0,s.mShould-s.mDone);
- const low=t.remain<=15;
+ const low=t.remain<=15&&(typeof v11StudentType!=='function'||v11StudentType(s)!=='未付费学员');
  const pc=n=>t.total?Math.max(0,Math.min(100,n/t.total*100)).toFixed(2):0;
  const barMax=Math.max(1,Number(history.before)||0,Number(history.last)||0,s.mDone,s.mShould);
  const H=44;
@@ -7794,7 +7997,7 @@ function v3FilteredOrders(){const f=lpManageOrderFilters();if(!lpManageOrderRang
 function lpManagePageNumbers(page,max){if(max<=7)return Array.from({length:max},(_,i)=>i+1);const values=[1,...[page-1,page,page+1].filter(p=>p>1&&p<max),max];return [...new Set(values)].sort((a,b)=>a-b).flatMap((p,i,a)=>i&&p>a[i-1]+1?['…',p]:[p])}
 function lpManageOrderPage(page){const n=Number(page);if(!Number.isFinite(n))return;V3.orderPage=Math.max(1,Math.trunc(n));renderOrderList();document.querySelector('#v3OrderPagination [aria-current="page"]')?.focus({preventScroll:true})}
 function lpManageOrderJump(button){const input=button.closest('#v3OrderPagination').querySelector('input');if(!input.value||!input.reportValidity())return;lpManageOrderPage(input.value)}
-function renderOrderList(){
+function renderOrderList(){if(typeof dtrSync==='function')dtrSync();
  const list=v3FilteredOrders(),max=Math.max(1,Math.ceil(list.length/V3.orderSize));V3.orderPage=Math.min(Math.max(1,V3.orderPage),max);const start=(V3.orderPage-1)*V3.orderSize;
  $('ordTbody').innerHTML=list.length?orderRows(list.slice(start,start+V3.orderSize)):`<tr><td class="lp-order-empty-row" colspan="${lpOrderHeads(true).length}">${lpManageOrderRangeValid()?'没有符合条件的订单，请调整或重置筛选。':'下单日期范围无效，请调整后查看订单。'}</td></tr>`;
  $('v3OrderPagination').innerHTML=lpPagerHTML({total:list.length,page:V3.orderPage,size:V3.orderSize,max,unit:'笔',scope:'ord',sizes:[10,20,50]});
@@ -7907,7 +8110,7 @@ function v3Courses(){
  return `<div class="v3-toolbar lp-course-toolbar"><select class="sel" aria-label="学员课程状态" onchange="V3.courseStatus=this.value;renderStuTab()"><option value="">全部课程状态</option>${LP_COURSE_STATES.map(([key,label])=>`<option value="${key}" ${V3.courseStatus===key?'selected':''}>${label}</option>`).join('')}<option value="issue" ${V3.courseStatus==='issue'?'selected':''}>全部异常课程</option></select>
  <select class="sel" aria-label="学员约课人" onchange="lpCourseBookerFilter(this.value)"><option value="">全部约课人</option>${bookers.map(name=>`<option ${LP_COURSE_BOOKER_FILTER.value===name?'selected':''}>${v3E(name)}</option>`).join('')}</select>
  <input class="inp" id="v3CourseQuery" placeholder="课程 ID / 课标 / 老师" value="${v3E(V3.courseQuery)}" onkeydown="if(event.key==='Enter'){V3.courseQuery=this.value.trim();renderStuTab()}"><button class="btn sm" onclick="V3.courseQuery=$('v3CourseQuery').value.trim();renderStuTab()">查询</button><span class="v3-caption">${list.length} 节 · 北京时间</span><span class="spacer"></span><button class="btn sm pri" onclick="gotoBook()">约课</button></div>
- ${v3Table(['课程 / 课标','老师','上课时间','课程状态','约课人','课前 / 课后','回放与报告','操作'],list.map(c=>`<tr><td><b>${v3E(c.lv)}</b><small>${v3E(c.cid)}</small></td><td>${v3E(c.te)}<small>${v3E(c.tid)}</small></td><td>${v3E(c.time)}</td><td>${lpCourseStatusTag(c)}</td><td class="lp-course-booker">${v3E(c.by)}${c.bookingMode==='自动约课计划'?'<small class="lp-course-mode">自动约课计划</small>':''}</td><td>${v11TaskList(c)}</td><td><div class="v11-resource-list">${v11ResourceButtons(c)}</div></td><td><div class="v11-course-ops"><button class="btn xs" onclick="v3CourseDetail('${c.cid}','${c.sid}')">详情</button></div></td></tr>`).join(''),'v3-compact v11-courses lp-course-table')}`;
+ ${v3Table(['课程 / 课标','老师','上课时间','课程状态','约课人','课前 / 课后','回放与报告','操作'],list.map(c=>`<tr><td><b>${v3E(c.lv)}</b><small>${v3E(c.cid)}</small></td><td>${v3E(c.te)}<small>${v3E(c.tid)}</small></td><td>${v3E(c.time)}${c.dur?`<span class="lp-dur" title="按开课时间所在时段筛选，与课时长短无关"> · ${c.dur}分钟</span>`:''}</td><td>${lpCourseStatusTag(c)}</td><td class="lp-course-booker">${v3E(c.by)}${c.bookingMode==='自动约课计划'?'<small class="lp-course-mode">自动约课计划</small>':''}</td><td>${v11TaskList(c)}</td><td><div class="v11-resource-list">${v11ResourceButtons(c)}</div></td><td><div class="v11-course-ops"><button class="btn xs" onclick="v3CourseDetail('${c.cid}','${c.sid}')">详情</button></div></td></tr>`).join(''),'v3-compact v11-courses lp-course-table')}`;
 }
 function v3CourseDetail(cid,sid){
  const c=COURSES_ALL.find(x=>x.cid===cid&&x.sid===(sid||curStu.id));if(!c)return;
@@ -7916,6 +8119,10 @@ function v3CourseDetail(cid,sid){
  $('v3ModalBody').querySelector('.v3-kvs')?.classList.add('lp-course-detail-kvs');
 }
 function lpCourseDate(c){const text=String(c.time||'');return /^\d{4}-/.test(text)?text.slice(0,10):CAL_TODAY.getFullYear()+'-'+text.slice(0,5)}
+// 课程开课时间（schedule_time）：YYYY-MM-DD HH:mm:00，与时段快捷按钮/日期范围同格式，直接字典序比较
+function lpCourseOpenDT(c){const hhmm=(String(c.time||'').match(/\b\d{2}:\d{2}\b/)||['00:00'])[0];return lpCourseDate(c)+' '+hhmm+':00'}
+// 把筛选边界规范为 YYYY-MM-DD HH:mm:00：纯日期按下界00:00:00/上界23:59:59处理，兼容手动日期与30分钟时段
+function lpBoundDT(v,isTo){if(!v)return '';if(v.length<=10)return v+(isTo?' 23:59:59':' 00:00:00');return v.length===16?v+':00':v}
 function lpCourseStatSync(scoped,f){
  const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=fmt(CAL_TODAY),weekStart=new Date(CAL_TODAY),weekEnd=new Date(CAL_TODAY);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekEnd.setTime(weekStart.getTime());weekEnd.setDate(weekEnd.getDate()+6);
  const all=COURSES_ALL,dates=all.map(lpCourseDate),ws=fmt(weekStart),we=fmt(weekEnd),cutoff=fmt(new Date(CAL_TODAY.getFullYear(),CAL_TODAY.getMonth(),CAL_TODAY.getDate()-29));
@@ -7937,8 +8144,8 @@ function lpCourseStatClick(type){
  document.querySelectorAll('#view-course .tabs button').forEach(x=>x.classList.toggle('on',x.dataset.ct===couTab));
  renderCourses();
 }
-function renderCourses(){
- const f=lpListFilterValues('course','cf'),valid=!f.from||!f.to||f.from<=f.to;
+function renderCourses(){if(typeof dtrSync==='function')dtrSync();
+ const f=lpListFilterValues('course','cf'),_fb=lpBoundDT(f.from,false),_tb=lpBoundDT(f.to,true),valid=!f.from||!f.to||_fb<=_tb;
  $('lpCourseFilterError').textContent=valid?'':'上课开始日期不能晚于结束日期，请调整日期范围。';
  const format=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=format(CAL_TODAY),weekStart=new Date(CAL_TODAY),weekEnd=new Date(CAL_TODAY);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekEnd.setTime(weekStart.getTime());weekEnd.setDate(weekEnd.getDate()+6);
  const contains=(text,q)=>!q||String(text||'').toLocaleLowerCase().includes(q.toLocaleLowerCase());
@@ -7947,7 +8154,7 @@ function renderCourses(){
  if(f.tid&&String(c.tid).replace(/^T/i,'')!==f.tid.replace(/^T/i,''))return false;
  if(!contains(c.te,f.teacher)||!contains([c.sname,student.en,student.name].join(' '),f.student)||!contains(c.lv,f.level))return false;
  if(f.by&&c.by!==f.by)return false;if(f.status&&c.st!==f.status)return false;
- if(f.from&&date<f.from||f.to&&date>f.to)return false;
+ const openDT=lpCourseOpenDT(c);if(_fb&&openDT<_fb||_tb&&openDT>_tb)return false;
  if(f.range==='today'&&date!==today)return false;if(f.range==='week'&&(date<format(weekStart)||date>format(weekEnd)))return false;
  if(f.range==='month'&&date.slice(0,7)!==today.slice(0,7))return false;return true;
  }).sort((a,b)=>lpCourseDate(b).localeCompare(lpCourseDate(a))||b.time.localeCompare(a.time)):[];
@@ -7956,8 +8163,6 @@ function renderCourses(){
  $('couTbody').innerHTML=paged.length?courseRows(paged):`<tr><td colspan="9"><div class="empty">${valid?'没有符合条件的课程':'上课日期范围无效'}<div class="small">请调整或重置筛选条件。</div><button class="btn sm" onclick="resetCourseFilter()">重置筛选</button></div></td></tr>`;
  lpListChips('course','cf','lpCourseChips');
 }
-const lpCourseBookerSelect=document.querySelector('#view-course .cf[data-f="by"]');
-lpCourseBookerSelect.innerHTML='<option value="">全部约课人</option>'+[...new Set(COURSES_ALL.map(c=>c.by).filter(n=>n&&n!=='—'))].sort((a,b)=>a==='家长'?-1:b==='家长'?1:a.localeCompare(b,'zh')).map(n=>'<option>'+v3E(n)+'</option>').join('');
 const lpCourseStatusSelect=document.querySelector('#view-course .cf[data-f="status"]');if(lpCourseStatusSelect)lpCourseStatusSelect.innerHTML='<option value="">全部课程状态</option>'+LP_COURSE_STATES.map(([key,label])=>`<option value="${key}">${label}</option>`).join('');
 const lpCourseFilters=document.querySelector('#view-course .filters');
 ['change','input'].forEach(event=>lpCourseFilters.addEventListener(event,e=>{if(e.target.matches('.cf')){e.stopPropagation();if(event==='change'?e.target.tagName!=='SELECT':e.target.tagName==='SELECT')return;if(e.target.dataset.f==='range'&&e.target.value){lpCourseFilters.querySelectorAll('[data-f=from],[data-f=to]').forEach(el=>el.value='')}else if(['from','to'].includes(e.target.dataset.f)&&e.target.value)lpCourseFilters.querySelector('[data-f=range]').value='';renderCourses()}},true));
@@ -8256,10 +8461,10 @@ function lpParentKids(pid=curPid){return (PARENTS.find(p=>p.pid===pid)?.kids||[]
 function lpDetailPager(total,state,scope,key){const max=Math.max(1,Math.ceil(total/state.size));state.page=Math.max(1,Math.min(state.page,max));const start=(state.page-1)*state.size;return `<div class="lp-detail-pager" role="navigation" aria-label="${scope==='student'?'学员课程':key==='orders'?'家长订单':key==='courses'?'家长课程':'家长记录'}分页"><span>共 ${total} 条${total?' · 显示 '+(start+1)+'–'+Math.min(start+state.size,total)+' 条':''}</span><div><label>每页<select aria-label="${scope==='student'?'学员课程':'家长'+key}每页条数" onchange="lpDetailPage('${scope}','${key}',1,this.value)">${[5,10,20,50].map(n=>`<option ${n===state.size?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" ${state.page===1?'disabled':''} onclick="lpDetailPage('${scope}','${key}',${state.page-1})">上一页</button>${lpListPageNumbers(state.page,max).map(n=>n==='…'?'<span>…</span>':`<button class="btn sm" ${n===state.page?'aria-current="page"':''} onclick="lpDetailPage('${scope}','${key}',${n})">${n}</button>`).join('')}<button class="btn sm" ${state.page===max?'disabled':''} onclick="lpDetailPage('${scope}','${key}',${state.page+1})">下一页</button></div></div>`}
 function lpDetailPage(scope,key,page,size){const state=scope==='student'?(LP_STUDENT_COURSE_PAGES[curStu.id]||(LP_STUDENT_COURSE_PAGES[curStu.id]={page:1,size:5})):lpParentState()[key];if(!state)return;if(size&&[5,10,20,50].includes(Number(size)))state.size=Number(size);state.page=Math.max(1,Number(page)||1);scope==='student'?renderStuTab():renderPTab()}
 function lpCourseHeads(withStudent){return ['课程 / 课标',...(withStudent?['学员 / SID']:[]),'外教','上课时间','课程状态','约课人','课前 / 课后','回放与报告','操作']}
-function lpCourseCols(withStudent){return [175,...(withStudent?[100]:[]),95,125,85,90,247,125,100].map(w=>`<col style="width:${w}px">`).join('')}
+function lpCourseCols(withStudent){return [173,...(withStudent?[99]:[]),94,123,84,89,244,123,99].map(w=>`<col style="width:${w}px">`).join('')}
 function lpCourseTaskMarks(c){return `<div class="lp-course-task-grid">${V11_TASKS.map(([label,key])=>`<span class="lp-course-task ${c[key]?'done':''}" aria-label="${label}：${c[key]?'已完成':'未完成'}" title="${label}：${c[key]?'已完成':'未完成'}"><i aria-hidden="true">${c[key]?'✓':'○'}</i><span>${label}</span></span>`).join('')}</div>`}
 function lpCourseOperations(c){return `<div class="v11-course-ops lp-shared-course-ops"><button class="btn xs" onclick="v3CourseDetail('${c.cid}','${c.sid}')">详情</button><button class="btn xs" ${c.st==='booked'?'':'disabled'} title="${c.st==='booked'?'查看可用请假次数并办理请假':'仅已约待上课程可申请请假'}" onclick="v11CourseLeave('${c.cid}','${c.sid}')">请假</button></div>`}
-function lpCourseRows(list,withStudent=true){return list.map(c=>`<tr data-course-id="${v3E(c.cid)}" data-student-id="${v3E(c.sid)}"><td><b class="lp-course-level">${v3E(c.lv)}</b><small class="lp-course-number">${v3E(c.cid)}</small></td>${withStudent?`<td><div class="lp-course-student"><button class="v3-link" onclick="openStu('${c.sid}')">${v3E(c.sname||'学员')}</button><button class="v3-link lp-student-id" aria-label="查看学员 ${c.sid} 详情" onclick="openStu('${c.sid}')">${v3E(c.sid)}</button></div></td>`:''}<td>${v3E(c.te)}<small>${v3E(c.tid)}</small></td><td>${v3E(c.time)}</td><td>${lpCourseStatusTag(c)}</td><td class="lp-course-booker">${v3E(c.by)}${c.bookingMode==='自动约课计划'?'<small class="lp-course-mode">自动约课计划</small>':''}</td><td>${lpCourseTaskMarks(c)}</td><td><div class="v11-resource-list">${v11ResourceButtons(c)}</div></td><td>${lpCourseOperations(c)}</td></tr>`).join('')}
+function lpCourseRows(list,withStudent=true){return list.map(c=>`<tr data-course-id="${v3E(c.cid)}" data-student-id="${v3E(c.sid)}"><td><b class="lp-course-level">${v3E(c.lv)}</b><small class="lp-course-number">${v3E(c.cid)}</small></td>${withStudent?`<td><div class="lp-course-student"><button class="v3-link" onclick="openStu('${c.sid}')">${v3E(c.sname||'学员')}</button><button class="v3-link lp-student-id" aria-label="查看学员 ${c.sid} 详情" onclick="openStu('${c.sid}')">${v3E(c.sid)}</button></div></td>`:''}<td>${v3E(c.te)}<small>${v3E(c.tid)}</small></td><td>${v3E(c.time)}${c.dur?`<span class="lp-dur" title="按开课时间所在时段筛选，与课时长短无关"> · ${c.dur}分钟</span>`:''}</td><td>${lpCourseStatusTag(c)}</td><td class="lp-course-booker">${v3E(c.by)}${c.bookingMode==='自动约课计划'?'<small class="lp-course-mode">自动约课计划</small>':''}</td><td>${lpCourseTaskMarks(c)}</td><td><div class="v11-resource-list">${v11ResourceButtons(c)}</div></td><td>${lpCourseOperations(c)}</td></tr>`).join('')}
 function lpCourseTable(list,withStudent){const heads=lpCourseHeads(withStudent);return `<div class="lp-course-data"><div class="tbl-scroll"><table class="tbl v3-compact lp-course-table lp-unified-courses ${withStudent?'with-student':''}"><colgroup>${lpCourseCols(withStudent)}</colgroup><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${list.length?lpCourseRows(list,withStudent):`<tr><td colspan="${heads.length}">${v3Empty('没有符合条件的课程','可调整或重置筛选条件。')}</td></tr>`}</tbody></table></div></div>`}
 courseRows=lpCourseRows;
 const lpGlobalCourseTable=$('couTbody').closest('table');lpGlobalCourseTable.className='tbl v3-compact lp-course-table lp-unified-courses with-student';lpGlobalCourseTable.querySelector('thead').innerHTML='<tr>'+lpCourseHeads(true).map(h=>'<th>'+h+'</th>').join('')+'</tr>';lpGlobalCourseTable.insertAdjacentHTML('afterbegin','<colgroup>'+lpCourseCols(true)+'</colgroup>');
@@ -8307,18 +8512,131 @@ renderCourses();if(document.querySelector('#view-stuDetail.on'))renderStuTab();i
 
 </script>
 <script>
+/* ===== V26 日期时间范围选择器交互 ===== */
+(function(){
+  const pad=n=>String(n).padStart(2,'0');
+  const TODAY=CAL_TODAY; // demo 口径：2026-10-26
+  const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+  // 口径：三个时段按钮把一天按整点/半点切成 30 分钟一格，命中的是开课时间(schedule_time)，与课时长短无关。
+  // 参考时刻固定为 11:39（北京时间）：当前分钟≥30 → [11:30,12:00)；分钟<30 → [整点,整点+30)。
+  // 上一个/下一个时段整体前移/后移 30 分钟。
+  const SLOT_REF=new Date(2026,9,26,11,39,0); // 2026-10-26 11:39
+  const fmtSlot=d=>fmt(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':00'; // YYYY-MM-DD HH:mm:00（含时刻，供开课时间筛选）
+  const slotBounds=off=>{
+    const m=SLOT_REF.getMinutes();
+    const start=new Date(SLOT_REF);
+    start.setMinutes(m<30?0:30,0,0);
+    start.setMinutes(start.getMinutes()+off*30);
+    const end=new Date(start.getTime()+30*60000);
+    return [fmtSlot(start),fmtSlot(end),pad(start.getHours())+':'+pad(start.getMinutes())+'–'+pad(end.getHours())+':'+pad(end.getMinutes())];
+  };
+
+  window.dtrSync=function(){
+    document.querySelectorAll('.dtr').forEach(root=>{
+      const from=root.querySelector('[data-f=from]'),to=root.querySelector('[data-f=to]');
+      const sb=root.querySelector('.dtr-start'),eb=root.querySelector('.dtr-end');
+      const setBox=(box,val,ph)=>{const t=box.querySelector('.dtr-text');t.textContent=val||ph;box.classList.toggle('filled',!!val)};
+      setBox(sb,from.value,'开始时间');setBox(eb,to.value,'结束时间');
+      if(root.parentElement.classList.contains('dtr-with-quick')){
+        const map={cur:slotBounds(0),prev:slotBounds(-1),next:slotBounds(1)};
+        root.querySelectorAll('.dtr-quick button').forEach(btn=>{
+          const r=map[btn.dataset.quick];
+          btn.classList.toggle('on',!!r&&from.value===r[0]&&to.value===r[1]);
+          if(r)btn.title='开课时间 '+r[2]+'（北京时间）';
+        });
+      }
+    });
+  };
+
+  function viewDate(root){const f=parse(root.querySelector('[data-f=from]').value);return f||new Date(TODAY.getFullYear(),TODAY.getMonth(),1)}
+  function renderCal(root,y,m){
+    root._y=y;root._m=m;
+    root.querySelector('.dtr-title').textContent=y+' 年 '+(m+1)+' 月';
+    const first=new Date(y,m,1),start=first.getDay(); // 周日开头，与表头一致
+    const days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+    const side=root._side||'from',selVal=(root.querySelector('[data-f='+side+']').value||'').slice(0,10);
+    const todayStr=fmt(TODAY);
+    let html='';
+    for(let i=0;i<42;i++){
+      let d=i-start+1,cls='dtr-cell',ds;
+      if(d<1){cls+=' out';ds=fmt(new Date(y,m-1,prevDays+d))}
+      else if(d>days){cls+=' out';ds=fmt(new Date(y,m+1,d-days))}
+      else ds=fmt(new Date(y,m,d));
+      if(ds===todayStr)cls+=' today';
+      if(ds===selVal)cls+=' sel';
+      const disp=new Date(ds+'T00:00:00').getDate();
+      html+='<button type="button" class="'+cls+'" data-date="'+ds+'">'+disp+'</button>';
+    }
+    root.querySelector('.dtr-grid').innerHTML=html;
+  }
+  function closePanels(){document.querySelectorAll('.dtr-panel').forEach(p=>p.hidden=true);document.querySelectorAll('.dtr-box').forEach(b=>b.classList.remove('on'))}
+  function openPanel(root,side){
+    closePanels();root._side=side;
+    const box=side==='from'?root.querySelector('.dtr-start'):root.querySelector('.dtr-end');box.classList.add('on');
+    const val=root.querySelector('[data-f='+side+']').value;
+    root.querySelector('.dtr-date').value=val?val.slice(0,10):fmt(TODAY);
+    const panel=root.querySelector('.dtr-panel');panel.hidden=false;
+    const d=parse(val)||viewDate(root);renderCal(root,d.getFullYear(),d.getMonth());
+  }
+  function commit(root,val){
+    const side=root._side||'from';root.querySelector('[data-f='+side+']').value=val;
+    if(root.parentElement.classList.contains('dtr-with-quick'))root.querySelectorAll('.dtr-quick button').forEach(b=>b.classList.remove('on'));
+    dtrSync();
+    const scope=root.parentElement.dataset.dtrScope;
+    if(scope==='course'&&typeof renderCourses==='function')renderCourses();
+    else if(scope==='order'&&typeof renderOrderList==='function')renderOrderList();
+  }
+  function applyDateInput(root){const ds=root.querySelector('.dtr-date').value.trim();if(!parse(ds))return false;commit(root,ds);return true}
+  function init(root){
+    root.querySelector('.dtr-start').addEventListener('click',e=>{e.stopPropagation();openPanel(root,'from')});
+    root.querySelector('.dtr-end').addEventListener('click',e=>{e.stopPropagation();openPanel(root,'to')});
+    root.querySelector('.dtr-panel').addEventListener('click',e=>e.stopPropagation());
+    root.querySelector('.dtr-pnav').addEventListener('click',e=>{
+      const b=e.target.closest('[data-nav]');if(!b)return;
+      let y=root._y,m=root._m;
+      if(b.dataset.nav==='py')y--;else if(b.dataset.nav==='ny')y++;
+      else if(b.dataset.nav==='pm'){m--;if(m<0){m=11;y--}}
+      else if(b.dataset.nav==='nm'){m++;if(m>11){m=0;y++}}
+      renderCal(root,y,m);
+    });
+    root.querySelector('.dtr-grid').addEventListener('click',e=>{
+      const c=e.target.closest('[data-date]');if(!c)return;
+      const ds=c.dataset.date;root.querySelector('.dtr-date').value=ds;commit(root,ds);
+    });
+    root.querySelector('.dtr-now').addEventListener('click',()=>{
+      const ds=fmt(TODAY);root.querySelector('.dtr-date').value=ds;root.querySelector('.dtr-time').value='00:00:00';commit(root,ds);
+    });
+    root.querySelector('.dtr-ok').addEventListener('click',()=>{if(applyDateInput(root))closePanels()});
+    root.querySelector('.dtr-date').addEventListener('keydown',e=>{if(e.key==='Enter'){applyDateInput(root);closePanels()}});
+    root.querySelectorAll('.dtr-quick button').forEach(btn=>btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const off=btn.dataset.quick==='cur'?0:btn.dataset.quick==='prev'?-1:1,r=slotBounds(off);
+      root.querySelector('[data-f=from]').value=r[0];root.querySelector('[data-f=to]').value=r[1];
+      dtrSync();closePanels();
+      if(typeof renderCourses==='function')renderCourses();
+    }));
+  }
+  document.querySelectorAll('.dtr').forEach(init);
+  document.addEventListener('click',closePanels);
+  dtrSync();
+})();
+</script>
+<script>
 /* ===== 业务线：logo 与主题色 ===== */
 (function(){
+  var SAYABC_IMG=(document.getElementById('sbLogoImg')||{getAttribute:function(){return ''}}).getAttribute('src');
+  var TIGER_IMG='data:image/png;base64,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';
   var LINES={
-    tiger:{mark:'虎',name:'虎校 LP 管台',title:'虎校 LP 管台'},
-    sayabc:{mark:'',img:true,name:'SayABC LP 管台',title:'SayABC LP 管台'}
+    tiger:{name:'Tiger School管台',title:'Tiger School管台',alt:'Tiger School',img:TIGER_IMG},
+    sayabc:{name:'SayABC管台',title:'SayABC管台',alt:'SayABC',img:SAYABC_IMG}
   };
   function applyLine(k,announce){
     if(!LINES[k])k='tiger';
     document.documentElement.setAttribute('data-line',k);
     var m=document.getElementById('sbLogoMark'), n=document.getElementById('sbLogoName'), l=document.getElementById('sbLogo'), im=document.getElementById('sbLogoImg');
-    if(m){m.textContent=LINES[k].mark;m.style.display=LINES[k].img?'none':'';}
-    if(im)im.style.display=LINES[k].img?'block':'none';
+    if(m){m.textContent='';m.style.display='none';}
+    if(im){im.style.display='block';if(im.getAttribute('src')!==LINES[k].img)im.setAttribute('src',LINES[k].img);im.alt=LINES[k].alt;}
     if(n)n.textContent=LINES[k].name;
     if(l)l.title=LINES[k].title;
     try{localStorage.setItem('lp-line',k)}catch(e){}
