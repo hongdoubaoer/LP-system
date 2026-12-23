@@ -122,14 +122,17 @@
   .st-card{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fcfdfe;}
   .st-label{font-size:12px;color:var(--ink-3);line-height:1.7;margin-bottom:10px;}
   .st-label b{display:block;font-size:12.5px;color:var(--ink);font-weight:600;margin-bottom:2px;}
-  .mock-fc{width:236px;background:#fff;border:1px solid #e7edf3;border-radius:12px;box-shadow:0 8px 20px rgba(31,45,61,.14);padding:12px 14px;}
+  .mock-fc{position:relative;width:264px;background:#fff;border:1px solid #eef0f2;border-radius:16px;box-shadow:0 8px 20px rgba(31,45,61,.12);padding:14px;}
   .fc-num-pill{margin-top:9px;display:flex;align-items:center;gap:8px;background:#f4f7fa;border:1px solid #e8edf3;border-radius:6px;padding:5px 10px;}
   .fc-num-pill .np-k{font-size:11px;color:var(--ink-3);flex:none;}
   .fc-num-pill b{font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.3px;}
   .mock-row{display:flex;align-items:center;gap:14px;}
-  .mock-mini{width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,#22c3ae,#0e8f82);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 14px rgba(15,157,143,.35);flex:none;}
-  .mock-mini svg{width:20px;height:20px;fill:#fff;}
-  .mock-mini .mini-badge{position:absolute;top:-2px;right:-2px;}
+  .mock-mini{width:48px;height:48px;border-radius:50%;background:#55b589;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 6px 14px rgba(31,45,61,.18);flex:none;margin:6px 8px 6px 6px;}
+  .mock-mini svg,.mock-mini img{width:20px;height:20px;display:block;}
+  .mock-mini .mini-badge{position:absolute;top:-1px;right:-2px;}
+  .mock-mini.state-call{box-shadow:0 6px 14px rgba(31,45,61,.18), 0 0 0 3px rgba(85,181,137,.16);}
+  .mock-mini.state-call .mini-badge{width:7px;height:7px;border-radius:50%;top:4px;right:4px;
+    background:#fff;border:1.5px solid #3d9c75;box-shadow:none;animation:dotBreathe 2.8s ease-in-out infinite;}
   .mock-mask{background:#eef2f6;border:1px solid #e3e9f0;border-radius:6px;padding:16px;display:flex;justify-content:center;}
   .mock-mask .modal{width:100%;max-width:520px;box-shadow:0 2px 10px rgba(31,45,61,.12);}
   .st-card.wide{grid-column:1/-1;}
@@ -235,33 +238,66 @@
   .up-thumb .del{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .hint{font-size:11px;color:var(--ink-3);margin-top:6px;}
 
-  /* 通话浮条（小卡片，无最小化） */
-  .float-card{position:fixed;right:22px;bottom:22px;z-index:90;width:212px;background:#fff;border-radius:12px;
-    box-shadow:0 10px 28px rgba(31,45,61,.22);border:1px solid #e7edf3;display:none;padding:12px 14px;}
-  .float-card.show{display:block;animation:pop .22s cubic-bezier(.34,1.4,.64,1);}
+  /* 通话浮层：可拖拽、可最小化（配色/尺寸/图标对齐线上版本） */
+  .float-card{position:fixed;right:22px;bottom:22px;z-index:90;width:264px;background:#fff;border-radius:16px;
+    box-shadow:0 10px 28px rgba(31,45,61,.16);border:1px solid #eef0f2;display:none;padding:14px;touch-action:none;
+    will-change:transform;transition:box-shadow .18s ease;}
+  .float-card.show{display:block;}
+  .float-card.pop-in{animation:pop .22s cubic-bezier(.34,1.4,.64,1);}
   @keyframes pop{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-  .fav{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#22c3ae,#0e8f82);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(15,157,143,.4);}
-  .fav svg{width:16px;height:16px;fill:#fff;}
-  .fav.fail{background:linear-gradient(140deg,#ff7875,#d9363e);}
-  .fc-head{display:flex;align-items:center;gap:9px;}
-  .fc-name{font-size:13px;font-weight:600;color:var(--ink);}
-  .fc-state{font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:5px;margin-top:2px;}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;}
-  .dot.ring{background:var(--orange);}
-  .dot.fail{background:var(--red);}
+  .float-card.dragging{cursor:grabbing;user-select:none;box-shadow:0 18px 42px rgba(31,45,61,.26);}
+  .fc-drag{cursor:grab;}
+  .fc-min{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:#f4f6f9;border:1px solid #e4e9f0;color:#8a95a5;cursor:pointer;box-sizing:border-box;
+    box-shadow:0 1px 2px rgba(31,45,61,.04);transition:background .16s,color .16s,border-color .16s;}
+  .fc-min svg{width:12px;height:12px;display:block;}
+  .fc-min:hover{background:#e8edf3;color:#4a5768;border-color:#d5dde6;}
+  .fav{width:46px;height:46px;border-radius:50%;background:#55b589;display:flex;align-items:center;justify-content:center;flex:none;}
+  .fav svg,.fav img{width:20px;height:20px;display:block;}
+  .fav.fail{background:#e25b55;}
+  .fc-head{display:flex;align-items:center;gap:12px;padding-right:16px;}
+  .fc-name{font-size:16px;font-weight:700;color:#202328;letter-spacing:.2px;}
+  .fc-state{font-size:12.5px;color:#55b589;display:flex;align-items:center;gap:6px;margin-top:4px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:#55b589;flex:none;}
+  .dot.ring{background:#55b589;}
+  .dot.fail{background:#e25b55;}
   .dot.live{animation:blink 1.2s infinite;}
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-  .fc-timer{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:8px 0 2px;color:var(--ink);}
-  .fc-acts{display:flex;gap:8px;margin-top:8px;}
-  .fc-btn{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:6px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-2);}
-  .fc-btn:hover{background:#f5f8fa;}
-  .fc-btn.w{background:var(--teal-bg);border-color:#bfe5e0;color:var(--teal-dark);}
-  .fc-btn.hang{background:var(--red);border-color:var(--red);color:#fff;}
-  .fc-btn.hang:hover{background:#d9363e;}
-  .mini-badge{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff;}
-  .float-mini{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;background:linear-gradient(140deg,#22c3ae,#0e8f82);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,157,143,.45);cursor:pointer;}
+  .fc-timer{font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:8px 0 2px;color:#202328;}
+  .fc-acts{display:flex;gap:9px;margin-top:12px;}
+  .fc-btn{flex:1;text-align:center;font-size:13px;font-weight:500;padding:8px 0;border-radius:8px;cursor:pointer;
+    border:1px solid transparent;background:#fff;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:5px;}
+  .fc-btn svg{width:14px;height:14px;flex:none;}
+  .fc-btn.w{background:#ebf8f1;border-color:#ebf8f1;color:#2a9d6f;}
+  .fc-btn.w:hover{background:#dcf3e8;}
+  .fc-btn.hang{background:#e25b55;border-color:#e25b55;color:#fff;}
+  .fc-btn.hang:hover{background:#d34d47;}
+  /* 最小化浮标：两态同为绿圆+白色话筒；通话中=右上角小圆点，待写 Follow=红色胶囊角标「1」 */
+  .float-mini{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;
+    background:#55b589;color:#fff;display:none;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(31,45,61,.22);cursor:pointer;user-select:none;touch-action:none;
+    will-change:transform;transition:box-shadow .18s ease;}
   .float-mini.show{display:flex;}
-  .float-mini svg{width:22px;height:22px;fill:#fff;}
+  .float-mini.dragging{cursor:grabbing;box-shadow:0 14px 30px rgba(31,45,61,.28);}
+  .float-mini svg,.float-mini img{width:20px;height:20px;display:block;}
+  /* 通话中最小化：柔和外扩光晕环 + 小圆点轻微呼吸，替代生硬闪烁 */
+  .float-mini.state-call{box-shadow:0 8px 20px rgba(31,45,61,.22), 0 0 0 3px rgba(85,181,137,.16);}
+  .float-mini.state-call::after,.mock-mini.state-call::after{
+    content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;z-index:0;
+    border:2px solid rgba(85,181,137,.6);animation:callHalo 2.8s ease-in-out infinite;}
+  .float-mini.state-call.dragging::after{animation:none;opacity:0;}
+  @keyframes callHalo{
+    0%{transform:scale(1);opacity:.8;}
+    62%{transform:scale(1.42);opacity:0;}
+    63%{transform:scale(1);opacity:0;}
+    100%{transform:scale(1);opacity:.8;}
+  }
+  .mini-badge{position:absolute;top:-1px;right:-2px;width:22px;height:14px;padding:0;border-radius:8px;z-index:2;
+    background:#ec5b56;color:#fff;font-size:11px;font-weight:600;line-height:14px;display:flex;align-items:center;justify-content:center;
+    border:2px solid #fff;box-sizing:content-box;}
+  .state-call .mini-badge{width:7px;height:7px;min-width:0;border-radius:50%;top:4px;right:4px;
+    background:#fff;border:1.5px solid #3d9c75;box-shadow:none;animation:dotBreathe 2.8s ease-in-out infinite;}
+  @keyframes dotBreathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.86)}}
   .toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#1f2d3d;color:#fff;font-size:12.5px;border-radius:6px;padding:9px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:95;display:none;max-width:80%;text-align:center;}
   .toast.show{display:block;}
   .nav-tabs{display:flex;gap:8px;margin-bottom:16px;}
@@ -416,20 +452,21 @@
 
 <!-- 通话卡片 -->
 <div class="float-card" id="floatBar">
-  <div class="fc-head">
+  <span class="fc-min" id="fbMin" title="最小化"></span>
+  <div class="fc-head fc-drag">
     <span class="fav" id="fbAv"></span>
     <div>
       <div class="fc-name" id="fbName"></div>
       <div class="fc-state"><span class="dot live" id="fbDot"></span><span id="fbState">呼叫中…</span></div>
     </div>
   </div>
-  <div class="fc-timer" id="fbTimer">00:00</div>
+  <div class="fc-timer fc-drag" id="fbTimer">00:00</div>
   <div class="fc-acts">
-    <span class="fc-btn w" id="fbWrite">✍ 写Follow</span>
+    <span class="fc-btn w" id="fbWrite"></span>
     <span class="fc-btn hang" id="fbHang">挂断</span>
   </div>
 </div>
-<div class="float-mini" id="floatMini" title="有待填写的 Follow">
+<div class="float-mini" id="floatMini" title="通话中 · 点击展开外呼浮层">
   <span id="miniIcon"></span><span class="mini-badge" id="miniBadge" style="display:none">1</span>
 </div>
 <div class="toast" id="toast"></div>
@@ -473,7 +510,12 @@
 <script>
 /* ============ 图标 ============ */
 const ICON_CALL = '<svg viewBox="0 0 24 24"><path d="M18 11l5-5-5-5v3h-4v4h4v3z"/><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.27.36-.66.25-1.01C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>';
-const ICON_CALL_W = '<svg viewBox="0 0 24 24" style="fill:#fff"><path d="M18 11l5-5-5-5v3h-4v4h4v3z"/><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.27.36-.66.25-1.01C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>';
+/* 线上通话卡片 / 最小化浮标使用的白色实心话筒（无转发箭头） */
+const ICON_CALL_W = '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABgElEQVR4nMXYP07DMBQG8C90RZyBgQFxA18AIYHEyIA6MIJAXIWJlQkOgDr0BkisCBbYWcufqSR8yNCINLWTl9rP+SQvzov0k/PiuM1IwpN9AK8A7pEyFuQYx/xLTnLoqVEZvgvPM1BylGtyl4vJU6Fck2MHKBmqPrFJsqA/uTZqpdbjp8DCXDUDAFcAhlBK9rtM//kAsCq4bwpgfbYtRE11Nc6FGJtMA1MH2cclzTW00vCq+zIluaHd1GcdV+dFu6mLlrerzBeALU1QiZgI6280MVXQHoB3QX0B7VQaypB8EzT1ZcpPR+8oOCZ7RcFzoTcUGi72gmorMKlRkiKTEiUtNKlQXYpNBNQByQeSnyQPQ0EIQFnIo+Q4vMyymg4oF6QRteyzNkKUJHOokAY0Gqj6Ib9rDIAxgLUI33l7kjgKBUVHSU6JbbkDsCM8T7VlEAMUC/UN4DZ4q2d4o09IXpS/ZGKD0AH1RPIkxsaIAJT9I2NEctt3rxaojpp7LE3jBxDYwz5Ef71WAAAAAElFTkSuQmCC" alt="">';
+/* 写 Follow 按钮内的铅笔图标（对齐线上） */
+const ICON_PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+/* 最小化按钮：圆角横杠，替代文字「－」 */
+const ICON_MIN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h8"/></svg>';
 const ICON_LOCK = '<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5v2H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm0 2a3 3 0 013 3v2H9V7a3 3 0 013-3zm-1 8h2v5h-2v-5z"/></svg>';
 const ICON_EYE = '<svg viewBox="0 0 24 24"><path d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 12a5 5 0 110-10 5 5 0 010 10zm0-2a3 3 0 100-6 3 3 0 000 6z"/></svg>';
 
@@ -495,7 +537,7 @@ const CHANNELS = ['微信','短信','工作手机','在线外呼','IM','Kakao'];
 const RESULTS = ['未接通','沟通完成','拒接联系'];
 
 const S = {simConn:1, page:'list', parentId:'413920', calling:false, phase:null, callTs:null,
-  timer:null, phases:[], toastId:null, form:null};
+  timer:null, phases:[], toastId:null, form:null, minimized:false, justDragged:false};
 
 const seedFollows = () => ([
   {kind:'manual', id:'f0', pid:'413920', op:'杨行行(60000592)', ts:Date.now()-1000*60*60*20,
@@ -629,24 +671,25 @@ function renderStates(){
     ${rows.map(r=>`<div class="sn-row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
     ${foot ? `<div class="sn-foot">${foot}</div>` : ''}`;
   const cardSamples = [
-    {t:'① 呼叫中', s:'呼叫中…', cls:'dot live', timer:'00:00', btn:'挂断', note:'刚点图标拨出，尚未被接起，不计时'},
-    {t:'② 振铃中', s:'振铃中…', cls:'dot ring', timer:'00:03', btn:'挂断', note:'对方已振铃，仍未接通'},
+    {t:'① 呼叫中', s:'呼叫中…', cls:'dot live', timer:'', btn:'挂断', note:'刚点图标拨出，尚未被接起，不计时'},
+    {t:'② 振铃中', s:'振铃中', cls:'dot ring', timer:'', btn:'挂断', note:'对方已振铃，仍未接通，不显示计时'},
     {t:'③ 通话中', s:'通话中', cls:'dot live', timer:'00:09', btn:'挂断', note:'已接通开始计费，此处显示通话时长'},
-    {t:'④ 未接通', s:'未接通', cls:'dot fail', timer:'00:00', btn:'关闭', note:'对方未接听 / 拒接：按钮文案变为「关闭」'}
+    {t:'④ 未接通', s:'未接通', cls:'dot fail', timer:'', btn:'关闭', note:'对方未接听 / 拒接：按钮文案变为「关闭」'}
   ];
   document.getElementById('stateCards').innerHTML = cardSamples.map(x=>`
     <div class="st-card">
       <div class="st-label"><b>${x.t}</b>${x.note}</div>
       <div class="mock-fc">
+        <span class="fc-min">${ICON_MIN}</span>
         <div class="fc-head">
           <span class="fav${x.btn==='关闭'?' fail':''}">${ICON_CALL_W}</span>
           <div><div class="fc-name">PID：413920</div>
             <div class="fc-state"><span class="${x.cls}"></span><span>${x.s}</span></div></div>
         </div>
         <div class="fc-num-pill"><span class="np-k">拨出号码</span><b>185****7007</b></div>
-        <div class="fc-timer">${x.timer}</div>
+        ${x.timer ? `<div class="fc-timer">${x.timer}</div>` : ''}
         <div class="fc-acts">
-          <span class="fc-btn w">✍ 写Follow</span>
+          <span class="fc-btn w">${ICON_PENCIL}写Follow</span>
           <span class="fc-btn hang">${x.btn}</span>
         </div>
       </div>
@@ -656,9 +699,10 @@ function renderStates(){
     ['PID','家长（Leads）ID，标识这一通拨给谁'],
     ['拨出号码','家长手机号，脱敏展示（185****7007）；卡片上不提供解密入口'],
     ['呼叫状态','呼叫中 → 振铃中 → 通话中 / 未接通，由呼叫中心状态驱动'],
-    ['计时','仅「通话中」开始计时；呼叫中 / 振铃中显示 --:--，未接通归零'],
-    ['按钮','进行中文案为「挂断」；未接通变为「关闭」；「✍ 写Follow」可在通话中提前写']
-  ], '卡片常驻右下角：通话期间列表 / 详情页均可继续操作；挂断后卡片消失。');
+    ['计时','仅「通话中」显示计时区；呼叫中 / 振铃中 / 未接通不显示计时'],
+    ['按钮','进行中文案为「挂断」；未接通变为「关闭」；「写Follow」可在通话中提前写'],
+    ['浮层操作','拖动卡片顶部或计时区可移动浮层（限制在页面可视范围内，避开按钮）；点右上角「－」最小化，收为绿色圆形浮标并显示柔和呼吸小圆点，通话计时与状态不受影响；点圆形浮标还原卡片']
+  ], '卡片默认右下角，可拖动至任意位置；通话期间列表 / 详情页均可继续操作；弹出 Follow 表单时浮层自动隐藏，关闭表单后按当前状态恢复；挂断后卡片消失。');
 
   const base = new Date(2026,9,20,10,41,7).getTime();
   const detailSamples = [
@@ -691,11 +735,20 @@ function renderStates(){
 
   document.getElementById('stateMini').innerHTML = `
     <div class="st-card">
-      <div class="st-label"><b>待办浮标（红点）</b>挂断后关掉表单或未提交 Follow 时出现；<b>点击跳转该家长详情页并弹出 Follow 表单</b>。此期间三个外呼入口全部被拦截。</div>
+      <div class="st-label"><b>状态一 · 通话中最小化</b>绿色圆形 + 白色话筒 + 右上角柔和呼吸小圆点（外扩光晕），点击还原外呼浮层，通话计时与状态不中断；浮标可拖动，与卡片共用位置。</div>
       <div class="mock-row">
-        <div class="mock-mini">${ICON_CALL_W}<span class="mini-badge">1</span></div>
+        <div class="mock-mini state-call">${ICON_CALL_W}<span class="mini-badge"></span></div>
         <div style="font-size:12.5px;color:var(--ink-2);line-height:1.8">
-          位置：页面右下角常驻<br>条件：存在「已挂断但未提交 Follow」的外呼<br>          消失：该通 Follow 提交后立即消失
+          出现条件：通话中点卡片右上角「－」<br>点击行为：还原通话浮层（不跳转页面）
+        </div>
+      </div>
+    </div>
+    <div class="st-card">
+      <div class="st-label"><b>状态二 · 有待填写 Follow</b>同为绿色圆形 + 白色话筒，角标变为红色胶囊「1」（表示 1 通待写 Follow）；<b>点击跳转该家长详情页并弹出 Follow 表单</b>，此期间三个外呼入口全部被拦截。</div>
+      <div class="mock-row">
+        <div class="mock-mini state-pending">${ICON_CALL_W}<span class="mini-badge">1</span></div>
+        <div style="font-size:12.5px;color:var(--ink-2);line-height:1.8">
+          位置：页面右下角常驻<br>条件：存在「已挂断但未提交 Follow」的外呼<br>消失：该通 Follow 提交后立即消失
         </div>
       </div>
     </div>`;
@@ -759,6 +812,106 @@ function renderStates(){
     + `<div class="st-label" style="margin:12px 0 0">注：通话数据回传是后台静默行为，<b>不弹 toast</b>，只把 Follow 里的通话明细从「待回传」替换为完整明细（含录音）。</div>`;
 }
 
+/* ============ 外呼浮层：拖拽 + 最小化 ============ */
+let dock = null; // 浮层左上角坐标，卡片与最小化圆形浮标共用，避免最小化后跳位
+let dockSize = null; // 缓存尺寸，避免 pointermove 每帧读 offsetWidth 触发强制重排
+const DOCK_MARGIN = 14;
+function readDockSize(){
+  const bar = document.getElementById('floatBar');
+  const mini = document.getElementById('floatMini');
+  return {bw:bar.offsetWidth||264, bh:bar.offsetHeight||150, mw:mini.offsetWidth||48, mh:mini.offsetHeight||48};
+}
+function clampDock(x, y, sz){
+  return {x: Math.max(DOCK_MARGIN, Math.min(x, window.innerWidth - sz.bw - DOCK_MARGIN)),
+          y: Math.max(DOCK_MARGIN, Math.min(y, window.innerHeight - sz.bh - DOCK_MARGIN))};
+}
+function applyDock(preview){
+  const bar = document.getElementById('floatBar');
+  const mini = document.getElementById('floatMini');
+  if(!dock) return;
+  if(!dockSize) dockSize = readDockSize();
+  const sz = dockSize;
+  if(!preview){
+    const base = clampDock(dock.x, dock.y, sz);
+    dock.x = base.x; dock.y = base.y;
+    bar.style.left = dock.x + 'px'; bar.style.top = dock.y + 'px';
+    bar.style.right = 'auto'; bar.style.bottom = 'auto';
+    mini.style.left = Math.max(DOCK_MARGIN, Math.min(dock.x, window.innerWidth - sz.mw - DOCK_MARGIN)) + 'px';
+    mini.style.top  = Math.max(DOCK_MARGIN, Math.min(dock.y, window.innerHeight - sz.mh - DOCK_MARGIN)) + 'px';
+    mini.style.right = 'auto'; mini.style.bottom = 'auto';
+    bar.style.transform = ''; mini.style.transform = '';
+    return;
+  }
+  // 拖拽中只改 transform（合成层直出，不触发布局重排），松手后写回 left/top
+  const p = clampDock(preview.x, preview.y, sz);
+  const mx = Math.max(DOCK_MARGIN, Math.min(p.x, window.innerWidth - sz.mw - DOCK_MARGIN));
+  const my = Math.max(DOCK_MARGIN, Math.min(p.y, window.innerHeight - sz.mh - DOCK_MARGIN));
+  const bmX = parseFloat(mini.style.left) || 0, bmY = parseFloat(mini.style.top) || 0;
+  bar.style.transform  = `translate3d(${p.x - dock.x}px, ${p.y - dock.y}px, 0) scale(1.012)`;
+  mini.style.transform = `translate3d(${mx - bmX}px, ${my - bmY}px, 0)`;
+  return p;
+}
+function initDock(){
+  if(dock) return;
+  dockSize = readDockSize();
+  dock = {x: window.innerWidth - dockSize.bw - 22,
+          y: window.innerHeight - dockSize.bh - 22};
+  applyDock();
+}
+function makeDraggable(el, skip){
+  let dragging=false, moved=false, sx=0, sy=0, ox=0, oy=0, target=null;
+  el.addEventListener('pointerdown', e => {
+    if(skip && skip(e.target)) return;
+    if(e.button != null && e.button !== 0) return;
+    initDock(); applyDock();
+    el.classList.remove('pop-in');
+    dragging=true; moved=false; sx=e.clientX; sy=e.clientY; ox=dock.x; oy=dock.y;
+    target={x:ox, y:oy};
+    el.setPointerCapture && el.setPointerCapture(e.pointerId);
+    el.classList.add('dragging');
+    e.preventDefault && e.preventDefault();
+  });
+  el.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)>3 || Math.abs(dy)>3) moved=true;
+    target = applyDock({x:ox+dx, y:oy+dy});
+  });
+  const end = e => {
+    if(!dragging) return;
+    dragging=false; el.classList.remove('dragging');
+    if(target){ dock.x = target.x; dock.y = target.y; }
+    applyDock();
+    el.releasePointerCapture && e.pointerId != null && el.releasePointerCapture(e.pointerId);
+    S.justDragged = moved;
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+makeDraggable(document.getElementById('floatBar'), t => !!t.closest('.fc-btn, .fc-min'));
+makeDraggable(document.getElementById('floatMini'));
+window.addEventListener('resize', () => { dockSize = readDockSize(); applyDock(); });
+function minimizeCall(){
+  initDock(); applyDock();
+  S.minimized = true;
+  document.getElementById('floatBar').classList.remove('show');
+  document.getElementById('miniIcon').innerHTML = ICON_CALL_W;
+  document.getElementById('miniBadge').textContent = '';
+  document.getElementById('miniBadge').style.display = 'flex';
+  const mini = document.getElementById('floatMini');
+  mini.classList.remove('state-pending');
+  mini.classList.add('state-call', 'show');
+  mini.title = '通话中 · 点击展开外呼浮层';
+  applyDock();
+}
+function restoreCall(){
+  S.minimized = false;
+  document.getElementById('floatMini').classList.remove('show');
+  document.getElementById('floatBar').classList.add('show');
+  applyDock();
+}
+document.getElementById('fbMin').onclick = e => { e.stopPropagation(); minimizeCall(); };
+
 /* ============ 外呼流程 ============ */
 function tryCallDirect(pid){
   if(S.calling){ toast('📞 通话进行中，请结束当前通话后再发起'); return; }
@@ -771,9 +924,9 @@ function setPhase(phase){
   S.phase = phase;
   const map = {
     dialing:{text:'呼叫中…', cls:'ring', timer:'--:--'},
-    ringing:{text:'振铃中 · 等待接听', cls:'ring', timer:'--:--'},
+    ringing:{text:'振铃中', cls:'ring', timer:'--:--'},
     talking:{text:'通话中', cls:'live', timer:'00:00'},
-    failed:{text:'未接通 · 对方未接听', cls:'fail', timer:'00:00'}
+    failed:{text:'未接通', cls:'fail', timer:'00:00'}
   };
   const cfg = map[phase];
   document.getElementById('fbState').textContent = cfg.text;
@@ -781,7 +934,10 @@ function setPhase(phase){
   dot.className = 'dot ' + (phase==='talking'?'live':cfg.cls);
   const av = document.getElementById('fbAv');
   av.className = 'fav' + (phase==='failed'?' fail':'');
-  if(cfg.timer) document.getElementById('fbTimer').textContent = cfg.timer;
+  // 对齐线上：仅「通话中」显示计时区，呼叫中/振铃中不显示计时
+  const timerEl = document.getElementById('fbTimer');
+  timerEl.style.display = phase==='talking' ? 'block' : 'none';
+  if(cfg.timer) timerEl.textContent = cfg.timer;
   const hang = document.getElementById('fbHang');
   hang.textContent = phase==='failed' ? '关闭' : '挂断';
 }
@@ -792,8 +948,13 @@ function startCall(pid){
   S.calling = true; S.callTs = c.startTs;
   document.getElementById('fbName').textContent = getParent(pid).phone;
   document.getElementById('fbAv').innerHTML = ICON_CALL_W;
-  document.getElementById('floatBar').classList.add('show');
+  S.minimized = false;
+  const bar = document.getElementById('floatBar');
+  bar.classList.remove('pop-in'); void bar.offsetWidth; bar.classList.add('pop-in');
+  setTimeout(()=>bar.classList.remove('pop-in'), 260);
+  bar.classList.add('show');
   document.getElementById('floatMini').classList.remove('show');
+  initDock(); applyDock();
   setPhase('dialing');
   toast('📞 已发起外呼');
   render();
@@ -824,7 +985,7 @@ document.getElementById('fbHang').onclick = () => {
 function endCall(c){
   c.endTs = Date.now();
   c.dur = Math.max(1, Math.floor((c.endTs-c.startTs)/1000));
-  S.calling = false; S.phase = null; clearInterval(S.timer);
+  S.calling = false; S.phase = null; S.minimized = false; clearInterval(S.timer);
   document.getElementById('floatBar').classList.remove('show');
   // 挂断【不跳转页面】：CC停留在当前所在页面（Leads 列表 / 家长详情），就地弹出表单，
   // 提交后弹窗关闭即可继续拨打下一通。只有「被拦截后点『去写 Follow』」才跳转该家长详情页。
@@ -839,17 +1000,25 @@ function endCall(c){
   setTimeout(()=>{
     const cur = calls.find(x=>x.id===c.id); if(!cur) return;
     cur.returned = true;
-    // 回传为后台行为：不弹 toast，静默替换 Follow 中的通话明细
-    if(!cur.followed) showPendingMini();
+    // 回传为后台行为：不弹 toast，静默替换 Follow 中的通话明细；表单打开期间不显示浮标
+    if(!cur.followed && !document.getElementById('mForm').classList.contains('show')) showPendingMini();
     render();
   }, 3000);
 }
 function showPendingMini(){
+  S.minimized = false;
   document.getElementById('miniIcon').innerHTML = ICON_CALL_W;
-  document.getElementById('floatMini').classList.add('show');
+  document.getElementById('miniBadge').textContent = '1';
   document.getElementById('miniBadge').style.display='flex';
+  const mini = document.getElementById('floatMini');
+  mini.classList.remove('state-call');
+  mini.classList.add('state-pending', 'show');
+  mini.title = '有待填写的 Follow · 点击去填写';
+  applyDock();
 }
 document.getElementById('floatMini').onclick = () => {
+  if(S.justDragged){ S.justDragged=false; return; }
+  if(S.minimized && S.calling){ restoreCall(); return; }
   const c = lockedCall(); if(!c) return;
   // 跳转该家长详情页，并在详情页弹出 Follow 表单
   S.parentId = c.pid; S.page='detail'; render();
@@ -885,6 +1054,36 @@ function renderUploads(){
   document.querySelectorAll('#upGrid .up-thumb .del').forEach(d=>d.onclick=e=>{
     S.form.imgs.splice(+d.dataset.i,1); renderUploads(); e.stopPropagation();
   });
+}
+/* Follow 表单打开期间隐藏外呼浮层，关闭后按当前通话/待办状态恢复 */
+function hideFloatForForm(){
+  document.getElementById('floatBar').classList.remove('show');
+  document.getElementById('floatMini').classList.remove('show');
+}
+function restoreFloatAfterForm(){
+  if(document.getElementById('mForm').classList.contains('show')) return;
+  if(S.calling){
+    if(S.minimized){
+      const mini = document.getElementById('floatMini');
+      mini.classList.remove('state-pending');
+      mini.classList.add('state-call','show');
+      document.getElementById('miniIcon').innerHTML = ICON_CALL_W;
+      document.getElementById('miniBadge').textContent = '';
+      document.getElementById('miniBadge').style.display = 'flex';
+      mini.title = '通话中 · 点击展开外呼浮层';
+    } else {
+      document.getElementById('floatBar').classList.add('show');
+    }
+  } else if(lockedCall()){
+    showPendingMini();
+  } else {
+    document.getElementById('floatMini').classList.remove('show');
+  }
+  applyDock();
+}
+function closeForm(){
+  document.getElementById('mForm').classList.remove('show');
+  restoreFloatAfterForm();
 }
 function openForm(target){
   const c = target.cid ? calls.find(x=>x.id===target.cid) : (target.kind==='manual' ? null : activeCall());
@@ -928,9 +1127,10 @@ function openForm(target){
     tag.textContent=`关联通话：${timeOnly(c.startTs)} 拨打`;
   } else tag.style.display='none';
   renderUploads();
+  hideFloatForForm();
   document.getElementById('mForm').classList.add('show');
 }
-document.getElementById('mForm').onclick = e => { if(e.target.id==='mForm') document.getElementById('mForm').classList.remove('show'); };
+document.getElementById('mForm').onclick = e => { if(e.target.id==='mForm') closeForm(); };
 document.getElementById('fSubmit').onclick = () => {
   const content = document.getElementById('fContent').value.trim();
   const types = Object.values(S.form.types).filter(Boolean);
@@ -947,9 +1147,7 @@ document.getElementById('fSubmit').onclick = () => {
     // record.ts = CC提交 Follow 的时间（卡片「操作时间」用它展示，外呼时间在明细区单独展示）。
     c.record = {ts:Date.now(), types:tsTypes, content, channel:'在线外呼', result:S.form.result, imgs};
     c.followed = true;
-    document.getElementById('mForm').classList.remove('show');
-    document.getElementById('floatMini').classList.remove('show');
-    document.getElementById('miniBadge').style.display='none';
+    closeForm();
     render();   // 不跳转：留在当前页面（列表 / 详情），弹窗关闭即可继续拨打下一通
     toast('✅ Follow 已保存，可以拨打下一通外呼');
     return;
@@ -958,7 +1156,7 @@ document.getElementById('fSubmit').onclick = () => {
   // 与外呼任务分开处理，【不解除】本次外呼联锁，也不影响右下角待办浮标。
   follows.push({kind:'manual', id:'f'+Date.now(), pid:S.parentId, op:'陈旭(60000844)', ts:Date.now(),
     types:tsTypes, content, channel:S.form.channel, result:S.form.result, imgs});
-  document.getElementById('mForm').classList.remove('show');
+  closeForm();
   render();
   toast('✅ Follow 已保存');
 };
@@ -981,18 +1179,29 @@ function openUser(pid){
 function goDetail(pid){ S.parentId=pid; S.page='detail'; render(); }
 
 /* ============ 事件绑定 ============ */
-document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>el.closest('.mask').classList.remove('show'));
-document.querySelectorAll('.mask').forEach(m=>m.onclick=e=>{ if(e.target===m) m.classList.remove('show'); });
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>{
+  const m = el.closest('.mask'); m.classList.remove('show');
+  if(m.id==='mForm') restoreFloatAfterForm();
+});
+document.querySelectorAll('.mask').forEach(m=>m.onclick=e=>{
+  if(e.target===m){ m.classList.remove('show'); if(m.id==='mForm') restoreFloatAfterForm(); }
+});
 document.querySelectorAll('.nav-tabs .tab').forEach(t=>t.onclick=()=>{ S.page=t.dataset.page; render(); });
 document.getElementById('simConn').onchange = e => { S.simConn = +e.target.value; toast('下一次外呼将模拟：'+(S.simConn?'接通':'未接通')); };
 document.getElementById('resetBtn').onclick = () => {
   calls=[]; follows=seedFollows(); S.calling=false; S.phase=null; S.parentId='413920'; S.page='list';
   clearInterval(S.timer); S.phases.forEach(clearTimeout); S.phases=[];
-  document.getElementById('floatBar').classList.remove('show');
-  document.getElementById('floatMini').classList.remove('show');
+  S.minimized = false; S.justDragged = false; dock = null;
+  ['floatBar','floatMini'].forEach(id=>{
+    const el = document.getElementById(id);
+    el.classList.remove('show'); el.style.left=''; el.style.top=''; el.style.right=''; el.style.bottom='';
+  });
   document.getElementById('miniBadge').style.display='none';
+  document.getElementById('floatMini').classList.remove('state-call','state-pending');
   render(); toast('演示已重置');
 };
+document.getElementById('fbWrite').innerHTML = ICON_PENCIL + '写Follow';
+document.getElementById('fbMin').innerHTML = ICON_MIN;
 document.getElementById('miniIcon').innerHTML = ICON_CALL_W;
 render();
 </script>
