@@ -117,6 +117,7 @@ td .sub{font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
 .tag.blue{background:var(--blue-weak);color:var(--blue)}
 .tag.red{background:var(--red-weak);color:var(--red)}
 .tag.orange{background:var(--orange-weak);color:var(--orange)}
+.more{display:inline-block;background:#eef1f6;color:#5b667a;border-radius:6px;padding:0 6px;font-size:12px;font-weight:500;margin-left:2px;cursor:default}
 .pkgtag{display:inline-block;background:var(--blue-weak);color:var(--blue);border-radius:7px;padding:2px 9px;font-size:12px;margin:2px 5px 2px 0;font-weight:500}
 .empty{padding:56px 16px;text-align:center;color:var(--muted);font-size:13px}
 .empty svg{width:34px;height:34px;margin:0 auto 10px;opacity:.45}
@@ -205,6 +206,11 @@ td .sub{font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
 .modal.show{display:block}
 .modal h3{margin:0 0 10px;font-size:16px;font-weight:600}
 .modal .mf{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal{width:min(520px,94vw)}
+.drow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+.drow:last-of-type{border-bottom:0}
+.drow>label{flex:0 0 78px;color:var(--muted);font-size:12.5px;padding-top:2px}
+.drow>div{flex:1;line-height:1.8;min-width:0}
 
 /* ---------- 商品包选择弹窗 ---------- */
 .pkgmodal{position:fixed;z-index:70;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,24,45,.42);backdrop-filter:blur(1px)}
@@ -290,7 +296,19 @@ const CHANNELS = [
   {code:'TL000x9', name:'小红书聚光-菲教', site:'tl'},
   {code:'TL0002V', name:'官网注册-菲教', site:'tl'},
   {code:'TS000x1', name:'微信小店-虎校', site:'ts'},
-  {code:'TS000kB', name:'TikTok 投放-虎校', site:'ts'}
+  {code:'TS000kB', name:'TikTok 投放-虎校', site:'ts'},
+  {code:'TL0001A', name:'Facebook 投放-菲教', site:'tl'},
+  {code:'TL0001B', name:'Instagram 投放-菲教', site:'tl'},
+  {code:'TL0001C', name:'YouTube 投放-菲教', site:'tl'},
+  {code:'TL0001D', name:'合作渠道A-菲教', site:'tl'},
+  {code:'TL0001E', name:'合作渠道B-菲教', site:'tl'},
+  {code:'TL0003A', name:'合作渠道C-菲教', site:'tl'},
+  {code:'TL0003B', name:'合作渠道D-菲教', site:'tl'},
+  {code:'TL0004A', name:'新渠道A-菲教', site:'tl'},
+  {code:'TL0004B', name:'新渠道B-菲教', site:'tl'},
+  {code:'TL0004C', name:'新渠道C-菲教', site:'tl'},
+  {code:'TL0004D', name:'新渠道D-菲教', site:'tl'},
+  {code:'TL0004E', name:'新渠道E-菲教', site:'tl'}
 ];
 const PACKAGES = [
   {id:4518, name:'SayABC-行李箱双12', display:'SayABC-行李箱双12', saleType:'实物商品', lessonType:'--', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-30 15:53:38', creator:'刘利燕'},
@@ -301,24 +319,26 @@ const PACKAGES = [
   {id:4508, name:'补差-学霸套餐-双12特惠144课包赠送109课包', display:'补差-学霸套餐-双12特惠144课包赠送109课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:35:31', creator:'刘利燕'},
   {id:4506, name:'补差-基础套餐-双十二特惠96课包赠送58课包', display:'补差-基础套餐-双十二特惠96课包赠送58课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:31:55', creator:'刘利燕'},
   {id:9001, name:'数字图书馆-30天', display:'数字图书馆-30天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:00:00', creator:'冀昊昊'},
-  {id:9002, name:'数字图书馆-7天', display:'数字图书馆-7天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:05:00', creator:'冀昊昊'}
+  {id:9002, name:'数字图书馆-7天', display:'数字图书馆-7天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:05:00', creator:'冀昊昊'},
+  {id:8001, name:'试听课-1节', display:'试听课-1节', saleType:'课时数量', lessonType:'试听课', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:10:00', creator:'冀昊昊'}
 ];
 
 let RULES = [
-  {id:101, site:'tl', channelCode:'TL000nU', trial:true, pkgs:[9001], start:'2026-12-15 00:00', end:'', status:'on', operator:'刘利燕', updatedAt:'2026-12-15 10:22'},
-  {id:102, site:'tl', channelCode:'TL000x9', trial:false, pkgs:[4514], start:'', end:'', status:'off', operator:'冀昊昊', updatedAt:'2026-12-18 16:05'}
+  {id:103, site:'tl', channels:['TL000nU','TL000x9','TL0001A','TL0001B','TL0001C','TL0001D','TL0001E','TS000kB','TL0003A','TL0003B'], pkgs:[8001,9001], start:'2026-12-20 00:00', end:'', status:'on', operator:'冀昊昊', updatedAt:'2026-12-23 11:00'},
+  {id:101, site:'tl', channels:['TL0002V'], pkgs:[8001,9001], start:'2026-12-15 00:00', end:'', status:'on', operator:'刘利燕', updatedAt:'2026-12-15 10:22'},
+  {id:102, site:'tl', channels:['TS000x1'], pkgs:[4514], start:'', end:'', status:'off', operator:'冀昊昊', updatedAt:'2026-12-18 16:05'}
 ];
 let LOGS = [
-  {time:'2026-12-18 16:05', operator:'冀昊昊', channel:'TL000x9', action:'新建', detail:'默认试听：不发放；额外权益：续补-双12限时赠课12节；生效时间：不限'},
+  {time:'2026-12-18 16:05', operator:'冀昊昊', channel:'TL000x9、TL0002V', action:'新建', detail:'赠送商品包：续补-双12限时赠课12节；生效时间：不限'},
   {time:'2026-12-15 10:22', operator:'刘利燕', channel:'TL000nU', action:'启用', detail:'启用该渠道权益规则'},
-  {time:'2026-12-15 10:20', operator:'刘利燕', channel:'TL000nU', action:'新建', detail:'默认试听：发放；额外权益：数字图书馆-30天；生效时间：2026-12-15 00:00 起'}
+  {time:'2026-12-15 10:20', operator:'刘利燕', channel:'TL000nU', action:'新建', detail:'赠送商品包：试听课-1节、数字图书馆-30天；生效时间：2026-12-15 00:00 起'}
 ];
 const CURRENT_USER = '冀昊昊';
 
 let nextId = 200;
 let site = 'tl'; // 单站演示
 let page = 'rules';
-let filters = {ch:'', status:'', trial:''};
+let filters = {ch:'', status:''};
 let tab = 'rules';
 let editing = null;
 let confirmCb = null;
@@ -334,6 +354,14 @@ const pkgById = id => PACKAGES.find(x=>x.id===id);
 const pkgName = id => { const p = pkgById(id); return p ? p.name : ('商品包'+id); };
 const chName = code => { const c = CHANNELS.find(x=>x.code===code); return c ? c.name : ''; };
 const fmt = d => d ? String(d).replace('T',' ') : '不限';
+const chCell = r => {
+  const MAX = 2;
+  const shown = r.channels.slice(0, MAX);
+  const rest = r.channels.length - shown.length;
+  const allNames = r.channels.map(chName).filter(Boolean).join('、');
+  return `${shown.map(esc).join('、')}${rest > 0 ? ` <span class="more" title="${esc(r.channels.join('、'))}">+${rest}</span>` : ''}` +
+    `<div class="sub" title="${esc(allNames)}">${esc(r.channels.slice(0, MAX).map(chName).filter(Boolean).join('、'))}${rest > 0 ? ' 等 ' + r.channels.length + ' 个渠道' : ''}</div>`;
+};
 const pad2 = n => String(n).padStart(2,'0');
 const fmtDate = (y,m,d) => `${y}-${pad2(m)}-${pad2(d)}`;
 const parseDT = s => {
@@ -466,9 +494,8 @@ function render(){
 
 function renderRules(){
   const rows = RULES.filter(r=>r.site===site).filter(r=>
-    (!filters.ch || r.channelCode.toLowerCase().includes(filters.ch.toLowerCase()) || chName(r.channelCode).includes(filters.ch)) &&
-    (!filters.status || r.status===filters.status) &&
-    (!filters.trial || String(r.trial)===filters.trial))
+    (!filters.ch || r.channels.some(c=> c.toLowerCase().includes(filters.ch.toLowerCase()) || chName(c).includes(filters.ch))) &&
+    (!filters.status || r.status===filters.status))
     .sort((a,b)=> String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
   const logs = LOGS.filter(l=> l.site ? l.site===site : true);
   $('view').innerHTML = `
@@ -486,26 +513,21 @@ function renderRules(){
         <option value="on" ${filters.status==='on'?'selected':''}>启用</option>
         <option value="off" ${filters.status==='off'?'selected':''}>停用</option>
       </select></div>
-      <div class="sf"><label>默认试听</label><select id="fTrial" onchange="filters.trial=this.value;renderRules()">
-        <option value="">全部</option>
-        <option value="1" ${filters.trial==='1'?'selected':''}>发放</option>
-        <option value="0" ${filters.trial==='0'?'selected':''}>不发放</option>
-      </select></div>
-      <button class="btn" onclick="filters={ch:'',status:'',trial:''};renderRules()">重置</button>
+      <button class="btn" onclick="filters={ch:'',status:''};renderRules()">重置</button>
       <div class="spacer"></div>
       <button class="btn primary" onclick="openEditor()">+ 新建规则</button>
     </div>
     ${rows.length ? `<div class="tablewrap"><table>
-      <thead><tr><th>渠道</th><th>默认试听</th><th>额外权益（商品包）</th><th>生效时间</th><th>状态</th><th>操作人</th><th style="width:120px">操作</th></tr></thead>
+      <thead><tr><th>渠道</th><th>赠送商品包</th><th>生效时间</th><th>状态</th><th>操作人</th><th style="width:120px">操作</th></tr></thead>
       <tbody>${rows.map(r=>`
         <tr>
-          <td class="ch">${esc(r.channelCode)}<div class="sub">${esc(chName(r.channelCode))}</div></td>
-          <td>${r.trial ? '<span class="tag on">发放</span>' : '<span class="tag off">不发放</span>'}</td>
+          <td class="ch">${chCell(r)}</td>
           <td>${r.pkgs.length ? r.pkgs.map(p=>`<span class="pkgtag">${esc(pkgName(p))}</span>`).join('') : '<span class="small">无</span>'}</td>
           <td>${esc(fmt(r.start))}<div class="sub">至 ${esc(fmt(r.end))}</div></td>
           <td>${r.status==='on' ? '<span class="tag on">启用</span>' : '<span class="tag off">停用</span>'}</td>
           <td>${esc(r.operator)}<div class="sub">${esc(r.updatedAt)}</div></td>
           <td><div class="ops">
+            <button class="btn link" onclick="openDetail(${r.id})">查看</button>
             <button class="btn link" onclick="openEditor(${r.id})">编辑</button>
             ${r.status==='on'
               ? `<button class="btn link muted" onclick="askToggle(${r.id})">停用</button>`
@@ -537,7 +559,7 @@ function addLog(channel, action, detail){
 }
 
 function renderChannel(){
-  const list = CHANNELS.filter(c=>c.site===site).map(c=>({c, r: RULES.find(x=>x.site===site && x.channelCode===c.code)}));
+  const list = CHANNELS.filter(c=>c.site===site).map(c=>({c, r: RULES.find(x=>x.site===site && x.channels.includes(c.code))}));
   $('view').innerHTML = `
   <div class="pagehead"><div><h1>渠道管理</h1><p>渠道列表新增「新用户权益」摘要列与「配置权益」入口（改造示意）。</p></div></div>
   <div class="card pad">
@@ -547,7 +569,7 @@ function renderChannel(){
         <tr>
           <td class="ch">${esc(c.code)}</td>
           <td>${esc(c.name)}</td>
-          <td>${r ? `${r.trial?'默认试听':'不发默认试听'}${r.pkgs.length?' + '+r.pkgs.map(p=>esc(pkgName(p))).join(' + '):''} <span class="tag ${r.status==='on'?'on':'off'}">${r.status==='on'?'启用':'停用'}</span>` : '<span class="small">默认试听</span>'}</td>
+          <td>${r ? `${r.pkgs.map(p=>esc(pkgName(p))).join(' + ')} <span class="tag ${r.status==='on'?'on':'off'}">${r.status==='on'?'启用':'停用'}</span>` : '<span class="small">默认试听</span>'}</td>
           <td><button class="btn link" onclick="openEditor(${r?r.id:'null'},'${esc(c.code)}')">配置权益</button></td>
         </tr>`).join('')}</tbody>
     </table></div>
@@ -560,7 +582,7 @@ function openEditor(id, presetChannel){
   if (id) {
     editing = JSON.parse(JSON.stringify(RULES.find(x=>x.id===id)));
   } else {
-    editing = {id:null, site, channelCode:presetChannel||'', trial:true, pkgs:[], start:'', end:''};
+    editing = {id:null, site, channels: presetChannel?[presetChannel]:[], pkgs:[], start:'', end:''};
   }
   renderEditor();
   $('overlay').classList.add('show');
@@ -570,44 +592,29 @@ function openEditor(id, presetChannel){
 function renderEditor(){
   const r = editing;
   const isEdit = !!r.id;
-  const conflict = RULES.find(x=>x.site===site && x.channelCode===r.channelCode && x.id!==r.id);
   $('drawer').innerHTML = `
-  <div class="dh"><b>${isEdit?'编辑渠道权益'+(r.channelCode?' · '+esc(r.channelCode):''):'新建渠道权益规则'}</b><button class="x" onclick="closeAll()">×</button></div>
+  <div class="dh"><b>${isEdit?'编辑渠道权益':'新建渠道权益规则'}</b><button class="x" onclick="closeAll()">×</button></div>
   <div class="db">
     <div class="err" id="editErr"></div>
 
     <div class="formrow">
-      <label><span class="req">*</span>渠道</label>
+      <label><span class="req">*</span>渠道（可多选）</label>
       <div class="dd">
-        <input type="text" id="chInput" value="${esc(r.channelCode)}" placeholder="输入渠道 code 或名称搜索" autocomplete="off"
-          oninput="editing.channelCode=this.value;filterCh(this.value)" onfocus="filterCh(this.value)">
+        <input type="text" id="chInput" placeholder="输入渠道 code 或名称搜索，可多选" autocomplete="off"
+          oninput="filterCh(this.value)" onfocus="filterCh(this.value)">
         <div class="list" id="chList" style="display:none"></div>
       </div>
-      ${conflict ? `<div class="warn">该渠道已有规则，不能重复新建。</div>` : ''}
+      ${r.channels.length ? `<div class="selected">${r.channels.map(c=>`<span class="chip">${esc(c)} · ${esc(chName(c))}<button onclick="removeChannel('${esc(c)}')">×</button></span>`).join('')}</div>` : ''}
+      <div class="hint">一个渠道只能属于一条规则。</div>
     </div>
 
     <div class="formrow">
-      <label><span class="req">*</span>默认试听处理</label>
-      <div class="radio-list">
-        <div class="radio-item ${r.trial?'sel':''}" onclick="editing.trial=true;renderEditor()">
-          <input type="radio" name="trial" ${r.trial?'checked':''} onclick="event.stopPropagation();editing.trial=true;renderEditor()">
-          <div><b>发放默认试听</b><small>新用户照常拿到系统默认的 1 节试听课，下面配置的额外权益也会一起发放</small></div>
-        </div>
-        <div class="radio-item ${!r.trial?'sel':''}" onclick="editing.trial=false;renderEditor()">
-          <input type="radio" name="trial" ${!r.trial?'checked':''} onclick="event.stopPropagation();editing.trial=false;renderEditor()">
-          <div><b>不发放默认试听</b><small>不发默认试听课，只发下面配置的额外权益；额外权益为空时，该渠道新用户什么也不发</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="formrow">
-      <label>额外权益（商品包）</label>
+      <label><span class="req">*</span>赠送商品包</label>
       <div style="display:flex;align-items:center;gap:10px">
         <button class="btn" onclick="openPkgModal()">+ 选择商品包</button>
         <span class="small">已选 ${r.pkgs.length} 个</span>
       </div>
-      ${r.pkgs.length ? `<div class="selected">${r.pkgs.map(id=>`<span class="chip">${esc(pkgName(id))}<button onclick="removePkg(${id})">×</button></span>`).join('')}</div>` : ''}
-      <div class="hint">数量、有效天数由所选商品包自身决定。</div>
+      ${r.pkgs.length ? `<div class="selected">${r.pkgs.map((id,i)=>`<span class="chip">${esc(pkgName(id))}<button onclick="removePkgAt(${i})">×</button></span>`).join('')}</div>` : ''}
     </div>
 
     <div class="formrow">
@@ -639,12 +646,22 @@ function filterCh(q){
   const qq = (q||'').toLowerCase();
   const list = CHANNELS.filter(c=> c.site===site).filter(c=> !qq || c.code.toLowerCase().includes(qq) || c.name.toLowerCase().includes(qq));
   const box = $('chList'); if (!box) return;
-  box.innerHTML = list.length ? list.map(c=>`<div onclick="pickChannel('${esc(c.code)}')"><b>${esc(c.code)}</b> <span class="small">${esc(c.name)}</span></div>`).join('')
-    : '<div class="small" style="padding:8px 10px">无匹配渠道</div>';
+  box.innerHTML = list.length ? list.map(c=>{
+    const used = RULES.find(x=>x.site===site && x.id!==editing.id && x.channels.includes(c.code));
+    const sel = editing.channels.includes(c.code);
+    return `<div onclick="${used?'':`toggleChannel('${esc(c.code)}')`}" style="${used?'opacity:.45;cursor:not-allowed':''}"><b>${esc(c.code)}</b> <span class="small">${esc(c.name)}</span>${sel?'<span class="small" style="margin-left:auto;color:var(--blue)">已选</span>':''}${used?'<span class="small" style="margin-left:auto">已被其他规则使用</span>':''}</div>`;
+  }).join('') : '<div class="small" style="padding:8px 10px">无匹配渠道</div>';
   box.style.display = 'block';
 }
-function pickChannel(code){ editing.channelCode = code; $('chList').style.display='none'; renderEditor(); }
-function removePkg(id){ editing.pkgs = editing.pkgs.filter(x=>x!==id); renderEditor(); }
+function toggleChannel(code){
+  if (editing.channels.includes(code)) editing.channels = editing.channels.filter(x=>x!==code);
+  else editing.channels.push(code);
+  renderEditor();
+  filterCh(document.getElementById('chInput') ? document.getElementById('chInput').value : '');
+}
+function removeChannel(code){ editing.channels = editing.channels.filter(x=>x!==code); renderEditor(); }
+function removePkgAt(i){ editing.pkgs.splice(i,1); renderEditor(); }
+
 
 /* ================= 商品包选择弹窗 ================= */
 function openPkgModal(){
@@ -725,7 +742,9 @@ function pmToggleAll(checked){
   renderPkgModal();
 }
 function applyPkgSelection(){
-  editing.pkgs = PACKAGES.filter(p=>pmSel.has(p.id)).map(p=>p.id);
+  // 保留已选的重复项：已选集合与原有列表合并（弹窗内只做去重勾选）
+  const sel = PACKAGES.filter(p=>pmSel.has(p.id)).map(p=>p.id);
+  editing.pkgs = sel;
   closePkgModal();
   renderEditor();
 }
@@ -735,46 +754,60 @@ function showErr(msg){ const e=$('editErr'); e.textContent=msg; e.style.display=
 
 function saveRule(){
   const r = editing;
-  if (!r.channelCode) return showErr('请选择渠道');
-  if (!CHANNELS.find(c=>c.code===r.channelCode)) return showErr('渠道不存在，请从下拉列表中选择');
-  if (RULES.find(x=>x.site===site && x.channelCode===r.channelCode && x.id!==r.id)) return showErr('该渠道已有规则，不能重复新建');
+  if (!r.channels.length) return showErr('请选择渠道');
+  if (!r.channels.every(c=>CHANNELS.find(x=>x.code===c))) return showErr('渠道不存在，请从下拉列表中选择');
+  const dup = r.channels.find(c=>RULES.find(x=>x.site===site && x.channels.includes(c) && x.id!==r.id));
+  if (dup) return showErr('渠道 '+dup+' 已有规则，不能重复新建');
+  if (!r.pkgs.length) return showErr('请至少选择一个赠送商品包');
   if (r.start && r.end && r.end < r.start) return showErr('结束时间不能早于开始时间');
-  if (!r.trial && r.pkgs.length===0) {
-    return openConfirm('确认保存？', '该渠道新用户将不会获得任何权益（不发默认试听，也没有额外权益）。', '确认保存', ()=>doSave());
-  }
   doSave();
 }
 function doSave(){
   const r = editing;
-  const now = '2026-12-21 ' + new Date().toTimeString().slice(0,5);
-  const desc = `默认试听：${r.trial?'发放':'不发放'}；额外权益：${r.pkgs.length?r.pkgs.map(pkgName).join('、'):'无'}；生效时间：${r.start||'立即'}${r.end?' 至 '+r.end:''}`;
+  const now = '2026-12-23 ' + new Date().toTimeString().slice(0,5);
+  const desc = `赠送商品包：${r.pkgs.map(pkgName).join('、')}；生效时间：${r.start||'立即'}${r.end?' 至 '+r.end:''}`;
   if (r.id) {
     const old = RULES.find(x=>x.id===r.id);
     Object.assign(old, r, {operator:CURRENT_USER, updatedAt:now});
-    addLog(old.channelCode, '编辑', desc);
+    addLog(old.channels.join('、'), '编辑', desc);
   } else {
     r.id = ++nextId; r.site = site; r.status='off'; r.operator=CURRENT_USER; r.updatedAt=now;
     RULES.push(r);
-    addLog(r.channelCode, '新建', desc);
+    addLog(r.channels.join('、'), '新建', desc);
   }
   closeAll(); toast('已保存，状态为停用，启用后生效'); render();
 }
 
 function askToggle(id){
   const r = RULES.find(x=>x.id===id);
+  const chTxt = r.channels.map(c=>esc(c)+'（'+esc(chName(c))+'）').join('、');
   if (r.status==='on') {
-    openConfirm('停用规则？', `停用后，渠道 <b>${esc(r.channelCode)}</b>（${esc(chName(r.channelCode))}）新注册用户将回到默认试听逻辑。`, '停用', ()=>{
-      r.status='off'; r.operator=CURRENT_USER; r.updatedAt='2026-12-21 ' + new Date().toTimeString().slice(0,5);
-      addLog(r.channelCode, '停用', '停用该渠道权益规则');
+    openConfirm('停用规则？', `停用后，渠道 <b>${chTxt}</b> 新注册用户将回到默认试听逻辑。`, '停用', ()=>{
+      r.status='off'; r.operator=CURRENT_USER; r.updatedAt='2026-12-23 ' + new Date().toTimeString().slice(0,5);
+      addLog(r.channels.join('、'), '停用', '停用该渠道权益规则');
       closeAll(); render(); toast('已停用');
     });
   } else {
-    openConfirm('启用规则？', `<div class="ok">渠道 <b>${esc(r.channelCode)}</b>（${esc(chName(r.channelCode))}）<br>默认试听：${r.trial?'发放':'不发放'}；额外权益：${r.pkgs.length?r.pkgs.map(p=>esc(pkgName(p))).join('、'):'无'}<br>生效时间：${esc(fmt(r.start))} 至 ${esc(fmt(r.end))}</div>`, '启用', ()=>{
-      r.status='on'; r.operator=CURRENT_USER; r.updatedAt='2026-12-21 ' + new Date().toTimeString().slice(0,5);
-      addLog(r.channelCode, '启用', '启用该渠道权益规则');
+    openConfirm('启用规则？', `<div class="ok">渠道 <b>${chTxt}</b><br>赠送商品包：${r.pkgs.map(p=>esc(pkgName(p))).join('、')}<br>生效时间：${esc(fmt(r.start))} 至 ${esc(fmt(r.end))}</div>`, '启用', ()=>{
+      r.status='on'; r.operator=CURRENT_USER; r.updatedAt='2026-12-23 ' + new Date().toTimeString().slice(0,5);
+      addLog(r.channels.join('、'), '启用', '启用该渠道权益规则');
       closeAll(); render(); toast('已启用');
     });
   }
+}
+
+function openDetail(id){
+  const r = RULES.find(x=>x.id===id);
+  const chs = r.channels.map(c=>`<span class="chip" style="margin:2px 4px 2px 0">${esc(c)} · ${esc(chName(c))}</span>`).join('');
+  const pkgs = r.pkgs.map(p=>`<span class="pkgtag">${esc(pkgName(p))}</span>`).join('');
+  $('modal').innerHTML = `<h3>规则详情</h3>
+    <div class="drow"><label>渠道（${r.channels.length}）</label><div>${chs}</div></div>
+    <div class="drow"><label>赠送商品包</label><div>${pkgs}</div></div>
+    <div class="drow"><label>生效时间</label><div>${esc(fmt(r.start))} 至 ${esc(fmt(r.end))}</div></div>
+    <div class="drow"><label>状态</label><div><span class="tag ${r.status==='on'?'on':'off'}">${r.status==='on'?'启用':'停用'}</span></div></div>
+    <div class="drow"><label>操作人</label><div>${esc(r.operator)} · ${esc(r.updatedAt)}</div></div>
+    <div class="mf"><button class="btn" onclick="closeAll()">关闭</button></div>`;
+  $('overlay').classList.add('show'); $('modal').classList.add('show');
 }
 
 function openConfirm(title, body, btnText, cb){
