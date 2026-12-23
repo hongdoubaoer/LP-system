@@ -468,7 +468,8 @@ function renderRules(){
   const rows = RULES.filter(r=>r.site===site).filter(r=>
     (!filters.ch || r.channelCode.toLowerCase().includes(filters.ch.toLowerCase()) || chName(r.channelCode).includes(filters.ch)) &&
     (!filters.status || r.status===filters.status) &&
-    (!filters.trial || String(r.trial)===filters.trial));
+    (!filters.trial || String(r.trial)===filters.trial))
+    .sort((a,b)=> String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
   const logs = LOGS.filter(l=> l.site ? l.site===site : true);
   $('view').innerHTML = `
   <div class="card">
