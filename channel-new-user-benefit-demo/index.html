@@ -318,9 +318,9 @@ const PACKAGES = [
   {id:4510, name:'补差-全年畅学-双十二特惠288课包赠送153课包', display:'补差-全年畅学-双十二特惠288课包赠送153课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:38:43', creator:'刘利燕'},
   {id:4508, name:'补差-学霸套餐-双12特惠144课包赠送109课包', display:'补差-学霸套餐-双12特惠144课包赠送109课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:35:31', creator:'刘利燕'},
   {id:4506, name:'补差-基础套餐-双十二特惠96课包赠送58课包', display:'补差-基础套餐-双十二特惠96课包赠送58课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:31:55', creator:'刘利燕'},
-  {id:9001, name:'数字图书馆-30天', display:'数字图书馆-30天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:00:00', creator:'冀昊昊'},
-  {id:9002, name:'数字图书馆-7天', display:'数字图书馆-7天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:05:00', creator:'冀昊昊'},
-  {id:8001, name:'试听课-1节', display:'试听课-1节', saleType:'课时数量', lessonType:'试听课', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:10:00', creator:'冀昊昊'}
+  {id:9001, name:'数字图书馆-30天', display:'数字图书馆-30天', saleType:'课时数量', lessonType:'课程有效期', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:00:00', creator:'冀昊昊'},
+  {id:9002, name:'数字图书馆-7天', display:'数字图书馆-7天', saleType:'课时数量', lessonType:'课程有效期', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:05:00', creator:'冀昊昊'},
+  {id:8001, name:'试听课-1节', display:'试听课-1节', saleType:'课时数量', lessonType:'1V1试听课', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:10:00', creator:'冀昊昊'}
 ];
 
 let RULES = [
@@ -605,7 +605,6 @@ function renderEditor(){
         <div class="list" id="chList" style="display:none"></div>
       </div>
       ${r.channels.length ? `<div class="selected">${r.channels.map(c=>`<span class="chip">${esc(c)} · ${esc(chName(c))}<button onclick="removeChannel('${esc(c)}')">×</button></span>`).join('')}</div>` : ''}
-      <div class="hint">一个渠道只能属于一条规则。</div>
     </div>
 
     <div class="formrow">
@@ -644,8 +643,9 @@ function renderEditor(){
 
 function filterCh(q){
   const qq = (q||'').toLowerCase();
-  const list = CHANNELS.filter(c=> c.site===site).filter(c=> !qq || c.code.toLowerCase().includes(qq) || c.name.toLowerCase().includes(qq));
   const box = $('chList'); if (!box) return;
+  if (!qq) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const list = CHANNELS.filter(c=> c.site===site).filter(c=> c.code.toLowerCase().includes(qq) || c.name.toLowerCase().includes(qq));
   box.innerHTML = list.length ? list.map(c=>{
     const used = RULES.find(x=>x.site===site && x.id!==editing.id && x.channels.includes(c.code));
     const sel = editing.channels.includes(c.code);
@@ -675,8 +675,9 @@ function closePkgModal(){
   pmOpen = false;
   $('pkgModal').classList.remove('show');
 }
+const pkgAllowed = p => (p.saleType==='课时数量' && p.lessonType==='1V1试听课') || p.lessonType==='课程有效期';
 function pmFiltered(){
-  return PACKAGES.filter(p=>
+  return PACKAGES.filter(pkgAllowed).filter(p=>
     (!pmF.id || String(p.id).includes(pmF.id)) &&
     (!pmF.name || p.name.includes(pmF.name)) &&
     (!pmF.pname || p.display.includes(pmF.pname)) &&
@@ -697,7 +698,7 @@ function renderPkgModal(){
         <div class="fi"><label>商品包名称</label><input value="${esc(pmF.name)}" placeholder="请输入" oninput="pmF.name=this.value.trim()"></div>
         <div class="fi"><label>商品名称</label><input value="${esc(pmF.pname)}" placeholder="请输入" oninput="pmF.pname=this.value.trim()"></div>
         <div class="fi"><label>用户侧展示</label><select onchange="pmF.visible=this.value"><option value="">请选择</option>${opts(['全部隐藏','全部展示'], pmF.visible)}</select></div>
-        <div class="fi"><label>课时类型</label><select onchange="pmF.lessonType=this.value"><option value="">请选择</option>${opts(['1V1正式课时','--','权益'], pmF.lessonType)}</select></div>
+        <div class="fi"><label>课时类型</label><select onchange="pmF.lessonType=this.value"><option value="">请选择</option>${opts(['1V1试听课','课程有效期'], pmF.lessonType)}</select></div>
         <div class="fi"><label>状态</label><select onchange="pmF.status=this.value"><option value="">请选择</option>${opts(['启用','停用'], pmF.status)}</select></div>
         <div class="fi"><label>售卖类型</label><select onchange="pmF.saleType=this.value"><option value="">请选择</option>${opts(['实物商品','课时数量'], pmF.saleType)}</select></div>
         <div class="fbtn">
@@ -705,6 +706,7 @@ function renderPkgModal(){
           <button class="btn" onclick="pmF={id:'',name:'',pname:'',visible:'',lessonType:'',status:'',saleType:''};renderPkgModal()">重置</button>
         </div>
       </div>
+      <div class="small" style="margin-bottom:8px">仅展示：售卖类型为「课时数量」且课时类型为「1V1试听课」的商品包，以及课时类型为「课程有效期」的商品包。</div>
       <div class="pm-tablewrap"><table class="pm-table">
         <thead><tr>
           <th style="width:40px"><input type="checkbox" ${rows.length && rows.every(p=>pmSel.has(p.id))?'checked':''} onchange="pmToggleAll(this.checked)"></th>
