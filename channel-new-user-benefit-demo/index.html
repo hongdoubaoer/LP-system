@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>渠道新用户权益 · 管台 Demo</title>
+<style>
+:root{
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --ink:#1d2433;
+  --ink-2:#3b465c;
+  --muted:#8a94a8;
+  --line:#e9edf5;
+  --line-2:#f1f4fa;
+  --blue:#2f6bff;
+  --blue-hover:#2558e0;
+  --blue-weak:#eef3ff;
+  --green:#0f9d68;
+  --green-weak:#e8f7f0;
+  --red:#dc4f4f;
+  --red-weak:#fdeeee;
+  --orange:#c77d12;
+  --orange-weak:#fff5e6;
+  --side:#111b30;
+  --side-2:#17253f;
+  --side-ink:#9fb0ca;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,35,70,.04),0 8px 24px rgba(20,35,70,.05);
+  --shadow-lg:0 12px 40px rgba(15,28,55,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+svg{display:block}
+
+.app{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.side{width:232px;flex:0 0 232px;background:linear-gradient(180deg,var(--side) 0%,var(--side-2) 100%);color:var(--side-ink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{padding:22px 20px 18px;display:flex;gap:12px;align-items:center;color:#fff}
+.brand .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#5b8cff,#7c5cff);display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(80,110,255,.35)}
+.brand b{font-size:15px;letter-spacing:.4px;font-weight:600}
+.brand small{display:block;color:#7e90ae;font-size:11px;margin-top:1px;letter-spacing:.3px}
+.nav{padding:4px 12px;flex:1;overflow:auto}
+.nav .grp{font-size:11px;letter-spacing:1.4px;color:#5d7092;padding:18px 12px 8px;font-weight:600}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--side-ink);padding:9px 12px;border-radius:10px;text-align:left;font-size:13.5px;transition:background .15s,color .15s}
+.nav button svg{width:16px;height:16px;flex:0 0 16px;opacity:.8}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:rgba(91,140,255,.2);color:#fff;font-weight:600}
+.nav button.on svg{opacity:1}
+.nav .cnt{margin-left:auto;font-size:11px;color:#c3d1e8;background:rgba(255,255,255,.1);padding:1px 8px;border-radius:999px}
+.side-foot{padding:14px 20px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#6a7d9e}
+
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:60px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 28px}
+.crumb{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.crumb b{color:var(--ink);font-size:15px;font-weight:600}
+.spacer{flex:1}
+.site{display:flex;background:#eef1f8;border-radius:10px;padding:3px}
+.site button{border:0;background:transparent;padding:5px 14px;font-size:12.5px;color:var(--muted);border-radius:8px;transition:.15s}
+.site button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px rgba(20,40,80,.12)}
+.me{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2)}
+.me .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#dfe8ff,#e9e2ff);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+.view{padding:26px 28px 40px;max-width:1320px;width:100%}
+.pagehead{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.pagehead h1{font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+.pagehead p{margin:0;color:var(--muted);font-size:13px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:18px 20px 20px}
+
+/* tabs */
+.tabs{display:flex;gap:2px;padding:6px 18px 0;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;padding:11px 14px;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;transition:.15s}
+.tabs button:hover{color:var(--ink-2)}
+.tabs button.on{color:var(--blue);font-weight:600;border-bottom-color:var(--blue)}
+
+/* search bar */
+.searchbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.sf{display:flex;flex-direction:column;gap:5px}
+.sf label{font-size:12px;color:var(--muted);padding-left:2px}
+.sf input,.sf select{height:36px;border:1px solid var(--line);border-radius:9px;padding:0 12px;background:#fff;outline:none;min-width:176px;color:var(--ink);transition:border .15s,box-shadow .15s}
+.sf input::placeholder{color:#b0b9c9}
+.sf input:focus,.sf select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+
+/* buttons */
+.btn{height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 15px;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#d3daea;background:#fafbff;color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;box-shadow:0 4px 10px rgba(47,107,255,.22)}
+.btn.primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.btn.link{height:auto;border:0;background:transparent;color:var(--blue);padding:2px 6px;font-size:13px;border-radius:6px}
+.btn.link:hover{background:var(--blue-weak);text-decoration:none}
+.btn.link.muted{color:var(--ink-2)}
+.btn.link.muted:hover{background:#f0f3f9}
+
+/* table */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+th{font-weight:600;color:var(--muted);font-size:12.5px;background:#fafbfe;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#fafcff}
+td.ch{font-weight:600;color:var(--ink)}
+td .sub{font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.ops{display:flex;gap:2px;align-items:center;white-space:nowrap}
+
+/* tags & chips */
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.7;white-space:nowrap}
+.tag.on{background:var(--green-weak);color:var(--green)}
+.tag.off{background:#eef1f6;color:#7d879a}
+.tag.blue{background:var(--blue-weak);color:var(--blue)}
+.tag.red{background:var(--red-weak);color:var(--red)}
+.tag.orange{background:var(--orange-weak);color:var(--orange)}
+.pkgtag{display:inline-block;background:var(--blue-weak);color:var(--blue);border-radius:7px;padding:2px 9px;font-size:12px;margin:2px 5px 2px 0;font-weight:500}
+.empty{padding:56px 16px;text-align:center;color:var(--muted);font-size:13px}
+.empty svg{width:34px;height:34px;margin:0 auto 10px;opacity:.45}
+
+/* overlay & drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,24,45,.38);display:none;z-index:40;backdrop-filter:blur(1px)}
+.overlay.show{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(540px,100vw);background:#fff;box-shadow:-16px 0 52px rgba(15,25,50,.18);z-index:50;transform:translateX(105%);transition:transform .24s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer .dh{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.drawer .dh b{font-size:16px;font-weight:600}
+.drawer .dh .x{margin-left:auto;border:0;background:transparent;font-size:22px;color:var(--muted);line-height:1;padding:0 2px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.drawer .dh .x:hover{background:#f1f4fa;color:var(--ink)}
+.drawer .db{padding:22px 24px;overflow:auto;flex:1}
+.drawer .df{padding:14px 24px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:#fafbfe}
+
+.formrow{display:flex;flex-direction:column;gap:7px;margin-bottom:22px}
+.formrow>label{font-size:13px;font-weight:600;color:var(--ink)}
+.formrow .hint{font-size:12px;color:var(--muted)}
+.formrow input[type=text]{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 13px;outline:none;width:100%;color:var(--ink);transition:border .15s,box-shadow .15s}
+.formrow input[type=text]::placeholder{color:#b0b9c9}
+.formrow input[type=datetime-local]{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;outline:none;width:100%;color:var(--ink);background:#fff;transition:border .15s,box-shadow .15s;font-family:inherit}
+.formrow input[type=datetime-local]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.timerange{display:flex;align-items:flex-end;gap:10px}
+.tfield{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.tfield span{font-size:12px;color:var(--muted);padding-left:2px}
+.tfield .tval{height:40px;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:0 13px;background:#fff;cursor:pointer;color:var(--ink);font-size:13.5px;transition:border .15s,box-shadow .15s}
+.tfield .tval.ph{color:#b0b9c9}
+.tfield .tval:hover,.tfield.open .tval{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.tsep{color:var(--muted);padding-bottom:9px}
+
+/* datetime picker */
+.dp{position:absolute;bottom:48px;left:0;z-index:30;width:330px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 48px rgba(15,25,50,.18);padding:12px 14px 14px}
+.dp-top{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.dp-top input{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:12.5px;outline:none;color:var(--ink);min-width:0;transition:border .15s,box-shadow .15s}
+.dp-top input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,107,255,.12)}
+.dp-top .dp-date{flex:1.5}
+.dp-top .dp-time{flex:1}
+.dp-top .dp-ok{border:0;background:transparent;color:var(--ink-2);font-size:17px;line-height:1;padding:4px 6px;border-radius:7px}
+.dp-top .dp-ok:hover{background:var(--blue-weak);color:var(--blue)}
+.dp-nav{display:flex;align-items:center;gap:4px;padding:10px 2px 6px}
+.dp-nav button{border:0;background:transparent;color:var(--ink-2);width:26px;height:26px;border-radius:7px;font-size:14px;display:grid;place-items:center;padding:0}
+.dp-nav button:hover{background:#f1f4fa}
+.dp-nav .dp-title{flex:1;text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dp-grid .wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0}
+.dp-grid .day{height:32px;display:grid;place-items:center;border-radius:8px;font-size:13px;cursor:pointer;color:var(--ink)}
+.dp-grid .day:hover{background:var(--blue-weak)}
+.dp-grid .day.other{color:#c3cad8}
+.dp-grid .day.sel{background:var(--blue);color:#fff;font-weight:600}
+.dp-grid .day.today{box-shadow:0 0 0 1px var(--blue) inset}
+.dp-cols{position:absolute;top:52px;left:14px;right:14px;z-index:6;display:flex;gap:6px;background:#fff;border-radius:10px;padding:10px 6px 8px;box-shadow:0 12px 28px rgba(15,25,50,.16);border:1px solid var(--line)}
+.dp-col{flex:1;min-width:0;display:flex;flex-direction:column}
+.dp-col .cl{font-size:11.5px;color:var(--muted);text-align:center;padding-bottom:3px}
+.dp-col .clist{position:relative;height:120px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:3px;scrollbar-width:thin}
+.dp-col .ci{height:28px;line-height:28px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink);text-align:center}
+.dp-col .ci:hover{background:var(--blue-weak)}
+.dp-col .ci.sel{background:var(--blue);color:#fff;font-weight:600}
+.dp-top .dp-timeshow{flex:1;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;font-size:12.5px;color:var(--ink);background:#fafbfe;cursor:pointer;transition:.15s}
+.dp-top .dp-timeshow:hover,.dp-top .dp-timeshow.open{border-color:var(--blue);color:var(--blue);background:var(--blue-weak)}
+.formrow input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.req{color:var(--red);margin-right:3px}
+
+.radio-list{display:flex;flex-direction:column;gap:9px}
+.radio-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;cursor:pointer;align-items:flex-start;transition:.15s;background:#fff}
+.radio-item:hover{border-color:#cfd8ea}
+.radio-item.sel{border-color:var(--blue);background:linear-gradient(180deg,#f5f8ff,#eef3ff)}
+.radio-item input{margin-top:4px;accent-color:var(--blue);width:15px;height:15px}
+.radio-item b{font-size:13.5px;display:block;font-weight:600;color:var(--ink)}
+.radio-item small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px;line-height:1.5}
+
+.dd{position:relative}
+.dd .list{position:absolute;z-index:5;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);max-height:230px;overflow:auto;margin-top:6px;padding:5px}
+.dd .list div{padding:8px 10px;cursor:pointer;font-size:13px;border-radius:8px;display:flex;gap:8px;align-items:baseline}
+.dd .list div:hover{background:var(--blue-weak)}
+.warn{background:var(--orange-weak);color:var(--orange);border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:8px}
+.err{background:var(--red-weak);color:var(--red);border-radius:10px;padding:9px 12px;font-size:12.5px;margin-bottom:14px;display:none}
+.ok{background:#f3f9f6;border:1px solid #d5eee2;color:#1c6b4b;border-radius:10px;padding:10px 13px;font-size:12.5px;line-height:1.7}
+
+.selected{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--blue-weak);color:var(--blue);border-radius:999px;padding:3px 8px 3px 11px;font-size:12.5px;font-weight:500}
+.chip button{border:0;background:transparent;color:var(--blue);font-size:16px;line-height:1;padding:0 2px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.chip button:hover{background:rgba(47,107,255,.15)}
+
+.modal{position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,92vw);background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(15,25,50,.24);display:none;padding:22px}
+.modal.show{display:block}
+.modal h3{margin:0 0 10px;font-size:16px;font-weight:600}
+.modal .mf{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+/* ---------- 商品包选择弹窗 ---------- */
+.pkgmodal{position:fixed;z-index:70;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,24,45,.42);backdrop-filter:blur(1px)}
+.pkgmodal.show{display:flex}
+.pm-box{width:min(1140px,95vw);max-height:90vh;background:#fff;border-radius:18px;box-shadow:0 28px 80px rgba(15,25,50,.3);display:flex;flex-direction:column;overflow:hidden}
+.pm-head{padding:18px 26px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.pm-head b{font-size:16px;font-weight:600}
+.pm-head .x{margin-left:auto;border:0;background:transparent;font-size:22px;color:var(--muted);line-height:1;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.pm-head .x:hover{background:#f1f4fa;color:var(--ink)}
+.pm-body{padding:18px 26px;overflow:auto;flex:1}
+.pm-filter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 22px;background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.pm-filter .fi{display:flex;align-items:center;gap:10px}
+.pm-filter .fi label{font-size:13px;color:var(--ink-2);width:82px;flex:0 0 82px;text-align:right}
+.pm-filter .fi input,.pm-filter .fi select{flex:1;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;outline:none;min-width:0;color:var(--ink);transition:border .15s,box-shadow .15s}
+.pm-filter .fi input:focus,.pm-filter .fi select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+.pm-filter .fbtn{display:flex;align-items:center;gap:10px;padding-left:92px}
+.pm-tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:420px}
+.pm-table{border-collapse:collapse;width:100%;font-size:13px}
+.pm-table th,.pm-table td{padding:11px 13px;border-bottom:1px solid var(--line-2);white-space:nowrap;text-align:left}
+.pm-table th{background:#fafbfe;color:var(--muted);font-size:12.5px;position:sticky;top:0;z-index:1}
+.pm-table td.nm{white-space:normal;min-width:120px;max-width:190px}
+.pm-table tr.sel{background:#f5f8ff}
+.pm-table tr:hover{background:#fafcff}
+.pm-table input[type=checkbox]{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+.pm-empty{text-align:center;padding:44px;color:var(--muted)}
+.pm-foot{padding:14px 26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;background:#fafbfe}
+.pm-count{font-size:13px;color:var(--ink-2)}
+.pm-count b{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);opacity:0;background:#1a2335;color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;transition:.22s;z-index:90;pointer-events:none;box-shadow:0 10px 28px rgba(15,25,50,.28)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.small{font-size:12px;color:var(--muted)}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">管</div>
+      <div><b>SayABC 管台</b><small>渠道新用户权益 · Demo</small></div>
+    </div>
+    <nav class="nav">
+      <div class="grp">渠道</div>
+      <button onclick="toast('Demo 仅演示本需求页面')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg>渠道类型管理</button>
+      <button onclick="go('channel')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8.2 6h7.6M6 8.2v1.8c0 2 2 3 4.6 4.5M18 8.2v1.8c0 2-2 3-4.6 4.5"/></svg>渠道管理</button>
+      <button class="on" id="navRules" onclick="go('rules')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8M8 14h5"/></svg>渠道新用户权益 <span class="cnt" id="ruleCnt">0</span></button>
+      <div class="grp">其他</div>
+      <button onclick="toast('Demo 仅演示本需求页面')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>优惠券</button>
+      <button onclick="toast('Demo 仅演示本需求页面')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></svg>活动</button>
+      <button onclick="toast('Demo 仅演示本需求页面')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8v12M4 12h16M12 8c-1-3-4-4-4-2s2 2 4 2zm0 0c1-3 4-4 4-2s-2 2-4 2z"/></svg>礼物</button>
+      <button onclick="toast('Demo 仅演示本需求页面')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg>产品中心</button>
+    </nav>
+    <div class="side-foot">渠道新用户权益 · 交互演示</div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div class="crumb">渠道 /<b id="crumbTitle">渠道新用户权益</b></div>
+      <div class="spacer"></div>
+      <div class="me"><span class="av">冀</span><span>冀昊昊</span></div>
+    </div>
+    <div class="view" id="view"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"></div>
+<div class="pkgmodal" id="pkgModal"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= demo data ================= */
+const CHANNELS = [
+  {code:'TL000nU', name:'菲教-市场活动渠道', site:'tl'},
+  {code:'TL000x9', name:'小红书聚光-菲教', site:'tl'},
+  {code:'TL0002V', name:'官网注册-菲教', site:'tl'},
+  {code:'TS000x1', name:'微信小店-虎校', site:'ts'},
+  {code:'TS000kB', name:'TikTok 投放-虎校', site:'ts'}
+];
+const PACKAGES = [
+  {id:4518, name:'SayABC-行李箱双12', display:'SayABC-行李箱双12', saleType:'实物商品', lessonType:'--', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-30 15:53:38', creator:'刘利燕'},
+  {id:4516, name:'Tigerschool-斜挎包双12', display:'Tigerschool-斜挎包双12', saleType:'实物商品', lessonType:'--', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-30 15:49:18', creator:'刘利燕'},
+  {id:4514, name:'续补-双12限时赠课12节', display:'续补-双12限时赠课12节', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 17:11:45', creator:'刘利燕'},
+  {id:4512, name:'续补-优学启航-礼物131课包', display:'续补-优学启航-礼物131课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:42:33', creator:'刘利燕'},
+  {id:4510, name:'补差-全年畅学-双十二特惠288课包赠送153课包', display:'补差-全年畅学-双十二特惠288课包赠送153课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:38:43', creator:'刘利燕'},
+  {id:4508, name:'补差-学霸套餐-双12特惠144课包赠送109课包', display:'补差-学霸套餐-双12特惠144课包赠送109课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:35:31', creator:'刘利燕'},
+  {id:4506, name:'补差-基础套餐-双十二特惠96课包赠送58课包', display:'补差-基础套餐-双十二特惠96课包赠送58课包', saleType:'课时数量', lessonType:'1V1正式课时', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-11-27 16:31:55', creator:'刘利燕'},
+  {id:9001, name:'数字图书馆-30天', display:'数字图书馆-30天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:00:00', creator:'冀昊昊'},
+  {id:9002, name:'数字图书馆-7天', display:'数字图书馆-7天', saleType:'课时数量', lessonType:'权益', orig:'0.00', sell:'0.00', visible:'全部隐藏', created:'2026-12-10 10:05:00', creator:'冀昊昊'}
+];
+
+let RULES = [
+  {id:101, site:'tl', channelCode:'TL000nU', trial:true, pkgs:[9001], start:'2026-12-15 00:00', end:'', status:'on', operator:'刘利燕', updatedAt:'2026-12-15 10:22'},
+  {id:102, site:'tl', channelCode:'TL000x9', trial:false, pkgs:[4514], start:'', end:'', status:'off', operator:'冀昊昊', updatedAt:'2026-12-18 16:05'}
+];
+let LOGS = [
+  {time:'2026-12-18 16:05', operator:'冀昊昊', channel:'TL000x9', action:'新建', detail:'默认试听：不发放；额外权益：续补-双12限时赠课12节；生效时间：不限'},
+  {time:'2026-12-15 10:22', operator:'刘利燕', channel:'TL000nU', action:'启用', detail:'启用该渠道权益规则'},
+  {time:'2026-12-15 10:20', operator:'刘利燕', channel:'TL000nU', action:'新建', detail:'默认试听：发放；额外权益：数字图书馆-30天；生效时间：2026-12-15 00:00 起'}
+];
+const CURRENT_USER = '冀昊昊';
+
+let nextId = 200;
+let site = 'tl'; // 单站演示
+let page = 'rules';
+let filters = {ch:'', status:'', trial:''};
+let tab = 'rules';
+let editing = null;
+let confirmCb = null;
+
+/* 商品包弹窗状态 */
+let pmOpen = false;
+let pmSel = new Set();
+let pmF = {id:'', name:'', pname:'', visible:'', lessonType:'', status:'', saleType:''};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pkgById = id => PACKAGES.find(x=>x.id===id);
+const pkgName = id => { const p = pkgById(id); return p ? p.name : ('商品包'+id); };
+const chName = code => { const c = CHANNELS.find(x=>x.code===code); return c ? c.name : ''; };
+const fmt = d => d ? String(d).replace('T',' ') : '不限';
+const pad2 = n => String(n).padStart(2,'0');
+const fmtDate = (y,m,d) => `${y}-${pad2(m)}-${pad2(d)}`;
+const parseDT = s => {
+  if (!s) return null;
+  const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);
+  if (!m) return null;
+  return {y:+m[1], m:+m[2], d:+m[3], hh:+(m[4]||0), mi:+(m[5]||0), ss:+(m[6]||0)};
+};
+let pickerOpen = null;   // 'start' | 'end' | null
+let timeColsOpen = false; // 点击右上角时间后才展开时/分/秒列
+let pickerView = {y:2026, m:12}; // 当前展示的年月
+
+function openPicker(field){
+  if (pickerOpen === field) { pickerOpen = null; renderEditor(); return; }
+  pickerOpen = field;
+  timeColsOpen = false;
+  const cur = parseDT(editing[field]);
+  if (cur) pickerView = {y:cur.y, m:cur.m};
+  else {
+    const now = parseDT('2026-12-21 12:00:00');
+    pickerView = {y:now.y, m:now.m};
+  }
+  renderEditor();
+}
+
+function pickerNav(dy, dm){
+  let y = pickerView.y + dy, m = pickerView.m + dm;
+  if (m < 1){ m = 12; y--; }
+  if (m > 12){ m = 1; y++; }
+  pickerView = {y, m};
+  renderEditor();
+}
+
+function pickerHtml(field){
+  const cur = parseDT(editing[field]);
+  const y = pickerView.y, m = pickerView.m;
+  const first = new Date(y, m-1, 1).getDay(); // 0=周日
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const daysPrev = new Date(y, m-1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < first; i++) {
+    const d = daysPrev - first + 1 + i;
+    cells.push(`<div class="day other" onclick="pickDate(${y},${m-1},${d})">${d}</div>`);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const sel = cur && cur.y===y && cur.m===m && cur.d===d;
+    const today = y===2026 && m===12 && d===21;
+    cells.push(`<div class="day ${sel?'sel':''} ${today?'today':''}" onclick="pickDate(${y},${m},${d})">${d}</div>`);
+  }
+  const rest = (7 - (first + daysInMonth) % 7) % 7;
+  for (let d = 1; d <= rest; d++) {
+    cells.push(`<div class="day other" onclick="pickDate(${y},${m+1},${d})">${d}</div>`);
+  }
+  const dateVal = cur ? fmtDate(cur.y, cur.m, cur.d) : '';
+  const timeVal = cur ? `${pad2(cur.hh)}:${pad2(cur.mi)}:${pad2(cur.ss)}` : '';
+  return `<div class="dp" style="${field==='end'?'left:auto;right:0':''}" onclick="event.stopPropagation()">
+    <div class="dp-top">
+      <input class="dp-date" value="${dateVal}" placeholder="YYYY-MM-DD" onchange="pickDateStr(this.value)">
+      <div class="dp-timeshow ${timeColsOpen?'open':''}" title="点击选择时间" onclick="toggleTimeCols()">${timeVal || '--:--:--'}</div>
+      <button class="dp-ok" title="确定" onclick="closePicker()">›</button>
+    </div>
+    ${timeColsOpen ? `<div class="dp-cols">
+      ${colHtml('hh','时',24,cur?cur.hh:0)}
+      ${colHtml('mi','分',60,cur?cur.mi:0)}
+      ${colHtml('ss','秒',60,cur?cur.ss:0)}
+    </div>` : ''}
+    <div class="dp-nav">
+      <button onclick="pickerNav(-1,0)">«</button>
+      <button onclick="pickerNav(0,-1)">‹</button>
+      <div class="dp-title">${y} 年 ${m} 月</div>
+      <button onclick="pickerNav(0,1)">›</button>
+      <button onclick="pickerNav(1,0)">»</button>
+    </div>
+    <div class="dp-grid">
+      ${['日','一','二','三','四','五','六'].map(w=>`<div class="wd">${w}</div>`).join('')}
+      ${cells.join('')}
+    </div>
+  </div>`;
+}
+
+function setPickerValue(y, m, d, hh, mi, ss){
+  if (m < 1){ m = 12; y--; } if (m > 12){ m = 1; y++; }
+  editing[pickerOpen] = `${fmtDate(y,m,d)} ${pad2(hh)}:${pad2(mi)}:${pad2(ss)}`;
+  pickerView = {y, m};
+  renderEditor();
+}
+function pickDate(y, m, d){
+  const cur = parseDT(editing[pickerOpen]) || {hh:0,mi:0,ss:0};
+  setPickerValue(y, m, d, cur.hh, cur.mi, cur.ss);
+}
+function pickDateStr(v){
+  const p = parseDT(v);
+  if (!p) return showErr('日期格式应为 YYYY-MM-DD');
+  const cur = parseDT(editing[pickerOpen]) || {hh:0,mi:0,ss:0};
+  setPickerValue(p.y, p.m, p.d, cur.hh, cur.mi, cur.ss);
+}
+function colHtml(part, label, count, curVal){
+  let items = '';
+  for (let i = 0; i < count; i++) {
+    items += `<div class="ci ${i===curVal?'sel':''}" data-v="${i}" onclick="pickTimePart('${part}',${i})">${pad2(i)}</div>`;
+  }
+  return `<div class="dp-col"><div class="cl">${label}</div><div class="clist" data-part="${part}">${items}</div></div>`;
+}
+function pickTimePart(part, v){
+  const cur = parseDT(editing[pickerOpen]) || {y:2026, m:12, d:21, hh:0, mi:0, ss:0};
+  setPickerValue(cur.y, cur.m, cur.d, part==='hh'?v:cur.hh, part==='mi'?v:cur.mi, part==='ss'?v:cur.ss);
+}
+function scrollPickerCols(){
+  document.querySelectorAll('.dp-col .clist').forEach(col=>{
+    const sel = col.querySelector('.ci.sel');
+    if (sel) col.scrollTop = sel.offsetTop - col.clientHeight/2 + sel.offsetHeight/2;
+  });
+}
+function toggleTimeCols(){ timeColsOpen = !timeColsOpen; renderEditor(); }
+function closePicker(){ pickerOpen = null; timeColsOpen = false; renderEditor(); }
+
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800); }
+
+function go(p){
+  page = p;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  if (p==='rules') $('navRules').classList.add('on');
+  render();
+}
+function render(){
+  $('ruleCnt').textContent = RULES.filter(r=>r.site===site).length;
+  $('crumbTitle').textContent = page==='channel' ? '渠道管理' : '渠道新用户权益';
+  if (page==='rules') renderRules(); else renderChannel();
+}
+
+function renderRules(){
+  const rows = RULES.filter(r=>r.site===site).filter(r=>
+    (!filters.ch || r.channelCode.toLowerCase().includes(filters.ch.toLowerCase()) || chName(r.channelCode).includes(filters.ch)) &&
+    (!filters.status || r.status===filters.status) &&
+    (!filters.trial || String(r.trial)===filters.trial));
+  const logs = LOGS.filter(l=> l.site ? l.site===site : true);
+  $('view').innerHTML = `
+  <div class="card">
+    <div class="tabs">
+      <button class="${tab==='rules'?'on':''}" onclick="tab='rules';renderRules()">权益规则</button>
+      <button class="${tab==='logs'?'on':''}" onclick="tab='logs';renderRules()">操作日志</button>
+    </div>
+    <div class="pad">
+    ${tab==='logs' ? logsBody(logs) : `
+    <div class="searchbar">
+      <div class="sf"><label>渠道</label><input id="fCh" value="${esc(filters.ch)}" placeholder="渠道 code / 名称" oninput="filters.ch=this.value;renderRules();const i=document.getElementById('fCh');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
+      <div class="sf"><label>状态</label><select id="fStatus" onchange="filters.status=this.value;renderRules()">
+        <option value="">全部</option>
+        <option value="on" ${filters.status==='on'?'selected':''}>启用</option>
+        <option value="off" ${filters.status==='off'?'selected':''}>停用</option>
+      </select></div>
+      <div class="sf"><label>默认试听</label><select id="fTrial" onchange="filters.trial=this.value;renderRules()">
+        <option value="">全部</option>
+        <option value="1" ${filters.trial==='1'?'selected':''}>发放</option>
+        <option value="0" ${filters.trial==='0'?'selected':''}>不发放</option>
+      </select></div>
+      <button class="btn" onclick="filters={ch:'',status:'',trial:''};renderRules()">重置</button>
+      <div class="spacer"></div>
+      <button class="btn primary" onclick="openEditor()">+ 新建规则</button>
+    </div>
+    ${rows.length ? `<div class="tablewrap"><table>
+      <thead><tr><th>渠道</th><th>默认试听</th><th>额外权益（商品包）</th><th>生效时间</th><th>状态</th><th>操作人</th><th style="width:120px">操作</th></tr></thead>
+      <tbody>${rows.map(r=>`
+        <tr>
+          <td class="ch">${esc(r.channelCode)}<div class="sub">${esc(chName(r.channelCode))}</div></td>
+          <td>${r.trial ? '<span class="tag on">发放</span>' : '<span class="tag off">不发放</span>'}</td>
+          <td>${r.pkgs.length ? r.pkgs.map(p=>`<span class="pkgtag">${esc(pkgName(p))}</span>`).join('') : '<span class="small">无</span>'}</td>
+          <td>${esc(fmt(r.start))}<div class="sub">至 ${esc(fmt(r.end))}</div></td>
+          <td>${r.status==='on' ? '<span class="tag on">启用</span>' : '<span class="tag off">停用</span>'}</td>
+          <td>${esc(r.operator)}<div class="sub">${esc(r.updatedAt)}</div></td>
+          <td><div class="ops">
+            <button class="btn link" onclick="openEditor(${r.id})">编辑</button>
+            ${r.status==='on'
+              ? `<button class="btn link muted" onclick="askToggle(${r.id})">停用</button>`
+              : `<button class="btn link" onclick="askToggle(${r.id})">启用</button>`}
+          </div></td>
+        </tr>`).join('')}</tbody>
+    </table></div>` : `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>还没有渠道权益规则，所有渠道新用户均按默认方式发放。</div>`}`}
+    </div>
+  </div>`;
+}
+
+function logsBody(logs){
+  return logs.length ? `<div class="tablewrap"><table>
+    <thead><tr><th>操作时间</th><th>操作人</th><th>渠道</th><th>操作</th><th>变更内容</th></tr></thead>
+    <tbody>${logs.map(l=>`
+      <tr>
+        <td>${esc(l.time)}</td>
+        <td>${esc(l.operator)}</td>
+        <td class="ch">${esc(l.channel)}</td>
+        <td><span class="tag ${l.action==='启用'?'on':(l.action==='停用'?'off':'blue')}">${esc(l.action)}</span></td>
+        <td class="small" style="white-space:normal">${esc(l.detail)}</td>
+      </tr>`).join('')}</tbody>
+  </table></div>` : `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>暂无操作日志</div>`;
+}
+
+function addLog(channel, action, detail){
+  const now = '2026-12-21 ' + new Date().toTimeString().slice(0,5);
+  LOGS.unshift({time:now, operator:CURRENT_USER, channel, action, detail, site});
+}
+
+function renderChannel(){
+  const list = CHANNELS.filter(c=>c.site===site).map(c=>({c, r: RULES.find(x=>x.site===site && x.channelCode===c.code)}));
+  $('view').innerHTML = `
+  <div class="pagehead"><div><h1>渠道管理</h1><p>渠道列表新增「新用户权益」摘要列与「配置权益」入口（改造示意）。</p></div></div>
+  <div class="card pad">
+    <div class="tablewrap"><table>
+      <thead><tr><th>渠道 code</th><th>渠道名称</th><th>新用户权益</th><th style="width:110px">操作</th></tr></thead>
+      <tbody>${list.map(({c,r})=>`
+        <tr>
+          <td class="ch">${esc(c.code)}</td>
+          <td>${esc(c.name)}</td>
+          <td>${r ? `${r.trial?'默认试听':'不发默认试听'}${r.pkgs.length?' + '+r.pkgs.map(p=>esc(pkgName(p))).join(' + '):''} <span class="tag ${r.status==='on'?'on':'off'}">${r.status==='on'?'启用':'停用'}</span>` : '<span class="small">默认试听</span>'}</td>
+          <td><button class="btn link" onclick="openEditor(${r?r.id:'null'},'${esc(c.code)}')">配置权益</button></td>
+        </tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+
+/* ================= editor ================= */
+function openEditor(id, presetChannel){
+  pickerOpen = null; timeColsOpen = false;
+  if (id) {
+    editing = JSON.parse(JSON.stringify(RULES.find(x=>x.id===id)));
+  } else {
+    editing = {id:null, site, channelCode:presetChannel||'', trial:true, pkgs:[], start:'', end:''};
+  }
+  renderEditor();
+  $('overlay').classList.add('show');
+  $('drawer').classList.add('show');
+}
+
+function renderEditor(){
+  const r = editing;
+  const isEdit = !!r.id;
+  const conflict = RULES.find(x=>x.site===site && x.channelCode===r.channelCode && x.id!==r.id);
+  $('drawer').innerHTML = `
+  <div class="dh"><b>${isEdit?'编辑渠道权益'+(r.channelCode?' · '+esc(r.channelCode):''):'新建渠道权益规则'}</b><button class="x" onclick="closeAll()">×</button></div>
+  <div class="db">
+    <div class="err" id="editErr"></div>
+
+    <div class="formrow">
+      <label><span class="req">*</span>渠道</label>
+      <div class="dd">
+        <input type="text" id="chInput" value="${esc(r.channelCode)}" placeholder="输入渠道 code 或名称搜索" autocomplete="off"
+          oninput="editing.channelCode=this.value;filterCh(this.value)" onfocus="filterCh(this.value)">
+        <div class="list" id="chList" style="display:none"></div>
+      </div>
+      ${conflict ? `<div class="warn">该渠道已有规则，不能重复新建。</div>` : ''}
+    </div>
+
+    <div class="formrow">
+      <label><span class="req">*</span>默认试听处理</label>
+      <div class="radio-list">
+        <div class="radio-item ${r.trial?'sel':''}" onclick="editing.trial=true;renderEditor()">
+          <input type="radio" name="trial" ${r.trial?'checked':''} onclick="event.stopPropagation();editing.trial=true;renderEditor()">
+          <div><b>发放默认试听</b><small>新用户照常拿到系统默认的 1 节试听课，下面配置的额外权益也会一起发放</small></div>
+        </div>
+        <div class="radio-item ${!r.trial?'sel':''}" onclick="editing.trial=false;renderEditor()">
+          <input type="radio" name="trial" ${!r.trial?'checked':''} onclick="event.stopPropagation();editing.trial=false;renderEditor()">
+          <div><b>不发放默认试听</b><small>不发默认试听课，只发下面配置的额外权益；额外权益为空时，该渠道新用户什么也不发</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="formrow">
+      <label>额外权益（商品包）</label>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn" onclick="openPkgModal()">+ 选择商品包</button>
+        <span class="small">已选 ${r.pkgs.length} 个</span>
+      </div>
+      ${r.pkgs.length ? `<div class="selected">${r.pkgs.map(id=>`<span class="chip">${esc(pkgName(id))}<button onclick="removePkg(${id})">×</button></span>`).join('')}</div>` : ''}
+      <div class="hint">数量、有效天数由所选商品包自身决定。</div>
+    </div>
+
+    <div class="formrow">
+      <label>生效时间</label>
+      <div class="timerange">
+        <div class="tfield ${pickerOpen==='start'?'open':''}">
+          <span>开始时间</span>
+          <div class="tval ${r.start?'':'ph'}" onclick="openPicker('start')">${esc(r.start||'请选择开始时间')}</div>
+          ${pickerOpen==='start'?pickerHtml('start'):''}
+        </div>
+        <span class="tsep">—</span>
+        <div class="tfield ${pickerOpen==='end'?'open':''}">
+          <span>结束时间</span>
+          <div class="tval ${r.end?'':'ph'}" onclick="openPicker('end')">${esc(r.end||'请选择结束时间')}</div>
+          ${pickerOpen==='end'?pickerHtml('end'):''}
+        </div>
+      </div>
+      <div class="hint">可留空：开始时间留空=立即生效，结束时间留空=长期有效。</div>
+    </div>
+  </div>
+  <div class="df">
+    <button class="btn" onclick="closeAll()">取消</button>
+    <button class="btn primary" onclick="saveRule()">保存</button>
+  </div>`;
+  if (pickerOpen && timeColsOpen) setTimeout(scrollPickerCols, 0);
+}
+
+function filterCh(q){
+  const qq = (q||'').toLowerCase();
+  const list = CHANNELS.filter(c=> c.site===site).filter(c=> !qq || c.code.toLowerCase().includes(qq) || c.name.toLowerCase().includes(qq));
+  const box = $('chList'); if (!box) return;
+  box.innerHTML = list.length ? list.map(c=>`<div onclick="pickChannel('${esc(c.code)}')"><b>${esc(c.code)}</b> <span class="small">${esc(c.name)}</span></div>`).join('')
+    : '<div class="small" style="padding:8px 10px">无匹配渠道</div>';
+  box.style.display = 'block';
+}
+function pickChannel(code){ editing.channelCode = code; $('chList').style.display='none'; renderEditor(); }
+function removePkg(id){ editing.pkgs = editing.pkgs.filter(x=>x!==id); renderEditor(); }
+
+/* ================= 商品包选择弹窗 ================= */
+function openPkgModal(){
+  pmOpen = true;
+  pmSel = new Set(editing.pkgs);
+  pmF = {id:'', name:'', pname:'', visible:'', lessonType:'', status:'', saleType:''};
+  renderPkgModal();
+  $('pkgModal').classList.add('show');
+}
+function closePkgModal(){
+  pmOpen = false;
+  $('pkgModal').classList.remove('show');
+}
+function pmFiltered(){
+  return PACKAGES.filter(p=>
+    (!pmF.id || String(p.id).includes(pmF.id)) &&
+    (!pmF.name || p.name.includes(pmF.name)) &&
+    (!pmF.pname || p.display.includes(pmF.pname)) &&
+    (!pmF.visible || p.visible===pmF.visible) &&
+    (!pmF.lessonType || p.lessonType===pmF.lessonType) &&
+    (!pmF.saleType || p.saleType===pmF.saleType)
+  );
+}
+function renderPkgModal(){
+  const rows = pmFiltered();
+  const opts = (arr, cur) => arr.map(v=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(v)}</option>`).join('');
+  $('pkgModal').innerHTML = `
+  <div class="pm-box">
+    <div class="pm-head"><b>商品包列表</b><button class="x" onclick="closePkgModal()">×</button></div>
+    <div class="pm-body">
+      <div class="pm-filter">
+        <div class="fi"><label>商品包ID</label><input value="${esc(pmF.id)}" placeholder="请输入" oninput="pmF.id=this.value.trim()"></div>
+        <div class="fi"><label>商品包名称</label><input value="${esc(pmF.name)}" placeholder="请输入" oninput="pmF.name=this.value.trim()"></div>
+        <div class="fi"><label>商品名称</label><input value="${esc(pmF.pname)}" placeholder="请输入" oninput="pmF.pname=this.value.trim()"></div>
+        <div class="fi"><label>用户侧展示</label><select onchange="pmF.visible=this.value"><option value="">请选择</option>${opts(['全部隐藏','全部展示'], pmF.visible)}</select></div>
+        <div class="fi"><label>课时类型</label><select onchange="pmF.lessonType=this.value"><option value="">请选择</option>${opts(['1V1正式课时','--','权益'], pmF.lessonType)}</select></div>
+        <div class="fi"><label>状态</label><select onchange="pmF.status=this.value"><option value="">请选择</option>${opts(['启用','停用'], pmF.status)}</select></div>
+        <div class="fi"><label>售卖类型</label><select onchange="pmF.saleType=this.value"><option value="">请选择</option>${opts(['实物商品','课时数量'], pmF.saleType)}</select></div>
+        <div class="fbtn">
+          <button class="btn primary" onclick="renderPkgModal()">查询</button>
+          <button class="btn" onclick="pmF={id:'',name:'',pname:'',visible:'',lessonType:'',status:'',saleType:''};renderPkgModal()">重置</button>
+        </div>
+      </div>
+      <div class="pm-tablewrap"><table class="pm-table">
+        <thead><tr>
+          <th style="width:40px"><input type="checkbox" ${rows.length && rows.every(p=>pmSel.has(p.id))?'checked':''} onchange="pmToggleAll(this.checked)"></th>
+          <th>商品包ID</th><th>商品包名称</th><th>展示名称</th><th>售卖类型</th><th>课时类型</th><th>商品包原价</th><th>商品包售卖价</th><th>用户侧展示</th><th>创建时间</th><th>创建人</th>
+        </tr></thead>
+        <tbody>${rows.length ? rows.map(p=>`
+          <tr class="${pmSel.has(p.id)?'sel':''}">
+            <td><input type="checkbox" ${pmSel.has(p.id)?'checked':''} onchange="pmToggle(${p.id},this.checked)"></td>
+            <td>${p.id}</td>
+            <td class="nm">${esc(p.name)}</td>
+            <td class="nm">${esc(p.display)}</td>
+            <td>${esc(p.saleType)}</td>
+            <td>${esc(p.lessonType)}</td>
+            <td>${p.orig}USD</td>
+            <td>${p.sell}USD</td>
+            <td>${esc(p.visible)}</td>
+            <td>${esc(p.created)}</td>
+            <td>${esc(p.creator)}</td>
+          </tr>`).join('') : `<tr><td colspan="11" class="pm-empty">暂无数据</td></tr>`}
+        </tbody>
+      </table></div>
+    </div>
+    <div class="pm-foot">
+      <span class="pm-count">已选 <b>${pmSel.size}</b> 个商品包</span>
+      <div class="spacer"></div>
+      <button class="btn" onclick="closePkgModal()">取消</button>
+      <button class="btn primary" onclick="applyPkgSelection()">确定</button>
+    </div>
+  </div>`;
+}
+function pmToggle(id, checked){ if (checked) pmSel.add(id); else pmSel.delete(id); renderPkgModal(); }
+function pmToggleAll(checked){
+  const rows = pmFiltered();
+  if (checked) rows.forEach(p=>pmSel.add(p.id)); else rows.forEach(p=>pmSel.delete(p.id));
+  renderPkgModal();
+}
+function applyPkgSelection(){
+  editing.pkgs = PACKAGES.filter(p=>pmSel.has(p.id)).map(p=>p.id);
+  closePkgModal();
+  renderEditor();
+}
+
+/* ================= save / toggle ================= */
+function showErr(msg){ const e=$('editErr'); e.textContent=msg; e.style.display='block'; e.scrollIntoView({block:'nearest'}); }
+
+function saveRule(){
+  const r = editing;
+  if (!r.channelCode) return showErr('请选择渠道');
+  if (!CHANNELS.find(c=>c.code===r.channelCode)) return showErr('渠道不存在，请从下拉列表中选择');
+  if (RULES.find(x=>x.site===site && x.channelCode===r.channelCode && x.id!==r.id)) return showErr('该渠道已有规则，不能重复新建');
+  if (r.start && r.end && r.end < r.start) return showErr('结束时间不能早于开始时间');
+  if (!r.trial && r.pkgs.length===0) {
+    return openConfirm('确认保存？', '该渠道新用户将不会获得任何权益（不发默认试听，也没有额外权益）。', '确认保存', ()=>doSave());
+  }
+  doSave();
+}
+function doSave(){
+  const r = editing;
+  const now = '2026-12-21 ' + new Date().toTimeString().slice(0,5);
+  const desc = `默认试听：${r.trial?'发放':'不发放'}；额外权益：${r.pkgs.length?r.pkgs.map(pkgName).join('、'):'无'}；生效时间：${r.start||'立即'}${r.end?' 至 '+r.end:''}`;
+  if (r.id) {
+    const old = RULES.find(x=>x.id===r.id);
+    Object.assign(old, r, {operator:CURRENT_USER, updatedAt:now});
+    addLog(old.channelCode, '编辑', desc);
+  } else {
+    r.id = ++nextId; r.site = site; r.status='off'; r.operator=CURRENT_USER; r.updatedAt=now;
+    RULES.push(r);
+    addLog(r.channelCode, '新建', desc);
+  }
+  closeAll(); toast('已保存，状态为停用，启用后生效'); render();
+}
+
+function askToggle(id){
+  const r = RULES.find(x=>x.id===id);
+  if (r.status==='on') {
+    openConfirm('停用规则？', `停用后，渠道 <b>${esc(r.channelCode)}</b>（${esc(chName(r.channelCode))}）新注册用户将回到默认试听逻辑。`, '停用', ()=>{
+      r.status='off'; r.operator=CURRENT_USER; r.updatedAt='2026-12-21 ' + new Date().toTimeString().slice(0,5);
+      addLog(r.channelCode, '停用', '停用该渠道权益规则');
+      closeAll(); render(); toast('已停用');
+    });
+  } else {
+    openConfirm('启用规则？', `<div class="ok">渠道 <b>${esc(r.channelCode)}</b>（${esc(chName(r.channelCode))}）<br>默认试听：${r.trial?'发放':'不发放'}；额外权益：${r.pkgs.length?r.pkgs.map(p=>esc(pkgName(p))).join('、'):'无'}<br>生效时间：${esc(fmt(r.start))} 至 ${esc(fmt(r.end))}</div>`, '启用', ()=>{
+      r.status='on'; r.operator=CURRENT_USER; r.updatedAt='2026-12-21 ' + new Date().toTimeString().slice(0,5);
+      addLog(r.channelCode, '启用', '启用该渠道权益规则');
+      closeAll(); render(); toast('已启用');
+    });
+  }
+}
+
+function openConfirm(title, body, btnText, cb){
+  confirmCb = cb;
+  $('modal').innerHTML = `<h3>${title}</h3><div>${body}</div>
+    <div class="mf"><button class="btn" onclick="closeAll()">取消</button><button class="btn primary" onclick="confirmCb&&confirmCb()">${btnText}</button></div>`;
+  $('overlay').classList.add('show'); $('modal').classList.add('show');
+}
+function closeAll(){
+  pickerOpen = null;
+  $('overlay').classList.remove('show');
+  $('drawer').classList.remove('show');
+  $('modal').classList.remove('show');
+  confirmCb = null;
+}
+document.addEventListener('click', e=>{
+  const box = $('chList'); if (box && !e.target.closest('.dd')) box.style.display='none';
+  if (pickerOpen && !e.target.closest('.tfield')) { pickerOpen = null; renderEditor(); }
+});
+
+render();
+</script>
+</body>
+</html>
