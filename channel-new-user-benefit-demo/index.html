@@ -329,9 +329,9 @@ let RULES = [
   {id:102, site:'tl', channels:['TS000x1'], pkgs:[4514], start:'', end:'', status:'off', operator:'冀昊昊', updatedAt:'2026-12-18 16:05'}
 ];
 let LOGS = [
-  {time:'2026-12-18 16:05', operator:'冀昊昊', channel:'TL000x9、TL0002V', action:'新建', detail:'赠送商品包：续补-双12限时赠课12节；生效时间：不限'},
-  {time:'2026-12-15 10:22', operator:'刘利燕', channel:'TL000nU', action:'启用', detail:'启用该渠道权益规则'},
-  {time:'2026-12-15 10:20', operator:'刘利燕', channel:'TL000nU', action:'新建', detail:'赠送商品包：试听课-1节、数字图书馆-30天；生效时间：2026-12-15 00:00 起'}
+  {time:'2026-12-18 16:05', operator:'冀昊昊', action:'新建', detail:'渠道：TL000x9、TL0002V；赠送商品包：续补-双12限时赠课12节；生效时间：不限'},
+  {time:'2026-12-15 10:22', operator:'刘利燕', action:'启用', detail:'渠道：TL000nU'},
+  {time:'2026-12-15 10:20', operator:'刘利燕', action:'新建', detail:'渠道：TL000nU；赠送商品包：试听课-1节、数字图书馆-30天；生效时间：2026-12-15 00:00 至 长期有效'}
 ];
 const CURRENT_USER = '冀昊昊';
 
@@ -541,21 +541,34 @@ function renderRules(){
 
 function logsBody(logs){
   return logs.length ? `<div class="tablewrap"><table>
-    <thead><tr><th>操作时间</th><th>操作人</th><th>渠道</th><th>操作</th><th>变更内容</th></tr></thead>
+    <thead><tr><th>操作时间</th><th>操作人</th><th>操作</th><th>变更内容</th></tr></thead>
     <tbody>${logs.map(l=>`
       <tr>
         <td>${esc(l.time)}</td>
         <td>${esc(l.operator)}</td>
-        <td class="ch">${esc(l.channel)}</td>
         <td><span class="tag ${l.action==='启用'?'on':(l.action==='停用'?'off':'blue')}">${esc(l.action)}</span></td>
         <td class="small" style="white-space:normal">${esc(l.detail)}</td>
       </tr>`).join('')}</tbody>
   </table></div>` : `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>暂无操作日志</div>`;
 }
 
-function addLog(channel, action, detail){
+function addLog(action, detail){
   const now = '2026-12-21 ' + new Date().toTimeString().slice(0,5);
-  LOGS.unshift({time:now, operator:CURRENT_USER, channel, action, detail, site});
+  LOGS.unshift({time:now, operator:CURRENT_USER, action, detail, site});
+}
+function timeDesc(r){ return (!r.start && !r.end) ? '不限' : `${r.start||'立即'} 至 ${r.end||'长期有效'}`; }
+function createLogDetail(r){
+  return `渠道：${r.channels.join('、')}；赠送商品包：${r.pkgs.map(pkgName).join('、')}；生效时间：${timeDesc(r)}`;
+}
+function editLogDetail(old, r){
+  const parts = [];
+  const added = r.channels.filter(c=>!old.channels.includes(c));
+  const removed = old.channels.filter(c=>!r.channels.includes(c));
+  if(added.length) parts.push(`新增渠道：${added.join('、')}`);
+  if(removed.length) parts.push(`移除渠道：${removed.join('、')}`);
+  if(r.pkgs.join(',') !== old.pkgs.join(',')) parts.push(`赠送商品包：${r.pkgs.map(pkgName).join('、')}`);
+  if((r.start||'') !== (old.start||'') || (r.end||'') !== (old.end||'')) parts.push(`生效时间：${timeDesc(r)}`);
+  return parts.length ? parts.join('；') : '无变更';
 }
 
 function renderChannel(){
@@ -767,15 +780,15 @@ function saveRule(){
 function doSave(){
   const r = editing;
   const now = '2026-12-23 ' + new Date().toTimeString().slice(0,5);
-  const desc = `赠送商品包：${r.pkgs.map(pkgName).join('、')}；生效时间：${r.start||'立即'}${r.end?' 至 '+r.end:''}`;
   if (r.id) {
     const old = RULES.find(x=>x.id===r.id);
+    const detail = editLogDetail(old, r);
     Object.assign(old, r, {operator:CURRENT_USER, updatedAt:now});
-    addLog(old.channels.join('、'), '编辑', desc);
+    addLog('编辑', detail);
   } else {
     r.id = ++nextId; r.site = site; r.status='off'; r.operator=CURRENT_USER; r.updatedAt=now;
     RULES.push(r);
-    addLog(r.channels.join('、'), '新建', desc);
+    addLog('新建', createLogDetail(r));
   }
   closeAll(); toast('已保存，状态为停用，启用后生效'); render();
 }
@@ -784,15 +797,15 @@ function askToggle(id){
   const r = RULES.find(x=>x.id===id);
   const chTxt = r.channels.map(c=>esc(c)+'（'+esc(chName(c))+'）').join('、');
   if (r.status==='on') {
-    openConfirm('停用规则？', `停用后，渠道 <b>${chTxt}</b> 新注册用户将回到默认试听逻辑。`, '停用', ()=>{
+    openConfirm('停用规则？', `停用后，渠道 <b>${chTxt}</b> 新注册用户将回到默认赠送 1 节试听课。`, '停用', ()=>{
       r.status='off'; r.operator=CURRENT_USER; r.updatedAt='2026-12-23 ' + new Date().toTimeString().slice(0,5);
-      addLog(r.channels.join('、'), '停用', '停用该渠道权益规则');
+      addLog('停用', `渠道：${r.channels.join('、')}`);
       closeAll(); render(); toast('已停用');
     });
   } else {
     openConfirm('启用规则？', `<div class="ok">渠道 <b>${chTxt}</b><br>赠送商品包：${r.pkgs.map(p=>esc(pkgName(p))).join('、')}<br>生效时间：${esc(fmt(r.start))} 至 ${esc(fmt(r.end))}</div>`, '启用', ()=>{
       r.status='on'; r.operator=CURRENT_USER; r.updatedAt='2026-12-23 ' + new Date().toTimeString().slice(0,5);
-      addLog(r.channels.join('、'), '启用', '启用该渠道权益规则');
+      addLog('启用', `渠道：${r.channels.join('、')}`);
       closeAll(); render(); toast('已启用');
     });
   }
